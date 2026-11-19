@@ -25,7 +25,7 @@ Create a home-use preparedness reference that remains useful when internet acces
 
 A small, self-hosted web application on the home network. It serves a local library and search/chat interface; a locally running language model handles chat, retrieval, and agent tasks using a configured local tool set. Inference and agent execution remain local, with no cloud fallback. Package and manage the required software as one self-contained local deployment with a guided first-run setup and one user-facing interface; normal operation should not require shell commands or separate service administration. Once setup has installed/synced its required resources and model, the full intended experience must work with internet disconnected, including after restart. When connectivity is available, the app automatically syncs configured, rights-cleared resources into its local collection. Sync must not interrupt or be required for offline use. The reader and search should continue to work even if the model service is stopped. The UI should clearly distinguish source-backed answers from unanswered questions and show the underlying book/document and page or section.
 
-Bundle the complete INTERCEPT application inside the Offline Prepper deployment as an isolated local module/service, exposed through the Offline Prepper interface. Keep its dependencies and lifecycle separated from the main library/chat service rather than porting its many SDR features into that codebase. INTERCEPT was retired and its source archive is incomplete as a deployment: rebuild its environment and authentication/configuration for this integration; do not restore the deleted service or old auth database. The verified source archive is Apache-2.0 licensed.
+Bundle the complete INTERCEPT application inside the Offline Prepper deployment as an isolated local module/service, exposed through the Offline Prepper interface. Keep its dependencies and lifecycle separated from the main library/chat service rather than porting its many SDR features into that codebase. INTERCEPT was retired and its source archive is incomplete as a deployment: rebuild its environment and authentication/configuration for this integration; do not restore the deleted service or old auth database. The source project declares Apache-2.0; licenses/notices for the bundled native tools and other dependencies still require a component-by-component review before packaging.
 
 Meshtastic must work through a locally connected node without internet, for mesh send/receive and locally stored operating guides; it must not rely on a cloud relay. Ham-radio support includes offline reference material and a hardware integration layer for compatible transceivers, including receive/monitoring and logging. Any transmission must be explicitly initiated by the operator from the UI; neither the AI nor a background task may transmit autonomously. Exact node/radio models and supported control interfaces remain to be selected during planning.
 
@@ -106,18 +106,31 @@ The builder skipped title selection and routine stack/UI choices as appropriate 
 - **Confirmed:** the product should be self-contained and easy to use; the proposed interpretation is one locally managed deployment, guided setup, and one user-facing interface. External radio devices remain hardware requirements.
 - **Confirmed:** support the Pantry Helper project. **Integration boundary still open:** proposed default is a bundled, isolated local module with separate persistence; no inventory/plan data merge or migration without an approved design.
 - **Current scope assumption:** the home server, LAN, and power remain available during internet disconnection; a portable fallback and operation through server/network/power outages are not included.
-- **Proposed, unconfirmed format default:** start with text-extractable PDFs/EPUBs; defer OCR for scanned books unless approved.
+- **Recommended format default (not yet approved or implemented):** allow user-supplied/explicitly rights-cleared text-extractable PDF, EPUB, HTML and TXT; defer scanned PDFs/OCR unless approved and citation fidelity is tested.
 - During planning, inspect the proposed host's actual capacity before selecting a local model; this is a verification task, not an assumption that current hardware is sufficient.
+
+## Task 0 readiness assessment (2026-11-19)
+
+The read-only evidence and recommendations are recorded in [`docs/superpowers/specs/2026-11-19-offline-prepper-task-0-decisions.md`](../superpowers/specs/2026-11-19-offline-prepper-task-0-decisions.md). This document is still a draft: **the assessment does not approve the design, select a deployment host/model, authorize hardware use, or clear implementation.**
+
+Recommended defaults from the live assessment:
+
+- Keep `ollama-gpu` on `proxmox-03` as an optional inference endpoint only. The observed 4-GiB RTX 3050 Ti had about 1.1 GiB free while `llama3.2:3b` was resident; its 10-GiB container had nearly all 2-GiB swap consumed. That existing model is only a candidate for later tool/citation/offline evaluation, not a production choice. Do not place the full app/library/INTERCEPT stack on this guest or infer performance from its model list.
+- Do not add the app to the existing `pantry-helper` guest. Approve and size a separate host/storage target before packaging. Keep Offline Prepper's stores, Pantry Helper's database and its browser-local emergency-plan/pet data separate.
+- Begin with text-extractable PDF/EPUB/HTML/TXT and no OCR. Import only material the household owns or has permission to process. Do not enable automatic remote sync until per-item rights for storage, extraction/indexing and updates are recorded; the reviewed Ready.gov page is not a general open license or a verified sync API.
+- Treat the INTERCEPT archive as source only. Its project declares Apache-2.0, but dependency/native-tool rights, reproducible builds, configuration, compatible receivers and selected modes remain unreviewed. A single RTL2838 USB device was visible on `hermes-01`; retired ADS-B/INTERCEPT services are inactive/removed. No Meshtastic node or ham transceiver/interface is confirmed in the inspected NetBox records or host probe; this does not prove none exists elsewhere.
+- Restrict agents to explicit typed local app APIs; do not expose shell, arbitrary file/SQL access, host administration, cloud inference or unconfigured endpoints. Require a separate operator confirmation for each RF emission.
+
+Task 0 remains **open** until Brandon chooses the app host/storage, confirms source/format policy, identifies and authorizes radio hardware, selects any INTERCEPT modes after dependency/license review, approves the Pantry Helper same-origin route and offline enrichment path, and accepts the exact tool/confirmation/audit catalog. See the decision record for evidence, limits and the full unresolved list.
 
 ## Open items for planning
 
-- Select the starter book list and verify each source's license/permission before acquiring or importing it.
-- Inspect the intended host's live inference/indexing capacity before selecting a model and settings.
-- Decide whether to keep the proposed text-extractable PDFs/EPUBs-only limit or include OCR for scans.
-- Identify configured resource sources and confirm their rights/permission for automatic synchronization.
-- Inspect INTERCEPT's archived runtime/dependency manifests and verify host/receiver compatibility before selecting its packaging and hardware profile.
-- Choose the Meshtastic node and ham-radio transceiver models/control interfaces to support first; verify required host connections and safe test methods.
-- Define the exact app-scoped agent tool inventory, reversible-action/undo policy, audit trail, and confirmation UI for destructive/external actions and RF emission; do not grant arbitrary shell or host-administration access.
-- Select the packaging/installation method and supported host; verify that it can carry the local model, full INTERCEPT module, synced library, and radio-support dependencies while restarting offline.
-- Confirm whether Pantry Helper should be bundled as an isolated app module, connected through a data bridge, or supported through import/export; verify offline handling for local vision, product lookup, and browser-local Emergency Plan/pet data.
+- Select the starter book list and verify each source's license/permission before acquiring or importing it; automatic sync has no approved source yet.
+- Select and approve a dedicated app host/storage budget. `ollama-gpu` capacity and the existing `pantry-helper` guest have been inspected but neither is approved to host the full stack.
+- Approve the text-extractable PDF/EPUB/HTML/TXT default or choose an OCR scope for scans.
+- Identify the Meshtastic node, ham-radio transceiver and supported interfaces; verify location/permission and safe test methods. No such hardware was confirmed in the inspected NetBox records or host probe; that does not prove none exists elsewhere.
+- Choose any INTERCEPT first-release modes after reviewing component licenses, build reproducibility, legal/authorization boundaries and compatible hardware. Do not restore the retired service or old auth database.
+- Approve the typed local agent tool inventory, reversible-action/undo policy, audit trail and confirmation UI for destructive/external actions and RF emission; do not grant arbitrary shell or host-administration access.
+- Confirm Pantry Helper's same-origin proxy path and local/cached vision/catalog behavior while preserving its existing database and browser-local data.
+- Approve the decisions in [`docs/superpowers/specs/2026-11-19-offline-prepper-task-0-decisions.md`](../superpowers/specs/2026-11-19-offline-prepper-task-0-decisions.md) before implementation begins.
 - Define extraction/indexing coverage per supported format and preserve page/section references where possible.

@@ -43,22 +43,24 @@ The product spans independent subsystems, so build and verify these as separatel
 
 ### Task 0: Resolve deployment and integration prerequisites
 
+**Gate status (2026-11-19):** Read-only assessment is recorded in [`docs/superpowers/specs/2026-11-19-offline-prepper-task-0-decisions.md`](../superpowers/specs/2026-11-19-offline-prepper-task-0-decisions.md). Recommendations are not approvals; Task 0 and design approval remain open. Do not begin application implementation, install/pull a model, alter services/network/hardware, transmit RF, download copyrighted resources, migrate Pantry Helper data, or deploy until the owner resolves the listed choices.
+
 **Files:**
-- Read: `docs/superpowers/specs/2026-11-18-offline-prepper-design.md`
+- Read: `docs/design/offline-prepper-design.md`
 - Read: `/root/pantry-helper/README.md` and its Emergency Plan plans/specs
 - Read: `/root/archive-retired/intercept/intercept-host-20261101T142054-0600.tar.gz` (source only; do not restore the old service)
-- Create: `docs/superpowers/specs/2026-11-19-offline-prepper-workstreams.md`
+- Create: `docs/superpowers/specs/2026-11-19-offline-prepper-task-0-decisions.md`
 
-**Deliverable:** A short set of approved sub-specs or decision records for app/runtime, local LLM, resource sync, INTERCEPT, Pantry Helper, Meshtastic, and ham radio. Capture supported host, actual radio/node models and interfaces, rights-cleared resource sources, model-fit limits, and the agent tool/approval boundary. For Pantry Helper, record the chosen integration and data-preservation behavior. The INTERCEPT archive checksum is verified in the retirement record; its deployment config, environment, virtualenv, and auth database are not in the source archive.
+**Deliverable:** A concise recommendation/decision record for app/runtime, local LLM, resource sync, INTERCEPT, Pantry Helper, Meshtastic, ham radio, and the agent tool/approval boundary. Record live evidence, unknowns and owner choices separately; do not label any recommendation approved. The INTERCEPT archive checksum is verified in the retirement record; its deployment config, environment, virtualenv, and auth database are not in the source archive.
 
-- [ ] Verify target host capacity and storage for the app, model, corpus, indexes, and INTERCEPT dependencies before selecting a model or packaging.
-- [ ] Inventory the actual Meshtastic node, ham transceiver, SDRs, and host connectivity; identify supported protocols and safe test methods.
-- [ ] Inspect the archived INTERCEPT dependency manifests and feature requirements without launching or restoring it.
-- [ ] Identify permitted resource sources and document sync scope, update cadence, licensing, and offline retention behavior.
-- [ ] Define the app-scoped agent tool inventory for every enabled Offline Prepper workflow, plus the confirmation, undo, and audit behavior for sensitive actions. No arbitrary host shell/admin tools; no autonomous RF transmission.
-- [ ] Inspect Pantry Helper's FastAPI/React services, database, Emergency Plan/pet localStorage, and any cloud-dependent vision/catalog calls.
-- [ ] Decide Pantry Helper integration shape (recommended: isolated bundled service through the same local app origin); define preservation of existing DB and browser-local data, plus offline behavior for vision and catalog lookups.
-- [ ] Record the decisions and tests that gate each independent workstream.
+- [x] Inspect the current inference guest/model and existing Pantry Helper guest capacity; document limits. **No app host or production model is selected.**
+- [ ] Identify/authorize the actual Meshtastic node, ham transceiver and interface; confirm where each is attached and safe test methods. NetBox has no matching radio/node record; `hermes-01` exposes one RTL2838 USB device, but its re-use is not approved.
+- [x] Inspect the archived INTERCEPT dependency manifests/features without launching/restoring it; record missing runtime/auth data and unresolved bundled dependency licenses/build reproducibility.
+- [x] Review rights terms for a source candidate and define a conservative format/import recommendation. **No automatic source, license for indexing, update cadence or sync schedule is approved.**
+- [x] Propose typed app-scoped tools and safety boundaries for supported workflows. **Final schemas, confirmation UX, audit retention and workflow enablement remain open.**
+- [x] Inspect Pantry Helper's FastAPI/React architecture, database configuration, Emergency Plan/pet `localStorage`, and cloud-dependent vision/catalog paths. Recommend isolation and data preservation; the active origin/proxy path and offline enrichment choice remain unconfirmed.
+- [x] Record recommendations, live evidence, explicit unknowns, and workstream gates in the Task 0 decision record.
+- [ ] Resolve the owner choices listed in that decision record and obtain design approval before any implementation.
 
 ### Task 1: Self-contained local app shell and lifecycle
 
