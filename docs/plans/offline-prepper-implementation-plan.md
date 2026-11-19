@@ -23,7 +23,7 @@
 - Use only rights-cleared resources; do not acquire or redistribute copyrighted books without permission.
 - No public exposure or remote-access feature in the initial release.
 - Compatible radio/SDR devices and any required system tools remain physical prerequisites; report missing hardware plainly.
-- Local agent tools are allowlisted; proposed safe default is read-only until a more specific scope and approval policy is confirmed.
+- Agents should handle all supported Offline Prepper workflows through explicitly allowlisted local application APIs, without arbitrary shell, general host administration, cloud inference, or unconfigured external services. Ordinary reversible in-app tasks may run when authorized by the user's request; destructive/irreversible data changes, external writes/publication, and communications to other people require confirmation. Configured rights-cleared resource sync follows its automatic-sync policy; agents cannot add destinations. Every RF emission, including Meshtastic sends and ham transmission, requires explicit operator confirmation; agents/background jobs never transmit autonomously.
 - UI completion requires real desktop/mobile inspection, primary-flow and error-state exercise, and screenshots; code/tests alone do not pass visual acceptance.
 
 ## Review Focus
@@ -33,7 +33,7 @@
 - Model missing, unloaded, or too large for the selected host: keep library/search usable, explain the state, and never fall back to cloud.
 - Required SDR, Meshtastic, or ham hardware is absent or inaccessible: show a recoverable readiness state without crashing other features.
 - Pantry Helper is accessed through a new origin or offline vision/catalog sources are missing: preserve its existing inventory and browser-local checklist data, and leave manual workflows usable.
-- An agent attempts a write, a privileged command, or radio transmission: deny unapproved actions; transmission requires a separate explicit operator action.
+- An agent invokes an unallowlisted tool, host-shell/admin action, destructive change, external write/communication, or RF send: reject or require the corresponding explicit confirmation, with no autonomous transmission.
 
 ---
 
@@ -55,7 +55,7 @@ The product spans independent subsystems, so build and verify these as separatel
 - [ ] Inventory the actual Meshtastic node, ham transceiver, SDRs, and host connectivity; identify supported protocols and safe test methods.
 - [ ] Inspect the archived INTERCEPT dependency manifests and feature requirements without launching or restoring it.
 - [ ] Identify permitted resource sources and document sync scope, update cadence, licensing, and offline retention behavior.
-- [ ] Confirm the allowed local agent tools. Until confirmed, plan read-only tools only; state-changing actions require user approval and no agent may transmit.
+- [ ] Define the app-scoped agent tool inventory for every enabled Offline Prepper workflow, plus the confirmation, undo, and audit behavior for sensitive actions. No arbitrary host shell/admin tools; no autonomous RF transmission.
 - [ ] Inspect Pantry Helper's FastAPI/React services, database, Emergency Plan/pet localStorage, and any cloud-dependent vision/catalog calls.
 - [ ] Decide Pantry Helper integration shape (recommended: isolated bundled service through the same local app origin); define preservation of existing DB and browser-local data, plus offline behavior for vision and catalog lookups.
 - [ ] Record the decisions and tests that gate each independent workstream.
@@ -85,17 +85,18 @@ The product spans independent subsystems, so build and verify these as separatel
 - [ ] Add tests for WAN-unavailable use, interrupted sync, malformed items, duplicate items, and license/source metadata.
 - [ ] Surface last-success, sync-in-progress/failure, and offline-cache status in the main UI.
 
-### Task 3: Local LLM chat and constrained agent runtime
+### Task 3: Local LLM chat and full-scope app-agent runtime
 
 **Proposed files:**
 - Create: `src/offline_prepper/llm/client.py`, `chat.py`, `agent.py`, `tools.py`
 - Create: `templates/chat.html`
-- Test: `tests/llm/test_chat_local.py`, `test_agent_tools.py`, `test_no_cloud_fallback.py`
+- Test: `tests/llm/test_chat_local.py`, `test_agent_tools.py`, `test_agent_confirmations.py`, `test_agent_no_host_shell.py`, `test_agent_rf_gate.py`, `test_no_cloud_fallback.py`
 
 - [ ] Probe the selected local model/runtime on the approved host; verify model fit, generation, structured/tool-call behavior, and offline startup before enabling it.
 - [ ] Implement source-grounded chat with document/page citations and explicit “not covered” responses; stop or degrade cleanly if the model is unavailable.
-- [ ] Implement only the confirmed local tool allowlist. Deny tools outside the allowlist and require approval for state-changing operations.
-- [ ] Test a real end-to-end local tool-call loop with WAN disconnected; prove no prompt, completion, or tool call reaches a hosted model.
+- [ ] Implement app-scoped tools covering the enabled library/resource-sync, readiness/service lifecycle, Pantry Helper, INTERCEPT, Meshtastic, and ham-radio workflows; deny tools outside the allowlist and do not expose general host shell/admin access.
+- [ ] Allow requested reversible in-app tasks; require explicit confirmation for destructive/irreversible data changes, external writes/publication, and communications to other people. Configured rights-cleared resource sync keeps its automatic-sync policy. Require explicit operator confirmation for every RF emission, including mesh sends; agents and background jobs cannot transmit.
+- [ ] Test representative end-to-end tasks across enabled workflows with WAN disconnected; prove no prompt/completion/tool call reaches a hosted model, no unallowlisted tool runs, and all confirmation/RF gates fail closed.
 
 ### Task 4: INTERCEPT bundled module
 
@@ -132,6 +133,7 @@ The product spans independent subsystems, so build and verify these as separatel
 
 - [ ] Implement local-node connection using the approved model/interface from Task 0; no cloud relay.
 - [ ] Support offline send/receive, message history/status, and locally stored operating guidance.
+- [ ] Let agents prepare and preview messages, but require the operator to explicitly confirm each Meshtastic send; no autonomous mesh transmission.
 - [ ] Test with a simulator or test node for disconnected internet, reconnect, missing node, and malformed/disconnected sessions; ensure no silent message loss.
 
 ### Task 7: Ham-radio integration
@@ -151,7 +153,7 @@ The product spans independent subsystems, so build and verify these as separatel
 - Create: `docs/OPERATIONS.md`, `docs/OFFLINE-TEST.md`
 - Test: `tests/e2e/` and visual captures under `tests/evidence/`
 
-- [ ] Exercise the complete primary workflow at desktop and phone sizes: first-run setup, library search/cited chat, agent tool call, resource sync, INTERCEPT, Meshtastic, and ham-radio status/actions.
+- [ ] Exercise the complete primary workflow at desktop and phone sizes: first-run setup, library search/cited chat, agent tasks across enabled modules, resource sync, INTERCEPT, Pantry Helper, Meshtastic, and ham-radio status/actions.
 - [ ] Exercise empty library, disconnected WAN, failed sync, missing model, missing hardware, and rejected agent/transmit actions.
 - [ ] Inspect actual rendered UI for legibility, hierarchy, clipping/overflow, keyboard/focus and input accessibility; attach screenshots as evidence.
 - [ ] Disconnect WAN and restart the deployment; prove all promised offline features work and capture network evidence showing no runtime cloud dependency.
@@ -160,4 +162,4 @@ The product spans independent subsystems, so build and verify these as separatel
 
 ## Release Gate
 
-Release is not complete until the system has passed the WAN-disconnected restart test, local LLM chat and agent tool-loop checks, resource-sync failure preservation, INTERCEPT lifecycle test, Pantry Helper offline/data-preservation checks, Meshtastic send/receive test, controlled ham-radio transmit-guard test, and desktop/mobile visual QA. Physical hardware compatibility and model-fit claims must name the exact tested devices/host; unsupported combinations must be disclosed rather than guessed.
+Release is not complete until the system has passed the WAN-disconnected restart test, local LLM chat and cross-workflow agent checks, no-cloud/no-host-shell and confirmation-gate tests, resource-sync failure preservation, INTERCEPT lifecycle test, Pantry Helper offline/data-preservation checks, explicit-confirmation tests for Meshtastic sends and ham transmission, and desktop/mobile visual QA. Physical hardware compatibility and model-fit claims must name the exact tested devices/host; unsupported combinations must be disclosed rather than guessed.
