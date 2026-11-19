@@ -1,0 +1,120 @@
+# Offline Prepper — design
+
+**Status:** design draft for Brandon's approval. No application code, purchases, book downloads, or deployment are authorized by this document alone.
+
+## Intent
+
+Create a home-use preparedness reference that remains useful when internet access is unavailable: a curated collection of survival/prepping books and guides, plus AI-powered chat that answers from that local collection and cites its sources. The project is for practical household readiness, not tactical or offensive use.
+
+## Goals
+
+- Make selected books and guides available offline, searchable by title and full text where permitted.
+- Let a user ask natural-language questions and receive answers grounded in the locally available sources, with page/section citations when the source format permits.
+- Run a local LLM for chat and agent use, with no cloud inference or remote fallback.
+- Make uncertainty visible: if the local library does not support an answer, say so rather than filling gaps with unsourced model knowledge.
+- Keep the core reading, search, and chat functions independent of cloud services and internet access.
+- Automatically sync configured, rights-cleared resources when internet connectivity is available; never make syncing or internet access a runtime dependency.
+- Include the full INTERCEPT SDR/SIGINT application as a bundled, isolated local module within Offline Prepper, rather than porting its feature set into the main application.
+- Support offline Meshtastic mesh messaging through a locally connected node, with locally stored guides/resources.
+- Include offline ham-radio references and connect compatible transceivers for monitoring/logging and deliberate, operator-controlled transmission.
+- Make the software self-contained and straightforward to install, start, and use from one guided setup and one local interface.
+- Support the existing Pantry Helper project from Offline Prepper while preserving Pantry Helper's own inventory and emergency-plan data boundaries.
+
+## Proposed first version
+
+A small, self-hosted web application on the home network. It serves a local library and search/chat interface; a locally running language model handles chat, retrieval, and agent tasks using a configured local tool set. Inference and agent execution remain local, with no cloud fallback. Package and manage the required software as one self-contained local deployment with a guided first-run setup and one user-facing interface; normal operation should not require shell commands or separate service administration. Once setup has installed/synced its required resources and model, the full intended experience must work with internet disconnected, including after restart. When connectivity is available, the app automatically syncs configured, rights-cleared resources into its local collection. Sync must not interrupt or be required for offline use. The reader and search should continue to work even if the model service is stopped. The UI should clearly distinguish source-backed answers from unanswered questions and show the underlying book/document and page or section.
+
+Bundle the complete INTERCEPT application inside the Offline Prepper deployment as an isolated local module/service, exposed through the Offline Prepper interface. Keep its dependencies and lifecycle separated from the main library/chat service rather than porting its many SDR features into that codebase. INTERCEPT was retired and its source archive is incomplete as a deployment: rebuild its environment and authentication/configuration for this integration; do not restore the deleted service or old auth database. The verified source archive is Apache-2.0 licensed.
+
+Meshtastic must work through a locally connected node without internet, for mesh send/receive and locally stored operating guides; it must not rely on a cloud relay. Ham-radio support includes offline reference material and a hardware integration layer for compatible transceivers, including receive/monitoring and logging. Any transmission must be explicitly initiated by the operator from the UI; neither the AI nor a background task may transmit autonomously. Exact node/radio models and supported control interfaces remain to be selected during planning.
+
+Pantry Helper support must preserve its existing inventory, recipes/meal planning, and Emergency Plan capabilities as applicable. Its regular stock data is database-backed, while Emergency Plan checklist and pet-supply entries are browser-local today; do not merge or silently migrate these stores. The proposed integration is to bundle Pantry Helper as a separate local module visible in the same Offline Prepper interface, pending confirmation of the exact integration/data-sharing boundary. Its core workflows must remain usable offline; cloud vision or external product-catalog enrichment must use a configured local/cached path or report unavailable without breaking manual inventory and planning.
+
+The first version should use a deliberately small, rights-respecting starter collection: public-domain, openly licensed, or personally supplied material that the household has permission to store and process. Do not scrape or redistribute copyrighted books. The implementation should record bibliographic metadata and source/license information for each item. The exact titles and acquisition workflow remain to be decided during planning.
+
+## Approaches considered
+
+1. **Local-network web app plus local model — recommended and selected as the starting proposal.** One maintained service makes the library accessible from household devices; no cloud or internet is required at runtime. It assumes the server, local network, and power are available.
+2. **Portable laptop/mini-PC kit.** Better if the normal home server or network is unavailable, but adds a dedicated device, duplicated storage, and extra maintenance. Defer unless power/network resilience is a first-version requirement.
+3. **Offline library without AI.** Most reliable and simplest to maintain, but misses the requested AI-powered chat. Keep as a degraded mode within option 1 rather than the whole product.
+
+## Constraints and safety boundaries
+
+- Offline means the complete intended reading, search, and local-AI chat experience works with internet disconnected, assuming the home server, LAN, and power remain available. No cloud inference, hosted embeddings, external search, analytics, or required internet calls are allowed at runtime. Resource sync happens automatically when internet is available, using configured, rights-cleared sources; sync failure must not degrade the already-installed offline experience.
+- Self-contained refers to the software stack, model, and synced resources being managed locally as one deployment; compatible radio/SDR devices remain external hardware requirements. The first installation may need connectivity to obtain permitted resources and model/runtime files, but the installed system must restart and operate offline without external accounts or services.
+- Pantry Helper's database-backed inventory and browser-local Emergency Plan/pet-supply data remain separate unless a future approved design specifies a safe, reversible bridge. If deployment changes browser origin, preserve access to existing browser-local data or use an explicit verified non-destructive migration.
+- A home-network service is not power-independent. During a power outage it works only while the server and network have power; this design does not yet include UPS sizing or a portable fallback.
+- INTERCEPT features that use local receivers require compatible, connected hardware and their native system tools. Features that depend on remote services or live internet data cannot provide live results offline; retain and label cached/synced data where available, and clearly mark a feature unavailable when it cannot work offline.
+- The archived INTERCEPT README warns that some RF/Wi-Fi/Bluetooth functions require authorization and may be legally restricted. Keep an authorization/compliance notice visible and require explicit enablement for monitoring/capture modes.
+- Meshtastic and ham-radio operation require compatible local hardware. Transmission controls must be explicit operator actions, never AI-generated or automatic; users are responsible for operating within applicable licensing and radio regulations.
+- Agent tools are local and explicitly allowlisted; no cloud agent or external model fallback is permitted. Until the tool/approval policy is finalized, treat read-only local actions as the proposed default and require user approval before state changes; radio transmission always requires a separate explicit operator action.
+- Chat responses must identify their source documents and must not imply that retrieved text is authoritative, current, or a substitute for emergency services, medical care, or local official guidance. Display the edition/publication date when known.
+- If retrieval returns no relevant material, the answer should state that the local library does not cover the question. No silent fallback to remote AI.
+- No public exposure, external publication, or AWS deployment in this design. No personal household inventory, medical profile, or contact list is collected in the initial scope.
+- The system should be usable on common phones/tablets and desktop browsers on the home network; exact supported devices and accessibility details are builder decisions unless Brandon specifies otherwise.
+
+## Non-goals
+
+- Buying hardware, batteries, books, or subscriptions.
+- Automatically downloading or redistributing copyrighted books.
+- Building a general-purpose internet chatbot or disaster-management authority.
+- Public hosting, AWS testing, multi-household accounts, or remote access.
+- A portable/off-grid power solution in the first version.
+- Merging INTERCEPT's legacy code and dependency stack into the main library/chat service.
+
+## Builder decisions
+
+Choose the smallest maintained stack compatible with the lab's existing services. Prefer established local model and document-indexing components over custom inference or a bespoke vector database. Keep the book files in a plainly backed-up directory with metadata and make the indexed search data reproducible from those source files. The app should degrade cleanly if the model is unavailable. Package INTERCEPT as an isolated local service/module managed as part of Offline Prepper, with no public exposure and with required hardware/system dependencies explicitly detected and reported. Keep setup, service lifecycle, resource-sync status, and hardware readiness accessible from one guided setup and one home interface.
+
+## Acceptance criteria for the first usable release
+
+1. With internet disconnected, a household device on the local network can open the library, search documents, and submit chat questions to the local model; no core feature requires WAN access.
+2. Chat answers that use library content identify the relevant document and page/section; unsupported questions are explicitly marked as not covered by the library.
+3. Stopping the model service does not prevent browsing or searching the library.
+4. With internet available, configured rights-cleared resources sync automatically; a sync failure leaves existing local resources usable. No runtime request leaves the local network; verify through configuration review, network observation, and a test with WAN disconnected.
+5. Each imported title has bibliographic and rights/source metadata; no unlicensed book content is included.
+6. The running UI is exercised at desktop and phone-sized viewports, including empty library, loading/model unavailable, successful cited answer, and no-source answer states. Screenshots are included with the release.
+7. README documents installation, offline operation, importing permitted documents, backups, model start/stop, limitations, and recovery.
+8. INTERCEPT is available through Offline Prepper without internet after installation; modules requiring local hardware report missing devices clearly, and internet-dependent modules use labeled cached data or explain why live operation is unavailable offline.
+9. INTERCEPT's local module starts/stops with Offline Prepper, remains isolated from its library/chat service, and is not exposed as the retired standalone service.
+10. With internet disconnected, a compatible local Meshtastic node can send and receive mesh messages through Offline Prepper; the app also exposes locally stored Meshtastic and ham-radio references.
+11. A supported ham transceiver can be monitored/logged and transmission is available only through an explicit operator action; no AI response or background sync can key a transmitter. Verify against a simulator or controlled test setup before any authorized live RF test.
+12. With internet disconnected, the local LLM completes chat and at least one end-to-end agent tool-use loop. Verify inference/tool calls remain local, cloud fallback is disabled, and unapproved state-changing actions are blocked.
+13. A new user can install/initialize the complete software stack through a guided path, then launch and manage normal use from one local interface without routine shell commands or separate service administration.
+14. On startup and in the UI, show clear offline/online and resource-sync status, local-model readiness, and Meshtastic/ham/INTERCEPT hardware or dependency readiness, with actionable plain-language guidance for missing components.
+15. Pantry Helper's core inventory and Emergency Plan workflows are accessible from Offline Prepper offline; its existing data stores remain intact, with no silent merge/reset. Online-only vision/catalog features degrade clearly when their local/cache data is unavailable.
+
+## Builder check
+
+An independent builder review identified three decisions that materially affect the implementation plan:
+
+1. **Outage boundary — answered:** Brandon requires the full intended app to work when disconnected from the internet. The current proposal assumes the home server, LAN, and power remain available; server/network/power outage operation is not included.
+2. **Compute capacity:** What host hardware is available for local inference and indexing? Capacity determines feasible model and indexing choices and could change whether the local-chat design meets expectations. This can be checked during planning if the intended host is identified.
+3. **Source formats:** Will the starter library include scans or other documents needing OCR, or only text-extractable files? OCR changes ingestion scope and can affect page/section citation reliability.
+
+The builder skipped title selection and routine stack/UI choices as appropriate to leave for planning or the implementer. Risk noted: unknown source formats may add OCR and citation work. INTERCEPT integration adds a substantial native-tool and hardware matrix; verify compatibility before promising every radio mode on the selected host.
+
+## Confirmed requirement and remaining planning defaults
+
+- **Confirmed:** the full intended experience must work without internet, and configured resources should sync automatically when internet is available. Sync is not a runtime dependency and must not make offline use fail.
+- **Confirmed:** a local LLM must power both chat and agent use, without cloud inference or remote fallback.
+- **Confirmed:** include the full INTERCEPT application within Offline Prepper as an isolated bundled module/service, not as a separate standalone deployment and not as a port into the main app.
+- **Confirmed:** support offline Meshtastic messaging through a local node, and ham-radio reference plus compatible transceiver monitoring/logging and operator-controlled transmit.
+- **Confirmed:** the product should be self-contained and easy to use; the proposed interpretation is one locally managed deployment, guided setup, and one user-facing interface. External radio devices remain hardware requirements.
+- **Confirmed:** support the Pantry Helper project. **Integration boundary still open:** proposed default is a bundled, isolated local module with separate persistence; no inventory/plan data merge or migration without an approved design.
+- **Current scope assumption:** the home server, LAN, and power remain available during internet disconnection; a portable fallback and operation through server/network/power outages are not included.
+- **Proposed, unconfirmed format default:** start with text-extractable PDFs/EPUBs; defer OCR for scanned books unless approved.
+- During planning, inspect the proposed host's actual capacity before selecting a local model; this is a verification task, not an assumption that current hardware is sufficient.
+
+## Open items for planning
+
+- Select the starter book list and verify each source's license/permission before acquiring or importing it.
+- Inspect the intended host's live inference/indexing capacity before selecting a model and settings.
+- Decide whether to keep the proposed text-extractable PDFs/EPUBs-only limit or include OCR for scans.
+- Identify configured resource sources and confirm their rights/permission for automatic synchronization.
+- Inspect INTERCEPT's archived runtime/dependency manifests and verify host/receiver compatibility before selecting its packaging and hardware profile.
+- Choose the Meshtastic node and ham-radio transceiver models/control interfaces to support first; verify required host connections and safe test methods.
+- Define the local agent tool inventory and approval boundaries. Proposed default pending confirmation: local read-only tools only; require user approval for state changes, and never allow an agent to initiate radio transmission.
+- Select the packaging/installation method and supported host; verify that it can carry the local model, full INTERCEPT module, synced library, and radio-support dependencies while restarting offline.
+- Confirm whether Pantry Helper should be bundled as an isolated app module, connected through a data bridge, or supported through import/export; verify offline handling for local vision, product lookup, and browser-local Emergency Plan/pet data.
+- Define extraction/indexing coverage per supported format and preserve page/section references where possible.

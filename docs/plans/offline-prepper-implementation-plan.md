@@ -1,0 +1,163 @@
+# Offline Prepper Implementation Plan
+
+> **For agentic workers:** Use `superpowers:executing-plans` to implement this plan task-by-task. Native execution was selected. Each task must be verified before moving on.
+
+**Goal:** Build a self-contained home-network preparedness app that remains useful without internet, syncs permitted resources when online, and includes local AI, INTERCEPT, Pantry Helper, Meshtastic, and ham-radio support.
+
+**Architecture:** One local web interface manages the library, LLM chat/agents, sync and device readiness. A locally managed deployment coordinates the main app, local model runtime, and isolated INTERCEPT and Pantry Helper services; expose them through the same local app origin rather than separate user-facing services. Keep their data stores isolated. Radio integrations connect to compatible local devices. Nothing in the runtime depends on the internet, and sync updates preserve the last usable local copy.
+
+**Tech Stack:** Proposed for review: Python/Flask for the main web app, SQLite FTS5 for local text search, Ollama for local inference, and Docker Compose for the self-contained service stack. Keep INTERCEPT and the existing FastAPI/React Pantry Helper app isolated from the main app. Select Meshtastic and ham-radio adapters only after inspecting the actual node, transceiver, host, and connection interfaces; no remote LLM fallback.
+
+**Spec:** [`docs/design/offline-prepper-design.md`](../design/offline-prepper-design.md)
+
+## Global Constraints
+
+- Full intended operation after setup with WAN disconnected, assuming the home server, LAN, and power are available.
+- Automatic sync only while internet is available; it must never be required for offline operation or replace the last good local copy on failure.
+- Use only locally available LLM inference and agent execution; disable cloud fallback.
+- Bundle INTERCEPT as an isolated module managed by Offline Prepper; do not restore the deleted standalone service or old auth database.
+- Support Pantry Helper as an isolated local service/module; preserve its database-backed inventory and browser-local Emergency Plan/pet data; no silent data merge or migration.
+- Pantry Helper core inventory and emergency-plan functions must work offline; cloud vision and external catalog lookups require local/cached alternatives or clear unavailable states.
+- Meshtastic must communicate through a local node without a cloud relay.
+- Ham-radio transmit is user initiated from the UI; no AI or background process may key a transmitter.
+- Use only rights-cleared resources; do not acquire or redistribute copyrighted books without permission.
+- No public exposure or remote-access feature in the initial release.
+- Compatible radio/SDR devices and any required system tools remain physical prerequisites; report missing hardware plainly.
+- Local agent tools are allowlisted; proposed safe default is read-only until a more specific scope and approval policy is confirmed.
+- UI completion requires real desktop/mobile inspection, primary-flow and error-state exercise, and screenshots; code/tests alone do not pass visual acceptance.
+
+## Review Focus
+
+- WAN disappears during use or restart: core pages, local search, local LLM, and local device integrations remain available without external calls.
+- Resource sync is interrupted or receives invalid content: preserve the last good corpus/index and report sync state.
+- Model missing, unloaded, or too large for the selected host: keep library/search usable, explain the state, and never fall back to cloud.
+- Required SDR, Meshtastic, or ham hardware is absent or inaccessible: show a recoverable readiness state without crashing other features.
+- Pantry Helper is accessed through a new origin or offline vision/catalog sources are missing: preserve its existing inventory and browser-local checklist data, and leave manual workflows usable.
+- An agent attempts a write, a privileged command, or radio transmission: deny unapproved actions; transmission requires a separate explicit operator action.
+
+---
+
+## Workstreams
+
+The product spans independent subsystems, so build and verify these as separately reviewable workstreams, then integrate them. Do not start implementation until the design/plan is approved and Task 0 has resolved the hardware, host, resource, and agent-tool choices.
+
+### Task 0: Resolve deployment and integration prerequisites
+
+**Files:**
+- Read: `docs/superpowers/specs/2026-11-18-offline-prepper-design.md`
+- Read: `/root/pantry-helper/README.md` and its Emergency Plan plans/specs
+- Read: `/root/archive-retired/intercept/intercept-host-20261101T142054-0600.tar.gz` (source only; do not restore the old service)
+- Create: `docs/superpowers/specs/2026-11-19-offline-prepper-workstreams.md`
+
+**Deliverable:** A short set of approved sub-specs or decision records for app/runtime, local LLM, resource sync, INTERCEPT, Pantry Helper, Meshtastic, and ham radio. Capture supported host, actual radio/node models and interfaces, rights-cleared resource sources, model-fit limits, and the agent tool/approval boundary. For Pantry Helper, record the chosen integration and data-preservation behavior. The INTERCEPT archive checksum is verified in the retirement record; its deployment config, environment, virtualenv, and auth database are not in the source archive.
+
+- [ ] Verify target host capacity and storage for the app, model, corpus, indexes, and INTERCEPT dependencies before selecting a model or packaging.
+- [ ] Inventory the actual Meshtastic node, ham transceiver, SDRs, and host connectivity; identify supported protocols and safe test methods.
+- [ ] Inspect the archived INTERCEPT dependency manifests and feature requirements without launching or restoring it.
+- [ ] Identify permitted resource sources and document sync scope, update cadence, licensing, and offline retention behavior.
+- [ ] Confirm the allowed local agent tools. Until confirmed, plan read-only tools only; state-changing actions require user approval and no agent may transmit.
+- [ ] Inspect Pantry Helper's FastAPI/React services, database, Emergency Plan/pet localStorage, and any cloud-dependent vision/catalog calls.
+- [ ] Decide Pantry Helper integration shape (recommended: isolated bundled service through the same local app origin); define preservation of existing DB and browser-local data, plus offline behavior for vision and catalog lookups.
+- [ ] Record the decisions and tests that gate each independent workstream.
+
+### Task 1: Self-contained local app shell and lifecycle
+
+**Proposed files in the new `offline-prepper` project:**
+- Create: `compose.yaml`, `Dockerfile`, `pyproject.toml`
+- Create: `src/offline_prepper/app.py`, `src/offline_prepper/readiness.py`
+- Create: `templates/base.html`, `templates/dashboard.html`, `static/app.css`
+- Test: `tests/test_startup_offline.py`, `tests/test_readiness.py`
+
+- [ ] Create the minimal Flask app and single home screen; show internet/sync, model, and hardware readiness without blocking the rest of the app.
+- [ ] Add one guided setup/launch path that manages the local services together; normal use must not require shell commands or separate service administration.
+- [ ] Add startup/readiness tests with optional services and devices absent; core web/library routes still respond and the UI gives plain-language status.
+- [ ] Start the complete stack after removing WAN access and after a local restart; verify no runtime internet dependency.
+
+### Task 2: Local resource library and automatic sync
+
+**Proposed files:**
+- Create: `src/offline_prepper/library/manifest.py`, `ingest.py`, `search.py`, `sync.py`
+- Create: `resources/README.md`
+- Test: `tests/library/test_ingest.py`, `test_search.py`, `test_sync.py`
+
+- [ ] Implement permitted-file import, metadata, SQLite FTS5 search, and source/page citations for supported text-extractable formats.
+- [ ] Implement background sync for configured rights-cleared sources; use a validated manifest and preserve last-good files/index on failed, partial, or invalid updates.
+- [ ] Add tests for WAN-unavailable use, interrupted sync, malformed items, duplicate items, and license/source metadata.
+- [ ] Surface last-success, sync-in-progress/failure, and offline-cache status in the main UI.
+
+### Task 3: Local LLM chat and constrained agent runtime
+
+**Proposed files:**
+- Create: `src/offline_prepper/llm/client.py`, `chat.py`, `agent.py`, `tools.py`
+- Create: `templates/chat.html`
+- Test: `tests/llm/test_chat_local.py`, `test_agent_tools.py`, `test_no_cloud_fallback.py`
+
+- [ ] Probe the selected local model/runtime on the approved host; verify model fit, generation, structured/tool-call behavior, and offline startup before enabling it.
+- [ ] Implement source-grounded chat with document/page citations and explicit “not covered” responses; stop or degrade cleanly if the model is unavailable.
+- [ ] Implement only the confirmed local tool allowlist. Deny tools outside the allowlist and require approval for state-changing operations.
+- [ ] Test a real end-to-end local tool-call loop with WAN disconnected; prove no prompt, completion, or tool call reaches a hosted model.
+
+### Task 4: INTERCEPT bundled module
+
+**Proposed files:**
+- Create: `services/intercept/` packaging files (chosen after Task 0 dependency review)
+- Create: `src/offline_prepper/integrations/intercept.py`
+- Create: `deploy/intercept-proxy.conf`
+- Test: `tests/integrations/test_intercept_lifecycle.py`, `test_intercept_offline.py`, `test_intercept_proxy.py`
+
+- [ ] Rebuild the INTERCEPT runtime from the verified source archive in isolation; create fresh configuration/authentication rather than recovering the deleted auth database.
+- [ ] Manage its lifecycle from Offline Prepper and expose it through the same local app origin via a private reverse-proxy route; preserve its access control and do not re-create the retired standalone hostname/service.
+- [ ] Test that the proxy is reachable through Offline Prepper, the sidecar is not directly exposed, and access control is not bypassed.
+- [ ] Detect missing system tools and receiver hardware, and show clear status without taking down library/chat.
+- [ ] Validate offline startup and representative supported modes; label internet-dependent modes as cached/stale or unavailable when offline.
+
+### Task 5: Pantry Helper integration
+
+**Proposed files:**
+- Add the existing Pantry Helper service to the local deployment without merging its database into Offline Prepper.
+- Create: `src/offline_prepper/integrations/pantry_helper.py`, `deploy/pantry-helper-proxy.conf`
+- Test: `tests/integrations/test_pantry_helper_proxy.py`, `test_pantry_helper_offline.py`, `test_pantry_helper_data_preservation.py`
+
+- [ ] Confirm the integration mode in Task 0; recommended is the existing FastAPI/React app as an isolated local service, exposed under the same local app origin.
+- [ ] Preserve Pantry Helper's database-backed inventory and Emergency Plan/pet-supply behavior; do not merge databases or silently reset/migrate data.
+- [ ] If moving the UI to a different browser origin, provide a user-triggered, backup-first, non-destructive migration path for browser-local checklist/pet data or preserve access to the existing origin.
+- [ ] Keep manual inventory and Emergency Plan workflows usable offline; route image analysis to a configured local vision provider and use cached/local product data, or clearly mark optional online enrichment unavailable.
+- [ ] Test same-origin routing/access control, offline inventory and emergency-plan flows, interrupted/unavailable cloud enrichment, and preservation of existing DB/browser-local records.
+
+### Task 6: Meshtastic integration
+
+**Proposed files:**
+- Create: `src/offline_prepper/integrations/meshtastic.py`, `templates/meshtastic.html`
+- Test: `tests/integrations/test_meshtastic.py`
+
+- [ ] Implement local-node connection using the approved model/interface from Task 0; no cloud relay.
+- [ ] Support offline send/receive, message history/status, and locally stored operating guidance.
+- [ ] Test with a simulator or test node for disconnected internet, reconnect, missing node, and malformed/disconnected sessions; ensure no silent message loss.
+
+### Task 7: Ham-radio integration
+
+**Proposed files:**
+- Create: `src/offline_prepper/integrations/ham_radio.py`, `templates/ham_radio.html`
+- Test: `tests/integrations/test_ham_radio.py`, `test_transmit_guard.py`
+
+- [ ] Implement the approved transceiver control interface for monitoring/logging and offline reference access.
+- [ ] Gate every transmit operation behind a deliberate operator action that displays the selected radio/frequency/mode; no agent, sync job, startup hook, or retry may initiate transmission.
+- [ ] Test receive/logging and transmit controls using a simulator or controlled safe setup; verify disconnects, unavailable hardware, and denied authorization fail closed. Perform any live RF validation only under appropriate authorization.
+
+### Task 8: Integrated UX, offline acceptance, and release package
+
+**Files:**
+- Modify: `README.md`
+- Create: `docs/OPERATIONS.md`, `docs/OFFLINE-TEST.md`
+- Test: `tests/e2e/` and visual captures under `tests/evidence/`
+
+- [ ] Exercise the complete primary workflow at desktop and phone sizes: first-run setup, library search/cited chat, agent tool call, resource sync, INTERCEPT, Meshtastic, and ham-radio status/actions.
+- [ ] Exercise empty library, disconnected WAN, failed sync, missing model, missing hardware, and rejected agent/transmit actions.
+- [ ] Inspect actual rendered UI for legibility, hierarchy, clipping/overflow, keyboard/focus and input accessibility; attach screenshots as evidence.
+- [ ] Disconnect WAN and restart the deployment; prove all promised offline features work and capture network evidence showing no runtime cloud dependency.
+- [ ] Verify automatic sync resumes when connectivity returns without losing prior resources; document backup, restore, update, and recovery steps.
+- [ ] Ship only after tests, UI evidence, rights metadata, local-only inference verification, and full README/operations docs pass.
+
+## Release Gate
+
+Release is not complete until the system has passed the WAN-disconnected restart test, local LLM chat and agent tool-loop checks, resource-sync failure preservation, INTERCEPT lifecycle test, Pantry Helper offline/data-preservation checks, Meshtastic send/receive test, controlled ham-radio transmit-guard test, and desktop/mobile visual QA. Physical hardware compatibility and model-fit claims must name the exact tested devices/host; unsupported combinations must be disclosed rather than guessed.
