@@ -12,6 +12,7 @@ Create a home-use preparedness reference that remains useful when internet acces
 - Let a user ask natural-language questions and receive answers grounded in the locally available sources, with page/section citations when the source format permits.
 - Ground chat and agent answers with retrieval-augmented generation (RAG) over the local book library, and maintain a local knowledge graph (KG) of entities and relationships extracted from those books, both queryable offline.
 - Cache the complete library, indexes, and KG snapshot on mobile devices when online, so offline use covers the full collection rather than a partial subset.
+- Integrate fully with Hermes when it is available locally, and remain fully usable without Hermes; neither mode may depend on the internet.
 - Run a local LLM for chat and agent use, with no cloud inference or remote fallback.
 - Let local agents handle all tasks within Offline Prepper's supported workflows, not only library questions and search.
 - Make uncertainty visible: if the local library does not support an answer, say so rather than filling gaps with unsourced model knowledge.
@@ -42,6 +43,8 @@ RAG and the KG are core to the library rather than optional add-ons. Text is chu
 
 Full caching means that while the phone can reach the Offline Prepper service, it syncs the complete permitted library plus the search index, embedding index, and KG snapshot for offline use. Cache updates are incremental and atomic: an interrupted sync leaves the last complete cache usable and clearly dated, never a silently partial "complete" library. The mobile cache holds library content and indexes, not the server's model weights, unless on-device inference is separately approved. Cache size, encryption at rest, and retention remain planning decisions constrained by device storage.
 
+Hermes integration is a first-class mode, not a dependency: when a local Hermes instance is available on the home network, Offline Prepper integrates with it for chat/agent work through an explicit local API (no cloud), and when Hermes is absent it runs standalone on its own bundled local model and agent runtime. Both modes share the same library, RAG index, KG, confirmation gates, and local-only boundary. The UI must show which mode is active and what differs; no core workflow may exist only in Hermes mode. The exact integration surface (API/MCP/A2A or equivalent), capability-parity matrix, and per-mode model choices remain planning decisions.
+
 ## Approaches considered
 
 1. **Local-network web app plus local model plus mobile clients — recommended and selected as the starting proposal.** One maintained service makes the library accessible from household devices; iPhone and Android apps are thin clients over the LAN with a local library cache. No cloud or internet is required at runtime. It assumes the server, local network, and power are available.
@@ -69,6 +72,8 @@ Full caching means that while the phone can reach the Offline Prepper service, i
 - RAG and KG run entirely locally: no hosted embeddings, vector databases, graph services, or rerankers. Index and graph artifacts are stored and backed up with the library and rebuilt reproducibly from the source files.
 - The knowledge graph is derived, not authoritative: every entity and relationship retains provenance to its source document and page/section, and KG output must never be presented as a direct quotation or as sourced fact without that citation.
 - The mobile full cache contains library content, the search/embedding indexes, and the KG snapshot, not the server's model weights. It is stored with platform at-rest protection where available, respects device storage limits, and is updated atomically with a visible sync date; a stale or partial cache must not be presented as complete.
+- Hermes integration is local-only: no hosted Hermes service, cloud relay, or external account. In standalone mode the app must not require Hermes to start, answer questions, or perform supported agent tasks; integration-only features must be listed and degrade explicitly when Hermes is absent.
+- The same safety gates apply in both modes: typed local tools, explicit confirmation for destructive/external actions and every RF emission, and no autonomous transmission or host shell access.
 
 ## Non-goals
 
@@ -105,6 +110,8 @@ Choose the smallest maintained stack compatible with the lab's existing services
 18. With internet disconnected, chat answers use RAG retrieval over the local library and cite the retrieved document and page/section; unsupported questions are still marked as not covered.
 19. The local KG is queryable offline, returns entities/relationships with their source document and page, and can be rebuilt from the library sources with the recorded extraction model/version and no network access.
 20. After one complete online sync, a mobile device with the server unreachable can open, search, and read the full permitted library and query the cached KG snapshot; an interrupted sync preserves the previous complete cache and is labeled with its sync date rather than appearing current.
+21. With a local Hermes instance available, Offline Prepper integrates for chat/agent work over a local API, and all actions still pass the same confirmation/RF gates with no cloud inference.
+22. With Hermes absent, Offline Prepper starts and completes the core workflows (library, RAG chat with citations, KG query, mobile sync) on its own local model; the UI names the active mode, and no core feature or startup path depends on Hermes.
 
 ## Builder check
 
@@ -127,6 +134,7 @@ The builder skipped title selection and routine stack/UI choices as appropriate 
 - **Confirmed:** support the Pantry Helper project. **Integration boundary still open:** proposed default is a bundled, isolated local module with separate persistence; no inventory/plan data merge or migration without an approved design.
 - **Confirmed:** include iPhone and Android apps. **Mobile boundaries still open:** the proposed default is LAN-only clients with a cached library and no on-device inference; mobile stack, offline-cache scope, and signing/distribution remain planning decisions.
 - **Confirmed:** the book library must be fully integrated with RAG and a knowledge graph, and mobile apps must fully cache library content, indexes, and KG when online for offline use. **Implementation choices still open:** local embedding model, vector index, KG schema/store, extraction pipeline, cache size/encryption, and delta-sync mechanics.
+- **Confirmed:** full integration with Hermes and full operation without Hermes. **Still open:** the local integration surface, the capability-parity matrix, mode detection/UI, and which model each mode uses.
 - **Current scope assumption:** the home server, LAN, and power remain available during internet disconnection; a portable fallback and operation through server/network/power outages are not included.
 - **Recommended format default (not yet approved or implemented):** allow user-supplied/explicitly rights-cleared text-extractable PDF, EPUB, HTML and TXT; defer scanned PDFs/OCR unless approved and citation fidelity is tested.
 - During planning, inspect the proposed host's actual capacity before selecting a local model; this is a verification task, not an assumption that current hardware is sufficient.
@@ -160,3 +168,4 @@ Task 0 remains **open** until Brandon chooses the app host/storage, confirms sou
 - Confirm the Apple developer identity, macOS build host, and Android SDK/signing setup for private device installation; no public app-store release is planned.
 - Choose the local embedding model, vector index, KG schema/store, and extraction pipeline; verify they fit the approved host's compute/memory alongside the chat model.
 - Define the mobile full-cache budget, at-rest encryption, delta-sync and verification method, and how the app proves a cache is complete rather than partial.
+- Define the Hermes integration surface (local API/MCP/A2A), mode detection, the Hermes-vs-standalone capability matrix, and per-mode model choices; verify the standalone model fits the host without Hermes.
