@@ -1,6 +1,6 @@
 # Offline Prepper
 
-Offline Prepper is a proposed home-use preparedness reference: an offline-first local library and locally powered AI, with planned integrations for INTERCEPT, Pantry Helper, Meshtastic, and ham radio.
+Offline Prepper is a proposed home-use preparedness reference: an offline-first local library and locally powered AI, with planned integrations for INTERCEPT, Pantry Helper, Meshtastic, and ham radio, plus iPhone and Android apps that work as household-only LAN clients with a cached library.
 
 ## Project documents
 

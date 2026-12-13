@@ -20,6 +20,7 @@ Create a home-use preparedness reference that remains useful when internet acces
 - Include offline ham-radio references and connect compatible transceivers for monitoring/logging and deliberate, operator-controlled transmission.
 - Make the software self-contained and straightforward to install, start, and use from one guided setup and one local interface.
 - Support the existing Pantry Helper project from Offline Prepper while preserving Pantry Helper's own inventory and emergency-plan data boundaries.
+- Provide iPhone and Android apps that deliver the core Offline Prepper experience on household mobile devices without internet access.
 
 ## Proposed first version
 
@@ -33,9 +34,11 @@ Pantry Helper support must preserve its existing inventory, recipes/meal plannin
 
 The first version should use a deliberately small, rights-respecting starter collection: public-domain, openly licensed, or personally supplied material that the household has permission to store and process. Do not scrape or redistribute copyrighted books. The implementation should record bibliographic metadata and source/license information for each item. The exact titles and acquisition workflow remain to be decided during planning.
 
+iPhone and Android apps are part of the project. The proposed default is a mobile client that reaches the Offline Prepper service over the home LAN (no internet, no cloud relay) and keeps a local cache of the library for reading/search when the server is unreachable; chat and agent actions require the local model on the server unless on-device inference is separately approved. The apps are for the household's own devices: private/sideloaded distribution, not public app-store publication, in the initial scope. The exact mobile stack (native Swift/Kotlin versus a cross-platform framework) and the on-device-inference boundary remain planning decisions. Building/signing an iPhone app requires Apple tooling and an Apple developer identity; Android requires the Android SDK.
+
 ## Approaches considered
 
-1. **Local-network web app plus local model — recommended and selected as the starting proposal.** One maintained service makes the library accessible from household devices; no cloud or internet is required at runtime. It assumes the server, local network, and power are available.
+1. **Local-network web app plus local model plus mobile clients — recommended and selected as the starting proposal.** One maintained service makes the library accessible from household devices; iPhone and Android apps are thin clients over the LAN with a local library cache. No cloud or internet is required at runtime. It assumes the server, local network, and power are available.
 2. **Portable laptop/mini-PC kit.** Better if the normal home server or network is unavailable, but adds a dedicated device, duplicated storage, and extra maintenance. Defer unless power/network resilience is a first-version requirement.
 3. **Offline library without AI.** Most reliable and simplest to maintain, but misses the requested AI-powered chat. Keep as a degraded mode within option 1 rather than the whole product.
 
@@ -54,6 +57,9 @@ The first version should use a deliberately small, rights-respecting starter col
 - If retrieval returns no relevant material, the answer should state that the local library does not cover the question. No silent fallback to remote AI.
 - No public exposure, external publication, or AWS deployment in this design. No personal household inventory, medical profile, or contact list is collected in the initial scope.
 - The system should be usable on common phones/tablets and desktop browsers on the home network; exact supported devices and accessibility details are builder decisions unless Brandon specifies otherwise.
+- The iPhone and Android apps are household-only clients: they connect to the Offline Prepper service on the home LAN with no cloud relay, no internet dependency, and no public app-store distribution in the initial scope. They must not introduce telemetry, analytics, or hosted services.
+- Mobile offline depth is a planning decision: the proposed default caches the library for reading/search when the server is unreachable, while chat/agent use requires the local server model. On-device model inference is not in the first version unless separately approved, because phone memory, battery, and model quality differ substantially from the server host.
+- iOS builds require macOS/Xcode and an Apple signing identity; Android builds require the Android SDK. These toolchain requirements are external prerequisites, not something the Offline Prepper server can supply.
 
 ## Non-goals
 
@@ -85,6 +91,8 @@ Choose the smallest maintained stack compatible with the lab's existing services
 13. A new user can install/initialize the complete software stack through a guided path, then launch and manage normal use from one local interface without routine shell commands or separate service administration.
 14. On startup and in the UI, show clear offline/online and resource-sync status, local-model readiness, and Meshtastic/ham/INTERCEPT hardware or dependency readiness, with actionable plain-language guidance for missing components.
 15. Pantry Helper's core inventory and Emergency Plan workflows are accessible from Offline Prepper offline; its existing data stores remain intact, with no silent merge/reset. Online-only vision/catalog features degrade clearly when their local/cache data is unavailable.
+16. With internet disconnected, the iPhone and Android apps on the home LAN open the library, search documents, and submit chat questions to the local model; no app feature requires WAN access, and no mobile telemetry or hosted call is observed.
+17. The mobile apps keep the cached library readable/searchable when the Offline Prepper server is unreachable, clearly show the disconnected/server-unavailable state, and resume chat/agent features when the server returns; no app silently falls back to a cloud model.
 
 ## Builder check
 
@@ -105,6 +113,7 @@ The builder skipped title selection and routine stack/UI choices as appropriate 
 - **Confirmed:** support offline Meshtastic messaging through a local node, and ham-radio reference plus compatible transceiver monitoring/logging and operator-controlled transmit.
 - **Confirmed:** the product should be self-contained and easy to use; the proposed interpretation is one locally managed deployment, guided setup, and one user-facing interface. External radio devices remain hardware requirements.
 - **Confirmed:** support the Pantry Helper project. **Integration boundary still open:** proposed default is a bundled, isolated local module with separate persistence; no inventory/plan data merge or migration without an approved design.
+- **Confirmed:** include iPhone and Android apps. **Mobile boundaries still open:** the proposed default is LAN-only clients with a cached library and no on-device inference; mobile stack, offline-cache scope, and signing/distribution remain planning decisions.
 - **Current scope assumption:** the home server, LAN, and power remain available during internet disconnection; a portable fallback and operation through server/network/power outages are not included.
 - **Recommended format default (not yet approved or implemented):** allow user-supplied/explicitly rights-cleared text-extractable PDF, EPUB, HTML and TXT; defer scanned PDFs/OCR unless approved and citation fidelity is tested.
 - During planning, inspect the proposed host's actual capacity before selecting a local model; this is a verification task, not an assumption that current hardware is sufficient.
@@ -134,3 +143,5 @@ Task 0 remains **open** until Brandon chooses the app host/storage, confirms sou
 - Confirm Pantry Helper's same-origin proxy path and local/cached vision/catalog behavior while preserving its existing database and browser-local data.
 - Approve the decisions in [`docs/superpowers/specs/2026-11-19-offline-prepper-task-0-decisions.md`](../superpowers/specs/2026-11-19-offline-prepper-task-0-decisions.md) before implementation begins.
 - Define extraction/indexing coverage per supported format and preserve page/section references where possible.
+- Choose the mobile approach: native Swift/Kotlin versus a cross-platform framework; confirm the offline-cache scope (library read/search only versus broader workflows) and whether on-device inference is ever wanted.
+- Confirm the Apple developer identity, macOS build host, and Android SDK/signing setup for private device installation; no public app-store release is planned.

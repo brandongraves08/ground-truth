@@ -2,11 +2,11 @@
 
 > **For agentic workers:** Use `superpowers:executing-plans` to implement this plan task-by-task. Native execution was selected. Each task must be verified before moving on.
 
-**Goal:** Build a self-contained home-network preparedness app that remains useful without internet, syncs permitted resources when online, and includes local AI, INTERCEPT, Pantry Helper, Meshtastic, and ham-radio support.
+**Goal:** Build a self-contained home-network preparedness app that remains useful without internet, syncs permitted resources when online, includes local AI, INTERCEPT, Pantry Helper, Meshtastic, and ham-radio support, and ships iPhone and Android apps.
 
-**Architecture:** One local web interface manages the library, LLM chat/agents, sync and device readiness. A locally managed deployment coordinates the main app, local model runtime, and isolated INTERCEPT and Pantry Helper services; expose them through the same local app origin rather than separate user-facing services. Keep their data stores isolated. Radio integrations connect to compatible local devices. Nothing in the runtime depends on the internet, and sync updates preserve the last usable local copy.
+**Architecture:** One local web interface manages the library, LLM chat/agents, sync and device readiness. A locally managed deployment coordinates the main app, local model runtime, and isolated INTERCEPT and Pantry Helper services; expose them through the same local app origin rather than separate user-facing services. Keep their data stores isolated. Radio integrations connect to compatible local devices. iPhone and Android apps are household-only clients of the same local service: LAN-only, no cloud relay or telemetry, with a local library cache for when the server is unreachable. Nothing in the runtime depends on the internet, and sync updates preserve the last usable local copy.
 
-**Tech Stack:** Proposed for review: Python/Flask for the main web app, SQLite FTS5 for local text search, Ollama for local inference, and Docker Compose for the self-contained service stack. Keep INTERCEPT and the existing FastAPI/React Pantry Helper app isolated from the main app. Select Meshtastic and ham-radio adapters only after inspecting the actual node, transceiver, host, and connection interfaces; no remote LLM fallback.
+**Tech Stack:** Proposed for review: Python/Flask for the main web app, SQLite FTS5 for local text search, Ollama for local inference, and Docker Compose for the self-contained service stack. Keep INTERCEPT and the existing FastAPI/React Pantry Helper app isolated from the main app. Select Meshtastic and ham-radio adapters only after inspecting the actual node, transceiver, host, and connection interfaces; no remote LLM fallback. Mobile stack is undecided: native Swift/Kotlin or a cross-platform framework, chosen in Task 0; the iOS build needs macOS/Xcode plus an Apple signing identity, and Android needs the Android SDK.
 
 **Spec:** [`docs/design/offline-prepper-design.md`](../design/offline-prepper-design.md)
 
@@ -22,6 +22,8 @@
 - Ham-radio transmit is user initiated from the UI; no AI or background process may key a transmitter.
 - Use only rights-cleared resources; do not acquire or redistribute copyrighted books without permission.
 - No public exposure or remote-access feature in the initial release.
+- iPhone and Android apps are household-only clients: LAN-only, no cloud relay, telemetry, analytics, or hosted services; private/sideloaded distribution, no public app-store release in the initial scope.
+- Mobile offline depth follows the approved design: cached library reading/search when the server is unreachable; chat/agent use requires the local server model unless on-device inference is separately approved.
 - Compatible radio/SDR devices and any required system tools remain physical prerequisites; report missing hardware plainly.
 - Agents should handle all supported Offline Prepper workflows through explicitly allowlisted local application APIs, without arbitrary shell, general host administration, cloud inference, or unconfigured external services. Ordinary reversible in-app tasks may run when authorized by the user's request; destructive/irreversible data changes, external writes/publication, and communications to other people require confirmation. Configured rights-cleared resource sync follows its automatic-sync policy; agents cannot add destinations. Every RF emission, including Meshtastic sends and ham transmission, requires explicit operator confirmation; agents/background jobs never transmit autonomously.
 - UI completion requires real desktop/mobile inspection, primary-flow and error-state exercise, and screenshots; code/tests alone do not pass visual acceptance.
@@ -34,6 +36,7 @@
 - Required SDR, Meshtastic, or ham hardware is absent or inaccessible: show a recoverable readiness state without crashing other features.
 - Pantry Helper is accessed through a new origin or offline vision/catalog sources are missing: preserve its existing inventory and browser-local checklist data, and leave manual workflows usable.
 - An agent invokes an unallowlisted tool, host-shell/admin action, destructive change, external write/communication, or RF send: reject or require the corresponding explicit confirmation, with no autonomous transmission.
+- A mobile app loses the LAN/server or WAN: cached library remains readable/searchable, the unavailable state is explicit, and no cloud model or hosted service is used as a fallback.
 
 ---
 
@@ -60,6 +63,7 @@ The product spans independent subsystems, so build and verify these as separatel
 - [x] Propose typed app-scoped tools and safety boundaries for supported workflows. **Final schemas, confirmation UX, audit retention and workflow enablement remain open.**
 - [x] Inspect Pantry Helper's FastAPI/React architecture, database configuration, Emergency Plan/pet `localStorage`, and cloud-dependent vision/catalog paths. Recommend isolation and data preservation; the active origin/proxy path and offline enrichment choice remain unconfirmed.
 - [x] Record recommendations, live evidence, explicit unknowns, and workstream gates in the Task 0 decision record.
+- [ ] Choose the mobile stack (native Swift/Kotlin or cross-platform), offline-cache scope, and confirm the Apple/Android build and signing prerequisites.
 - [ ] Resolve the owner choices listed in that decision record and obtain design approval before any implementation.
 
 ### Task 1: Self-contained local app shell and lifecycle
@@ -148,14 +152,27 @@ The product spans independent subsystems, so build and verify these as separatel
 - [ ] Gate every transmit operation behind a deliberate operator action that displays the selected radio/frequency/mode; no agent, sync job, startup hook, or retry may initiate transmission.
 - [ ] Test receive/logging and transmit controls using a simulator or controlled safe setup; verify disconnects, unavailable hardware, and denied authorization fail closed. Perform any live RF validation only under appropriate authorization.
 
-### Task 8: Integrated UX, offline acceptance, and release package
+### Task 8: iPhone and Android apps
+
+**Proposed files (path depends on the Task 0 stack choice):**
+- Create: `mobile/` project (Swift/Kotlin or cross-platform), shared API client, local library cache
+- Test: `mobile/tests/` for offline cache, LAN discovery/connection, server-unavailable states, and no-cloud-fallback checks
+
+- [ ] Implement the app shell for both platforms with LAN server configuration (no cloud relay or account service) and the library browser/search.
+- [ ] Cache the library locally for reading/search when the server is unreachable; show explicit offline/server-unavailable state and never fall back to a hosted model.
+- [ ] Implement chat and agent actions against the local server model, with the same confirmation gates as the web UI for destructive/external actions and RF emission.
+- [ ] Verify with WAN disconnected on real devices: library open/search, cited chat, server-down cache behavior, reconnect, and no telemetry/hosted calls.
+- [ ] Exercise the app UI at phone and tablet sizes, including empty library, loading, server-unavailable, cited answer, and no-source states; attach screenshots as evidence.
+- [ ] Document private installation/signing (Apple identity + macOS build host, Android SDK/signing) and update README.
+
+### Task 9: Integrated UX, offline acceptance, and release package
 
 **Files:**
 - Modify: `README.md`
 - Create: `docs/OPERATIONS.md`, `docs/OFFLINE-TEST.md`
 - Test: `tests/e2e/` and visual captures under `tests/evidence/`
 
-- [ ] Exercise the complete primary workflow at desktop and phone sizes: first-run setup, library search/cited chat, agent tasks across enabled modules, resource sync, INTERCEPT, Pantry Helper, Meshtastic, and ham-radio status/actions.
+- [ ] Exercise the complete primary workflow at desktop, phone, and tablet sizes across the web UI and both mobile apps: first-run setup, library search/cited chat, agent tasks across enabled modules, resource sync, INTERCEPT, Pantry Helper, Meshtastic, and ham-radio status/actions.
 - [ ] Exercise empty library, disconnected WAN, failed sync, missing model, missing hardware, and rejected agent/transmit actions.
 - [ ] Inspect actual rendered UI for legibility, hierarchy, clipping/overflow, keyboard/focus and input accessibility; attach screenshots as evidence.
 - [ ] Disconnect WAN and restart the deployment; prove all promised offline features work and capture network evidence showing no runtime cloud dependency.
@@ -164,4 +181,4 @@ The product spans independent subsystems, so build and verify these as separatel
 
 ## Release Gate
 
-Release is not complete until the system has passed the WAN-disconnected restart test, local LLM chat and cross-workflow agent checks, no-cloud/no-host-shell and confirmation-gate tests, resource-sync failure preservation, INTERCEPT lifecycle test, Pantry Helper offline/data-preservation checks, explicit-confirmation tests for Meshtastic sends and ham transmission, and desktop/mobile visual QA. Physical hardware compatibility and model-fit claims must name the exact tested devices/host; unsupported combinations must be disclosed rather than guessed.
+Release is not complete until the system has passed the WAN-disconnected restart test, local LLM chat and cross-workflow agent checks, no-cloud/no-host-shell and confirmation-gate tests, resource-sync failure preservation, INTERCEPT lifecycle test, Pantry Helper offline/data-preservation checks, explicit-confirmation tests for Meshtastic sends and ham transmission, iPhone and Android offline/cache/no-cloud checks on real devices, and desktop/mobile visual QA. Physical hardware compatibility and model-fit claims must name the exact tested devices/host; unsupported combinations must be disclosed rather than guessed.
