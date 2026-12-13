@@ -2,11 +2,11 @@
 
 > **For agentic workers:** Use `superpowers:executing-plans` to implement this plan task-by-task. Native execution was selected. Each task must be verified before moving on.
 
-**Goal:** Build a self-contained home-network preparedness app that remains useful without internet, syncs permitted resources when online, includes local AI, INTERCEPT, Pantry Helper, Meshtastic, and ham-radio support, ships iPhone and Android apps, and optionally connects to ChatGPT (MCP) and Walmart product lookup when online.
+**Goal:** Build a self-contained home-network preparedness app that remains useful without internet, syncs permitted resources when online, includes local AI, INTERCEPT, Pantry Helper, Meshtastic, and ham-radio support, and ships iPhone and Android apps.
 
-**Architecture:** One local web interface manages the library, LLM chat/agents, sync and device readiness. A locally managed deployment coordinates the main app, local model runtime, and isolated INTERCEPT and Pantry Helper services; expose them through the same local app origin rather than separate user-facing services. Keep their data stores isolated. The library feeds a local RAG pipeline (chunking, local embeddings, hybrid retrieval) and a provenance-linked knowledge graph, both rebuilt from the source files. The app runs in two modes: Hermes-integrated (using a local Hermes instance over an explicit local API) and standalone (its own bundled local model/agent runtime), with the same library, RAG/KG, gates, and no cloud dependency. Radio integrations connect to compatible local devices. iPhone and Android apps are standalone (on-device model plus local RAG/KG) and can sync with each other over explicitly paired local transports or with the server when available; they cache the library, indexes, KG snapshot, and on-device model artifact for full offline use, with no cloud relay or telemetry. Optional online companion integrations sit at the edge and never in the runtime path: an MCP server lets ChatGPT call scoped read-only Offline Prepper tools (ChatGPT is a client, never an inference backend), and a signed Walmart Affiliate API lookup enriches pantry shopping with locally cached, dated results. Nothing in the runtime depends on the internet, and sync updates preserve the last usable local copy.
+**Architecture:** One local web interface manages the library, LLM chat/agents, sync and device readiness. A locally managed deployment coordinates the main app, local model runtime, and isolated INTERCEPT and Pantry Helper services; expose them through the same local app origin rather than separate user-facing services. Keep their data stores isolated. The library feeds a local RAG pipeline (chunking, local embeddings, hybrid retrieval) and a provenance-linked knowledge graph, both rebuilt from the source files. The app runs in two modes: Hermes-integrated (using a local Hermes instance over an explicit local API) and standalone (its own bundled local model/agent runtime), with the same library, RAG/KG, gates, and no cloud dependency. Radio integrations connect to compatible local devices. iPhone and Android apps are standalone (on-device model plus local RAG/KG) and can sync with each other over explicitly paired local transports or with the server when available; they cache the library, indexes, KG snapshot, and on-device model artifact for full offline use, with no cloud relay or telemetry. Nothing in the runtime depends on the internet, and sync updates preserve the last usable local copy.
 
-**Tech Stack:** Proposed for review: Python/Flask for the main web app, SQLite FTS5 for local text search, a locally running embedding model plus a local vector index (e.g. sqlite-vec or an embedded vector store) for RAG, a local graph store for the KG (SQLite-backed property graph or equivalent), Ollama for local inference, and Docker Compose for the self-contained service stack. Keep INTERCEPT and the existing FastAPI/React Pantry Helper app isolated from the main app. Select Meshtastic and ham-radio adapters only after inspecting the actual node, transceiver, host, and connection interfaces; no remote LLM fallback. Mobile stack is undecided: native Swift/Kotlin or a cross-platform framework, chosen in Task 0; the iOS build needs macOS/Xcode plus an Apple signing identity, and Android needs the Android SDK. The apps are standalone with on-device inference and peer-to-peer sync, so the stack must support an on-device model runtime, local vector/keyword search, and local peer discovery/transfer without cloud services. The ChatGPT connector uses an MCP server (Python MCP SDK or equivalent) with scoped read-only tools; the Walmart lookup uses the Affiliate API on walmart.io with RSA-SHA256 request signing, so both stay optional online-only adapters with their credentials in local config.
+**Tech Stack:** Proposed for review: Python/Flask for the main web app, SQLite FTS5 for local text search, a locally running embedding model plus a local vector index (e.g. sqlite-vec or an embedded vector store) for RAG, a local graph store for the KG (SQLite-backed property graph or equivalent), Ollama for local inference, and Docker Compose for the self-contained service stack. Keep INTERCEPT and the existing FastAPI/React Pantry Helper app isolated from the main app. Select Meshtastic and ham-radio adapters only after inspecting the actual node, transceiver, host, and connection interfaces; no remote LLM fallback. Mobile stack is undecided: native Swift/Kotlin or a cross-platform framework, chosen in Task 0; the iOS build needs macOS/Xcode plus an Apple signing identity, and Android needs the Android SDK. The apps are standalone with on-device inference and peer-to-peer sync, so the stack must support an on-device model runtime, local vector/keyword search, and local peer discovery/transfer without cloud services.
 
 **Spec:** [`docs/design/offline-prepper-design.md`](../design/offline-prepper-design.md)
 
@@ -18,7 +18,6 @@
 - Dual-mode AI: integrated with a local Hermes instance, or standalone without Hermes; no cloud in either mode.
 - Bundled/isolated integrations: INTERCEPT, Pantry Helper, Meshtastic, ham radio.
 - Automatic sync of rights-cleared resources when online; never a runtime dependency.
-- Optional online companion integrations: a ChatGPT MCP connector (ChatGPT as client, never inference backend) and a Walmart Affiliate API product lookup for pantry shopping with dated local caching.
 
 **Planning status:** the project is planning-only. No implementation, purchases, deployment, or resource acquisition is authorized until the Task 0 decisions are resolved and the design is approved.
 
@@ -45,8 +44,6 @@
 - Compatible radio/SDR devices and any required system tools remain physical prerequisites; report missing hardware plainly.
 - Agents should handle all supported Offline Prepper workflows through explicitly allowlisted local application APIs, without arbitrary shell, general host administration, cloud inference, or unconfigured external services. Ordinary reversible in-app tasks may run when authorized by the user's request; destructive/irreversible data changes, external writes/publication, and communications to other people require confirmation. Configured rights-cleared resource sync follows its automatic-sync policy; agents cannot add destinations. Every RF emission, including Meshtastic sends and ham transmission, requires explicit operator confirmation; agents/background jobs never transmit autonomously.
 - UI completion requires real desktop/mobile inspection, primary-flow and error-state exercise, and screenshots; code/tests alone do not pass visual acceptance.
-- ChatGPT is a client of Offline Prepper's MCP server, never an inference backend; no runtime path may depend on OpenAI or internet access. Exposing the MCP endpoint beyond the LAN requires explicit approval, scoped authentication, and least-privilege read-only tools; ChatGPT-side requests cannot bypass RF/destructive-action confirmation gates.
-- Walmart lookup is optional online enrichment using signed Affiliate API requests (credentials and publisher ID in local config, never logged or shown in the UI). Cached results are dated and marked possibly stale, never presented as live. Cart/checkout/order actions are money-moving and out of scope without explicit approval and operator confirmation. The app stays fully usable via a manual list and deep link when the API is unavailable.
 
 ## Review Focus
 
@@ -61,8 +58,6 @@
 - The embedding model, vector index, or KG store is missing/corrupt: chat degrades to keyword search with an explicit state, never a cloud embedding or graph service, and the KG can be rebuilt from sources.
 - A mobile full-cache sync is interrupted or the device is out of storage: the previous complete cache stays usable and dated, and no partial cache is shown as complete.
 - Hermes is unavailable, unreachable, or misconfigured: the app starts in standalone mode, names the mode, and core workflows still run on the local model; no startup path waits on Hermes.
-- The ChatGPT connector is removed, misconfigured, or the MCP endpoint is unreachable: every offline feature still works, no startup path waits on it, and ChatGPT can only see/read the approved read-only tools when it is connected.
-- Walmart credentials are missing/expired or WAN is down: the pantry shopping flow shows a dated cache or a clear unavailable state, falls back to a manual list and search link, and never blocks Pantry Helper or Offline Prepper.
 
 ---
 
@@ -72,7 +67,7 @@ The product spans independent subsystems, so build and verify these as separatel
 
 ### Task 0: Resolve deployment and integration prerequisites
 
-**Gate status (2026-11-19, scope revised 2026-12-13):** Read-only assessment is recorded in [`docs/superpowers/specs/2026-11-19-offline-prepper-task-0-decisions.md`](../superpowers/specs/2026-11-19-offline-prepper-task-0-decisions.md). Recommendations are not approvals; Task 0 and design approval remain open. The 2026-12-13 scope additions (mobile apps, RAG/KG, full offline caching, Hermes dual-mode) add decisions below that are not yet assessed. A later 2026-12-13 request adds ChatGPT and Walmart integrations whose shape is unconfirmed. Do not begin application implementation, install/pull a model, alter services/network/hardware, transmit RF, download copyrighted resources, migrate Pantry Helper data, or deploy until the owner resolves the listed choices.
+**Gate status (2026-11-19, scope revised 2026-12-13):** Read-only assessment is recorded in [`docs/superpowers/specs/2026-11-19-offline-prepper-task-0-decisions.md`](../superpowers/specs/2026-11-19-offline-prepper-task-0-decisions.md). Recommendations are not approvals; Task 0 and design approval remain open. The 2026-12-13 scope additions (mobile apps, RAG/KG, full offline caching, Hermes dual-mode) add decisions below that are not yet assessed. Do not begin application implementation, install/pull a model, alter services/network/hardware, transmit RF, download copyrighted resources, migrate Pantry Helper data, or deploy until the owner resolves the listed choices.
 
 **Files:**
 - Read: `docs/design/offline-prepper-design.md`
@@ -92,7 +87,6 @@ The product spans independent subsystems, so build and verify these as separatel
 - [ ] Choose the mobile stack (native Swift/Kotlin or cross-platform), offline-cache scope, and confirm the Apple/Android build and signing prerequisites.
 - [ ] Choose the local embedding model, vector index, KG schema/store, extraction pipeline, and mobile full-cache budget/encryption; verify host capacity for all of it alongside the chat model.
 - [ ] Define the Hermes integration surface, mode detection, and the Hermes-vs-standalone capability matrix; verify the standalone model fits the host.
-- [ ] Confirm the intended meaning of the ChatGPT and Walmart integrations, and whether they belong in Offline Prepper or Pantry Helper; confirm no OpenAI inference backend is wanted (the design keeps ChatGPT a client only).
 - [ ] Resolve the owner choices listed in that decision record and obtain design approval before any implementation.
 
 **Owner decision queue (proposed defaults, not approvals):**
@@ -105,8 +99,6 @@ The product spans independent subsystems, so build and verify these as separatel
 - **KG:** SQLite-backed property graph with document/page provenance; extraction by the local LLM with a recorded model/version and a measured precision spot-check.
 - **Hermes integration:** local API/MCP or equivalent; standalone mode uses the bundled Ollama model. Record which Hermes capabilities (chat, tools, memory, skills) are used and what data is shared.
 - **Host:** separate from `pantry-helper`; capacity verified for chat model, embedding model, indexing, and KG build together.
-- **ChatGPT Connector:** MCP server exposing read-only library/readiness tools; ChatGPT as client only (no OpenAI inference). Endpoint exposure beyond the LAN and auth model must be approved before enabling. Apps SDK public listing not proposed for the first version.
-- **Walmart:** Affiliate API on walmart.io for catalog lookup (RSA-SHA256 signing, consumer ID + private key, optional publisher ID); dated local cache plus manual-list/deep-link fallback; no cart/checkout automation unless approved.
 
 ### Task 1: Self-contained local app shell and lifecycle
 
@@ -232,20 +224,6 @@ The product spans independent subsystems, so build and verify these as separatel
 - [ ] Verify automatic sync resumes when connectivity returns without losing prior resources; document backup, restore, update, and recovery steps.
 - [ ] Ship only after tests, UI evidence, rights metadata, local-only inference verification, and full README/operations docs pass.
 
-### Task 10: Online companion integrations (ChatGPT MCP connector and Walmart lookup)
-
-**Proposed files:**
-- Create: `src/offline_prepper/integrations/mcp_server.py`, `src/offline_prepper/integrations/walmart.py`
-- Create: `templates/integrations.html`
-- Test: `tests/integrations/test_mcp_tools.py`, `test_mcp_auth.py`, `test_walmart.py`, `test_walmart_offline.py`
-
-- [ ] Confirm in Task 0 where these live (Offline Prepper vs Pantry Helper) and the intended ChatGPT/Walmart behavior; do not build them as inference backends.
-- [ ] Implement the MCP server exposing only scoped read-only tools (library search/read, citations, readiness/mode status); do not expose INTERCEPT control, RF transmit, or Pantry Helper write/delete tools. Document the tool list.
-- [ ] Add scoped authentication and a documented exposure method (e.g. a private HTTPS tunnel or approved reverse proxy) for the ChatGPT connector; keep it disabled by default and required for no offline feature.
-- [ ] Implement Walmart catalog lookup via signed Affiliate API requests (RSA-SHA256), reading consumer ID/private key/publisher ID from local config; cache results with a fetch date and show them as possibly stale, never as live stock.
-- [ ] Provide the offline fallback: a manual shopping list and a plain Walmart search link when credentials are missing, requests fail, or WAN is down; never block Pantry Helper or Offline Prepper.
-- [ ] Add tests proving ChatGPT sees only the approved tools and cannot emit RF or perform destructive actions, that the connector's absence does not affect offline workflows, that Walmart credentials are never logged or shown, and that cached results are dated and clearly marked.
-
 ## Release Gate
 
-Release is not complete until the system has passed the WAN-disconnected restart test, local LLM chat and cross-workflow agent checks, RAG citation and KG provenance/rebuild checks, Hermes-integrated and standalone mode parity checks, no-cloud/no-host-shell and confirmation-gate tests, resource-sync failure preservation, INTERCEPT lifecycle test, Pantry Helper offline/data-preservation checks, explicit-confirmation tests for Meshtastic sends and ham transmission, standalone mobile on-device inference and peer-to-peer sync checks on real devices, ChatGPT-connector tool-scope and no-bypass checks, Walmart lookup cache/offline-fallback checks, and desktop/mobile visual QA. Physical hardware compatibility and model-fit claims must name the exact tested devices/host; unsupported combinations must be disclosed rather than guessed.
+Release is not complete until the system has passed the WAN-disconnected restart test, local LLM chat and cross-workflow agent checks, RAG citation and KG provenance/rebuild checks, Hermes-integrated and standalone mode parity checks, no-cloud/no-host-shell and confirmation-gate tests, resource-sync failure preservation, INTERCEPT lifecycle test, Pantry Helper offline/data-preservation checks, explicit-confirmation tests for Meshtastic sends and ham transmission, standalone mobile on-device inference and peer-to-peer sync checks on real devices, and desktop/mobile visual QA. Physical hardware compatibility and model-fit claims must name the exact tested devices/host; unsupported combinations must be disclosed rather than guessed.
