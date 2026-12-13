@@ -92,7 +92,7 @@ The product spans independent subsystems, so build and verify these as separatel
 - [ ] Choose the mobile stack (native Swift/Kotlin or cross-platform), offline-cache scope, and confirm the Apple/Android build and signing prerequisites.
 - [ ] Choose the local embedding model, vector index, KG schema/store, extraction pipeline, and mobile full-cache budget/encryption; verify host capacity for all of it alongside the chat model.
 - [ ] Define the Hermes integration surface, mode detection, and the Hermes-vs-standalone capability matrix; verify the standalone model fits the host.
-- [x] Confirm the intended meaning of the ChatGPT and Walmart integrations and where they live. **Decided 2026-12-13:** ChatGPT = MCP connector as online-only client (no OpenAI inference backend); Walmart = Affiliate-API lookup with dated cache; both in Offline Prepper's integrations layer, reading Pantry Helper read-only. Endpoint exposure, credentials, and the exact tool set remain open.
+- [ ] Confirm the intended meaning of the ChatGPT and Walmart integrations, and whether they belong in Offline Prepper or Pantry Helper; confirm no OpenAI inference backend is wanted (the design keeps ChatGPT a client only).
 - [ ] Resolve the owner choices listed in that decision record and obtain design approval before any implementation.
 
 **Owner decision queue (proposed defaults, not approvals):**
@@ -105,8 +105,8 @@ The product spans independent subsystems, so build and verify these as separatel
 - **KG:** SQLite-backed property graph with document/page provenance; extraction by the local LLM with a recorded model/version and a measured precision spot-check.
 - **Hermes integration:** local API/MCP or equivalent; standalone mode uses the bundled Ollama model. Record which Hermes capabilities (chat, tools, memory, skills) are used and what data is shared.
 - **Host:** separate from `pantry-helper`; capacity verified for chat model, embedding model, indexing, and KG build together.
-- **ChatGPT Connector:** decided 2026-12-13 as an MCP server exposing read-only library/readiness tools with ChatGPT as client only (no OpenAI inference). Endpoint exposure beyond the LAN and the auth model must still be approved before enabling; exact tool set open; Apps SDK public listing not proposed for the first version.
-- **Walmart:** decided 2026-12-13 as Affiliate API on walmart.io for catalog lookup (RSA-SHA256 signing, consumer ID + private key, optional publisher ID) with a dated local cache plus manual-list/deep-link fallback and no cart/checkout automation. Walmart.io app/credentials still need setup.
+- **ChatGPT Connector:** MCP server exposing read-only library/readiness tools; ChatGPT as client only (no OpenAI inference). Endpoint exposure beyond the LAN and auth model must be approved before enabling. Apps SDK public listing not proposed for the first version.
+- **Walmart:** Affiliate API on walmart.io for catalog lookup (RSA-SHA256 signing, consumer ID + private key, optional publisher ID); dated local cache plus manual-list/deep-link fallback; no cart/checkout automation unless approved.
 
 ### Task 1: Self-contained local app shell and lifecycle
 
@@ -239,7 +239,7 @@ The product spans independent subsystems, so build and verify these as separatel
 - Create: `templates/integrations.html`
 - Test: `tests/integrations/test_mcp_tools.py`, `test_mcp_auth.py`, `test_walmart.py`, `test_walmart_offline.py`
 
-- [x] Confirm where these live and the intended ChatGPT/Walmart behavior. **Decided 2026-12-13:** both are Offline Prepper integrations (not Pantry Helper modules); ChatGPT is a client via MCP, never an inference backend; Walmart is Affiliate-API lookup reading Pantry Helper's shopping items read-only. Do not build them as inference backends or write to Pantry Helper's stores.
+- [ ] Confirm in Task 0 where these live (Offline Prepper vs Pantry Helper) and the intended ChatGPT/Walmart behavior; do not build them as inference backends.
 - [ ] Implement the MCP server exposing only scoped read-only tools (library search/read, citations, readiness/mode status); do not expose INTERCEPT control, RF transmit, or Pantry Helper write/delete tools. Document the tool list.
 - [ ] Add scoped authentication and a documented exposure method (e.g. a private HTTPS tunnel or approved reverse proxy) for the ChatGPT connector; keep it disabled by default and required for no offline feature.
 - [ ] Implement Walmart catalog lookup via signed Affiliate API requests (RSA-SHA256), reading consumer ID/private key/publisher ID from local config; cache results with a fetch date and show them as possibly stale, never as live stock.
