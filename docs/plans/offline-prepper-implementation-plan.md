@@ -4,9 +4,9 @@
 
 **Goal:** Build a self-contained home-network preparedness app that remains useful without internet, syncs permitted resources when online, includes local AI, INTERCEPT, Pantry Helper, Meshtastic, and ham-radio support, and ships iPhone and Android apps.
 
-**Architecture:** One local web interface manages the library, LLM chat/agents, sync and device readiness. A locally managed deployment coordinates the main app, local model runtime, and isolated INTERCEPT and Pantry Helper services; expose them through the same local app origin rather than separate user-facing services. Keep their data stores isolated. Radio integrations connect to compatible local devices. iPhone and Android apps are household-only clients of the same local service: LAN-only, no cloud relay or telemetry, with a local library cache for when the server is unreachable. Nothing in the runtime depends on the internet, and sync updates preserve the last usable local copy.
+**Architecture:** One local web interface manages the library, LLM chat/agents, sync and device readiness. A locally managed deployment coordinates the main app, local model runtime, and isolated INTERCEPT and Pantry Helper services; expose them through the same local app origin rather than separate user-facing services. Keep their data stores isolated. The library feeds a local RAG pipeline (chunking, local embeddings, hybrid retrieval) and a provenance-linked knowledge graph, both rebuilt from the source files. Radio integrations connect to compatible local devices. iPhone and Android apps are household-only clients of the same local service: LAN-only, no cloud relay or telemetry, and they fully cache the library, indexes, and KG snapshot during online sync for offline use. Nothing in the runtime depends on the internet, and sync updates preserve the last usable local copy.
 
-**Tech Stack:** Proposed for review: Python/Flask for the main web app, SQLite FTS5 for local text search, Ollama for local inference, and Docker Compose for the self-contained service stack. Keep INTERCEPT and the existing FastAPI/React Pantry Helper app isolated from the main app. Select Meshtastic and ham-radio adapters only after inspecting the actual node, transceiver, host, and connection interfaces; no remote LLM fallback. Mobile stack is undecided: native Swift/Kotlin or a cross-platform framework, chosen in Task 0; the iOS build needs macOS/Xcode plus an Apple signing identity, and Android needs the Android SDK.
+**Tech Stack:** Proposed for review: Python/Flask for the main web app, SQLite FTS5 for local text search, a locally running embedding model plus a local vector index (e.g. sqlite-vec or an embedded vector store) for RAG, a local graph store for the KG (SQLite-backed property graph or equivalent), Ollama for local inference, and Docker Compose for the self-contained service stack. Keep INTERCEPT and the existing FastAPI/React Pantry Helper app isolated from the main app. Select Meshtastic and ham-radio adapters only after inspecting the actual node, transceiver, host, and connection interfaces; no remote LLM fallback. Mobile stack is undecided: native Swift/Kotlin or a cross-platform framework, chosen in Task 0; the iOS build needs macOS/Xcode plus an Apple signing identity, and Android needs the Android SDK.
 
 **Spec:** [`docs/design/offline-prepper-design.md`](../design/offline-prepper-design.md)
 
@@ -24,6 +24,9 @@
 - No public exposure or remote-access feature in the initial release.
 - iPhone and Android apps are household-only clients: LAN-only, no cloud relay, telemetry, analytics, or hosted services; private/sideloaded distribution, no public app-store release in the initial scope.
 - Mobile offline depth follows the approved design: cached library reading/search when the server is unreachable; chat/agent use requires the local server model unless on-device inference is separately approved.
+- RAG and KG run locally only: no hosted embeddings, vector databases, graph services, or rerankers. Index and graph artifacts are reproducible from the library sources and backed up with them.
+- Every KG entity/relationship keeps source document and page provenance; KG output is never presented as a direct quote or unattributed fact.
+- The mobile full cache contains library content, search/embedding indexes, and the KG snapshot (not model weights), updates atomically, and shows its sync date; a partial or stale cache is never presented as complete.
 - Compatible radio/SDR devices and any required system tools remain physical prerequisites; report missing hardware plainly.
 - Agents should handle all supported Offline Prepper workflows through explicitly allowlisted local application APIs, without arbitrary shell, general host administration, cloud inference, or unconfigured external services. Ordinary reversible in-app tasks may run when authorized by the user's request; destructive/irreversible data changes, external writes/publication, and communications to other people require confirmation. Configured rights-cleared resource sync follows its automatic-sync policy; agents cannot add destinations. Every RF emission, including Meshtastic sends and ham transmission, requires explicit operator confirmation; agents/background jobs never transmit autonomously.
 - UI completion requires real desktop/mobile inspection, primary-flow and error-state exercise, and screenshots; code/tests alone do not pass visual acceptance.
@@ -37,6 +40,8 @@
 - Pantry Helper is accessed through a new origin or offline vision/catalog sources are missing: preserve its existing inventory and browser-local checklist data, and leave manual workflows usable.
 - An agent invokes an unallowlisted tool, host-shell/admin action, destructive change, external write/communication, or RF send: reject or require the corresponding explicit confirmation, with no autonomous transmission.
 - A mobile app loses the LAN/server or WAN: cached library remains readable/searchable, the unavailable state is explicit, and no cloud model or hosted service is used as a fallback.
+- The embedding model, vector index, or KG store is missing/corrupt: chat degrades to keyword search with an explicit state, never a cloud embedding or graph service, and the KG can be rebuilt from sources.
+- A mobile full-cache sync is interrupted or the device is out of storage: the previous complete cache stays usable and dated, and no partial cache is shown as complete.
 
 ---
 
@@ -64,6 +69,7 @@ The product spans independent subsystems, so build and verify these as separatel
 - [x] Inspect Pantry Helper's FastAPI/React architecture, database configuration, Emergency Plan/pet `localStorage`, and cloud-dependent vision/catalog paths. Recommend isolation and data preservation; the active origin/proxy path and offline enrichment choice remain unconfirmed.
 - [x] Record recommendations, live evidence, explicit unknowns, and workstream gates in the Task 0 decision record.
 - [ ] Choose the mobile stack (native Swift/Kotlin or cross-platform), offline-cache scope, and confirm the Apple/Android build and signing prerequisites.
+- [ ] Choose the local embedding model, vector index, KG schema/store, extraction pipeline, and mobile full-cache budget/encryption; verify host capacity for all of it alongside the chat model.
 - [ ] Resolve the owner choices listed in that decision record and obtain design approval before any implementation.
 
 ### Task 1: Self-contained local app shell and lifecycle
@@ -87,8 +93,10 @@ The product spans independent subsystems, so build and verify these as separatel
 - Test: `tests/library/test_ingest.py`, `test_search.py`, `test_sync.py`
 
 - [ ] Implement permitted-file import, metadata, SQLite FTS5 search, and source/page citations for supported text-extractable formats.
-- [ ] Implement background sync for configured rights-cleared sources; use a validated manifest and preserve last-good files/index on failed, partial, or invalid updates.
-- [ ] Add tests for WAN-unavailable use, interrupted sync, malformed items, duplicate items, and license/source metadata.
+- [ ] Build the local RAG index: chunk with page/section offsets, embed with the approved local model, store vectors locally, and support hybrid keyword+vector retrieval with reranking (if used) entirely offline.
+- [ ] Build the provenance-linked KG from the library: extract entities/relationships with the local model, store each with source document and page, and make the build reproducible with a recorded extraction model/version.
+- [ ] Implement background sync for configured rights-cleared sources; use a validated manifest and preserve last-good files/index on failed, partial, or invalid updates. Rebuild affected RAG/KG entries from the same source version so content, index, and graph never disagree.
+- [ ] Add tests for WAN-unavailable use, interrupted sync, malformed items, duplicate items, license/source metadata, RAG citation accuracy, KG provenance, and deterministic KG rebuild.
 - [ ] Surface last-success, sync-in-progress/failure, and offline-cache status in the main UI.
 
 ### Task 3: Local LLM chat and full-scope app-agent runtime
@@ -99,7 +107,7 @@ The product spans independent subsystems, so build and verify these as separatel
 - Test: `tests/llm/test_chat_local.py`, `test_agent_tools.py`, `test_agent_confirmations.py`, `test_agent_no_host_shell.py`, `test_agent_rf_gate.py`, `test_no_cloud_fallback.py`
 
 - [ ] Probe the selected local model/runtime on the approved host; verify model fit, generation, structured/tool-call behavior, and offline startup before enabling it.
-- [ ] Implement source-grounded chat with document/page citations and explicit “not covered” responses; stop or degrade cleanly if the model is unavailable.
+- [ ] Implement source-grounded chat with RAG retrieval and KG lookups, document/page citations, and explicit “not covered” responses; stop or degrade cleanly if the model is unavailable.
 - [ ] Implement app-scoped tools covering the enabled library/resource-sync, readiness/service lifecycle, Pantry Helper, INTERCEPT, Meshtastic, and ham-radio workflows; deny tools outside the allowlist and do not expose general host shell/admin access.
 - [ ] Allow requested reversible in-app tasks; require explicit confirmation for destructive/irreversible data changes, external writes/publication, and communications to other people. Configured rights-cleared resource sync keeps its automatic-sync policy. Require explicit operator confirmation for every RF emission, including mesh sends; agents and background jobs cannot transmit.
 - [ ] Test representative end-to-end tasks across enabled workflows with WAN disconnected; prove no prompt/completion/tool call reaches a hosted model, no unallowlisted tool runs, and all confirmation/RF gates fail closed.
@@ -159,9 +167,10 @@ The product spans independent subsystems, so build and verify these as separatel
 - Test: `mobile/tests/` for offline cache, LAN discovery/connection, server-unavailable states, and no-cloud-fallback checks
 
 - [ ] Implement the app shell for both platforms with LAN server configuration (no cloud relay or account service) and the library browser/search.
-- [ ] Cache the library locally for reading/search when the server is unreachable; show explicit offline/server-unavailable state and never fall back to a hosted model.
+- [ ] Cache the complete library locally for reading/search when the server is unreachable, plus the search index, embedding index, and KG snapshot; show explicit offline/server-unavailable state and never fall back to a hosted model.
+- [ ] Implement atomic incremental cache sync with a visible sync date and a completeness manifest; an interrupted sync must preserve the previous complete cache instead of exposing a partial one.
 - [ ] Implement chat and agent actions against the local server model, with the same confirmation gates as the web UI for destructive/external actions and RF emission.
-- [ ] Verify with WAN disconnected on real devices: library open/search, cited chat, server-down cache behavior, reconnect, and no telemetry/hosted calls.
+- [ ] Verify with WAN disconnected on real devices: full library open/search, cited chat, KG query, server-down cache behavior, interrupted-sync recovery, reconnect, and no telemetry/hosted calls.
 - [ ] Exercise the app UI at phone and tablet sizes, including empty library, loading, server-unavailable, cited answer, and no-source states; attach screenshots as evidence.
 - [ ] Document private installation/signing (Apple identity + macOS build host, Android SDK/signing) and update README.
 
@@ -181,4 +190,4 @@ The product spans independent subsystems, so build and verify these as separatel
 
 ## Release Gate
 
-Release is not complete until the system has passed the WAN-disconnected restart test, local LLM chat and cross-workflow agent checks, no-cloud/no-host-shell and confirmation-gate tests, resource-sync failure preservation, INTERCEPT lifecycle test, Pantry Helper offline/data-preservation checks, explicit-confirmation tests for Meshtastic sends and ham transmission, iPhone and Android offline/cache/no-cloud checks on real devices, and desktop/mobile visual QA. Physical hardware compatibility and model-fit claims must name the exact tested devices/host; unsupported combinations must be disclosed rather than guessed.
+Release is not complete until the system has passed the WAN-disconnected restart test, local LLM chat and cross-workflow agent checks, RAG citation and KG provenance/rebuild checks, no-cloud/no-host-shell and confirmation-gate tests, resource-sync failure preservation, INTERCEPT lifecycle test, Pantry Helper offline/data-preservation checks, explicit-confirmation tests for Meshtastic sends and ham transmission, iPhone and Android full-cache/offline/no-cloud checks on real devices, and desktop/mobile visual QA. Physical hardware compatibility and model-fit claims must name the exact tested devices/host; unsupported combinations must be disclosed rather than guessed.

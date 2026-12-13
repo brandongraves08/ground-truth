@@ -10,6 +10,8 @@ Create a home-use preparedness reference that remains useful when internet acces
 
 - Make selected books and guides available offline, searchable by title and full text where permitted.
 - Let a user ask natural-language questions and receive answers grounded in the locally available sources, with page/section citations when the source format permits.
+- Ground chat and agent answers with retrieval-augmented generation (RAG) over the local book library, and maintain a local knowledge graph (KG) of entities and relationships extracted from those books, both queryable offline.
+- Cache the complete library, indexes, and KG snapshot on mobile devices when online, so offline use covers the full collection rather than a partial subset.
 - Run a local LLM for chat and agent use, with no cloud inference or remote fallback.
 - Let local agents handle all tasks within Offline Prepper's supported workflows, not only library questions and search.
 - Make uncertainty visible: if the local library does not support an answer, say so rather than filling gaps with unsourced model knowledge.
@@ -36,6 +38,10 @@ The first version should use a deliberately small, rights-respecting starter col
 
 iPhone and Android apps are part of the project. The proposed default is a mobile client that reaches the Offline Prepper service over the home LAN (no internet, no cloud relay) and keeps a local cache of the library for reading/search when the server is unreachable; chat and agent actions require the local model on the server unless on-device inference is separately approved. The apps are for the household's own devices: private/sideloaded distribution, not public app-store publication, in the initial scope. The exact mobile stack (native Swift/Kotlin versus a cross-platform framework) and the on-device-inference boundary remain planning decisions. Building/signing an iPhone app requires Apple tooling and an Apple developer identity; Android requires the Android SDK.
 
+RAG and the KG are core to the library rather than optional add-ons. Text is chunked with page/section offsets, embedded by a locally running embedding model, and retrieved alongside keyword search; the KG stores entities and relationships extracted from the books, each linked back to its source document and page. Chat and agents may use both retrieval paths, and every answer still cites its sources. Embeddings, the vector index, the graph store, and any reranker run locally: no hosted embedding, vector, graph, or reranking service is permitted.
+
+Full caching means that while the phone can reach the Offline Prepper service, it syncs the complete permitted library plus the search index, embedding index, and KG snapshot for offline use. Cache updates are incremental and atomic: an interrupted sync leaves the last complete cache usable and clearly dated, never a silently partial "complete" library. The mobile cache holds library content and indexes, not the server's model weights, unless on-device inference is separately approved. Cache size, encryption at rest, and retention remain planning decisions constrained by device storage.
+
 ## Approaches considered
 
 1. **Local-network web app plus local model plus mobile clients — recommended and selected as the starting proposal.** One maintained service makes the library accessible from household devices; iPhone and Android apps are thin clients over the LAN with a local library cache. No cloud or internet is required at runtime. It assumes the server, local network, and power are available.
@@ -60,6 +66,9 @@ iPhone and Android apps are part of the project. The proposed default is a mobil
 - The iPhone and Android apps are household-only clients: they connect to the Offline Prepper service on the home LAN with no cloud relay, no internet dependency, and no public app-store distribution in the initial scope. They must not introduce telemetry, analytics, or hosted services.
 - Mobile offline depth is a planning decision: the proposed default caches the library for reading/search when the server is unreachable, while chat/agent use requires the local server model. On-device model inference is not in the first version unless separately approved, because phone memory, battery, and model quality differ substantially from the server host.
 - iOS builds require macOS/Xcode and an Apple signing identity; Android builds require the Android SDK. These toolchain requirements are external prerequisites, not something the Offline Prepper server can supply.
+- RAG and KG run entirely locally: no hosted embeddings, vector databases, graph services, or rerankers. Index and graph artifacts are stored and backed up with the library and rebuilt reproducibly from the source files.
+- The knowledge graph is derived, not authoritative: every entity and relationship retains provenance to its source document and page/section, and KG output must never be presented as a direct quotation or as sourced fact without that citation.
+- The mobile full cache contains library content, the search/embedding indexes, and the KG snapshot, not the server's model weights. It is stored with platform at-rest protection where available, respects device storage limits, and is updated atomically with a visible sync date; a stale or partial cache must not be presented as complete.
 
 ## Non-goals
 
@@ -93,6 +102,9 @@ Choose the smallest maintained stack compatible with the lab's existing services
 15. Pantry Helper's core inventory and Emergency Plan workflows are accessible from Offline Prepper offline; its existing data stores remain intact, with no silent merge/reset. Online-only vision/catalog features degrade clearly when their local/cache data is unavailable.
 16. With internet disconnected, the iPhone and Android apps on the home LAN open the library, search documents, and submit chat questions to the local model; no app feature requires WAN access, and no mobile telemetry or hosted call is observed.
 17. The mobile apps keep the cached library readable/searchable when the Offline Prepper server is unreachable, clearly show the disconnected/server-unavailable state, and resume chat/agent features when the server returns; no app silently falls back to a cloud model.
+18. With internet disconnected, chat answers use RAG retrieval over the local library and cite the retrieved document and page/section; unsupported questions are still marked as not covered.
+19. The local KG is queryable offline, returns entities/relationships with their source document and page, and can be rebuilt from the library sources with the recorded extraction model/version and no network access.
+20. After one complete online sync, a mobile device with the server unreachable can open, search, and read the full permitted library and query the cached KG snapshot; an interrupted sync preserves the previous complete cache and is labeled with its sync date rather than appearing current.
 
 ## Builder check
 
@@ -114,6 +126,7 @@ The builder skipped title selection and routine stack/UI choices as appropriate 
 - **Confirmed:** the product should be self-contained and easy to use; the proposed interpretation is one locally managed deployment, guided setup, and one user-facing interface. External radio devices remain hardware requirements.
 - **Confirmed:** support the Pantry Helper project. **Integration boundary still open:** proposed default is a bundled, isolated local module with separate persistence; no inventory/plan data merge or migration without an approved design.
 - **Confirmed:** include iPhone and Android apps. **Mobile boundaries still open:** the proposed default is LAN-only clients with a cached library and no on-device inference; mobile stack, offline-cache scope, and signing/distribution remain planning decisions.
+- **Confirmed:** the book library must be fully integrated with RAG and a knowledge graph, and mobile apps must fully cache library content, indexes, and KG when online for offline use. **Implementation choices still open:** local embedding model, vector index, KG schema/store, extraction pipeline, cache size/encryption, and delta-sync mechanics.
 - **Current scope assumption:** the home server, LAN, and power remain available during internet disconnection; a portable fallback and operation through server/network/power outages are not included.
 - **Recommended format default (not yet approved or implemented):** allow user-supplied/explicitly rights-cleared text-extractable PDF, EPUB, HTML and TXT; defer scanned PDFs/OCR unless approved and citation fidelity is tested.
 - During planning, inspect the proposed host's actual capacity before selecting a local model; this is a verification task, not an assumption that current hardware is sufficient.
@@ -145,3 +158,5 @@ Task 0 remains **open** until Brandon chooses the app host/storage, confirms sou
 - Define extraction/indexing coverage per supported format and preserve page/section references where possible.
 - Choose the mobile approach: native Swift/Kotlin versus a cross-platform framework; confirm the offline-cache scope (library read/search only versus broader workflows) and whether on-device inference is ever wanted.
 - Confirm the Apple developer identity, macOS build host, and Android SDK/signing setup for private device installation; no public app-store release is planned.
+- Choose the local embedding model, vector index, KG schema/store, and extraction pipeline; verify they fit the approved host's compute/memory alongside the chat model.
+- Define the mobile full-cache budget, at-rest encryption, delta-sync and verification method, and how the app proves a cache is complete rather than partial.
