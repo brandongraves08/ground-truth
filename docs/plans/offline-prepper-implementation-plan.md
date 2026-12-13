@@ -4,9 +4,9 @@
 
 **Goal:** Build a self-contained home-network preparedness app that remains useful without internet, syncs permitted resources when online, includes local AI, INTERCEPT, Pantry Helper, Meshtastic, and ham-radio support, and ships iPhone and Android apps.
 
-**Architecture:** One local web interface manages the library, LLM chat/agents, sync and device readiness. A locally managed deployment coordinates the main app, local model runtime, and isolated INTERCEPT and Pantry Helper services; expose them through the same local app origin rather than separate user-facing services. Keep their data stores isolated. The library feeds a local RAG pipeline (chunking, local embeddings, hybrid retrieval) and a provenance-linked knowledge graph, both rebuilt from the source files. The app runs in two modes: Hermes-integrated (using a local Hermes instance over an explicit local API) and standalone (its own bundled local model/agent runtime), with the same library, RAG/KG, gates, and no cloud dependency. Radio integrations connect to compatible local devices. iPhone and Android apps are household-only clients of the same local service: LAN-only, no cloud relay or telemetry, and they fully cache the library, indexes, and KG snapshot during online sync for offline use. Nothing in the runtime depends on the internet, and sync updates preserve the last usable local copy.
+**Architecture:** One local web interface manages the library, LLM chat/agents, sync and device readiness. A locally managed deployment coordinates the main app, local model runtime, and isolated INTERCEPT and Pantry Helper services; expose them through the same local app origin rather than separate user-facing services. Keep their data stores isolated. The library feeds a local RAG pipeline (chunking, local embeddings, hybrid retrieval) and a provenance-linked knowledge graph, both rebuilt from the source files. The app runs in two modes: Hermes-integrated (using a local Hermes instance over an explicit local API) and standalone (its own bundled local model/agent runtime), with the same library, RAG/KG, gates, and no cloud dependency. Radio integrations connect to compatible local devices. iPhone and Android apps are standalone (on-device model plus local RAG/KG) and can sync with each other over explicitly paired local transports or with the server when available; they cache the library, indexes, KG snapshot, and on-device model artifact for full offline use, with no cloud relay or telemetry. Nothing in the runtime depends on the internet, and sync updates preserve the last usable local copy.
 
-**Tech Stack:** Proposed for review: Python/Flask for the main web app, SQLite FTS5 for local text search, a locally running embedding model plus a local vector index (e.g. sqlite-vec or an embedded vector store) for RAG, a local graph store for the KG (SQLite-backed property graph or equivalent), Ollama for local inference, and Docker Compose for the self-contained service stack. Keep INTERCEPT and the existing FastAPI/React Pantry Helper app isolated from the main app. Select Meshtastic and ham-radio adapters only after inspecting the actual node, transceiver, host, and connection interfaces; no remote LLM fallback. Mobile stack is undecided: native Swift/Kotlin or a cross-platform framework, chosen in Task 0; the iOS build needs macOS/Xcode plus an Apple signing identity, and Android needs the Android SDK.
+**Tech Stack:** Proposed for review: Python/Flask for the main web app, SQLite FTS5 for local text search, a locally running embedding model plus a local vector index (e.g. sqlite-vec or an embedded vector store) for RAG, a local graph store for the KG (SQLite-backed property graph or equivalent), Ollama for local inference, and Docker Compose for the self-contained service stack. Keep INTERCEPT and the existing FastAPI/React Pantry Helper app isolated from the main app. Select Meshtastic and ham-radio adapters only after inspecting the actual node, transceiver, host, and connection interfaces; no remote LLM fallback. Mobile stack is undecided: native Swift/Kotlin or a cross-platform framework, chosen in Task 0; the iOS build needs macOS/Xcode plus an Apple signing identity, and Android needs the Android SDK. The apps are standalone with on-device inference and peer-to-peer sync, so the stack must support an on-device model runtime, local vector/keyword search, and local peer discovery/transfer without cloud services.
 
 **Spec:** [`docs/design/offline-prepper-design.md`](../design/offline-prepper-design.md)
 
@@ -14,7 +14,7 @@
 
 - Offline-first local library, search, and local-LLM chat grounded in the library.
 - Local RAG (embeddings plus hybrid retrieval) and a provenance-linked knowledge graph over the books.
-- iPhone and Android apps: household-only LAN clients with a full offline cache of library, indexes, and KG.
+- iPhone and Android apps: standalone on-device inference with local RAG/KG, plus explicit-pairing peer sync between apps; private project.
 - Dual-mode AI: integrated with a local Hermes instance, or standalone without Hermes; no cloud in either mode.
 - Bundled/isolated integrations: INTERCEPT, Pantry Helper, Meshtastic, ham radio.
 - Automatic sync of rights-cleared resources when online; never a runtime dependency.
@@ -33,11 +33,12 @@
 - Ham-radio transmit is user initiated from the UI; no AI or background process may key a transmitter.
 - Use only rights-cleared resources; do not acquire or redistribute copyrighted books without permission.
 - No public exposure or remote-access feature in the initial release.
-- iPhone and Android apps are household-only clients: LAN-only, no cloud relay, telemetry, analytics, or hosted services; private/sideloaded distribution, no public app-store release in the initial scope.
-- Mobile offline depth follows the approved design: cached library reading/search when the server is unreachable; chat/agent use requires the local server model unless on-device inference is separately approved.
+- iPhone and Android apps are standalone: each runs an on-device model plus local RAG/KG, and they sync with each other over local peer-to-peer transports (explicit pairing) and optionally with the Offline Prepper server. Private household project: LAN-only/local-only, no cloud relay, telemetry, analytics, hosted services, or public app-store release.
+- Mobile offline depth follows the approved design: apps are standalone with on-device inference, so chat/search/reading work with no server; the server is an optional enhancement. On-device model size, memory, battery, and thermal limits must be verified per platform.
+- Peer-to-peer mobile sync is local-only and explicitly paired/authenticated; unpaired devices cannot connect, and no cloud relay or account service is used.
 - RAG and KG run locally only: no hosted embeddings, vector databases, graph services, or rerankers. Index and graph artifacts are reproducible from the library sources and backed up with them.
 - Every KG entity/relationship keeps source document and page provenance; KG output is never presented as a direct quote or unattributed fact.
-- The mobile full cache contains library content, search/embedding indexes, and the KG snapshot (not model weights), updates atomically, and shows its sync date; a partial or stale cache is never presented as complete.
+- The mobile full cache contains library content, search/embedding indexes, the KG snapshot, and the on-device model artifact; it updates atomically and shows its sync date, and a partial or stale cache is never presented as complete.
 - Hermes integration is local-only (no hosted Hermes, cloud relay, or external account). Standalone mode must start and complete core workflows without Hermes; integration-only features are listed and degrade explicitly.
 - Both modes use the same typed local tools and confirmation gates; no autonomous RF emission or host-shell access in either.
 - Compatible radio/SDR devices and any required system tools remain physical prerequisites; report missing hardware plainly.
@@ -52,7 +53,8 @@
 - Required SDR, Meshtastic, or ham hardware is absent or inaccessible: show a recoverable readiness state without crashing other features.
 - Pantry Helper is accessed through a new origin or offline vision/catalog sources are missing: preserve its existing inventory and browser-local checklist data, and leave manual workflows usable.
 - An agent invokes an unallowlisted tool, host-shell/admin action, destructive change, external write/communication, or RF send: reject or require the corresponding explicit confirmation, with no autonomous transmission.
-- A mobile app loses the LAN/server or WAN: cached library remains readable/searchable, the unavailable state is explicit, and no cloud model or hosted service is used as a fallback.
+- A mobile app loses the LAN/server or WAN: the standalone on-device model and cached library keep chat/search/reading working, the unavailable state is explicit, and no cloud model or hosted service is used as a fallback.
+- An unpaired device attempts a peer connection, or a peer sends unapproved data: the connection is refused, and no cloud relay is used.
 - The embedding model, vector index, or KG store is missing/corrupt: chat degrades to keyword search with an explicit state, never a cloud embedding or graph service, and the KG can be rebuilt from sources.
 - A mobile full-cache sync is interrupted or the device is out of storage: the previous complete cache stays usable and dated, and no partial cache is shown as complete.
 - Hermes is unavailable, unreachable, or misconfigured: the app starts in standalone mode, names the mode, and core workflows still run on the local model; no startup path waits on Hermes.
@@ -89,8 +91,10 @@ The product spans independent subsystems, so build and verify these as separatel
 
 **Owner decision queue (proposed defaults, not approvals):**
 
-- **Mobile stack:** cross-platform framework proposed for one codebase; confirm on-device performance and signing path before approving. Native remains an option if a platform capability requires it.
-- **Mobile cache:** full library plus search/embedding indexes and KG snapshot, no model weights; measure the real size on the approved library before accepting device storage requirements.
+- **Mobile stack:** cross-platform framework proposed for one codebase; confirm on-device model runtime, local search, peer-to-peer APIs, and signing path before approving. Native remains an option if a platform capability requires it.
+- **On-device model:** select per platform (size/quantization) and measure RAM, battery, thermal behavior, and answer quality; the model artifact is part of the app cache.
+- **Peer-to-peer:** choose transports (Wi-Fi Direct/hotspot, Bluetooth, platform equivalents), pairing/authentication, and exchanged data (library/index/KG updates).
+- **Mobile cache:** full library plus indexes, KG snapshot, and model artifact; measure real size on the approved library before accepting device storage requirements.
 - **RAG:** local embedding model sized to the host, vector index in SQLite (or equivalent embedded store), hybrid keyword+vector retrieval, reranker only if it measurably improves the evaluation set.
 - **KG:** SQLite-backed property graph with document/page provenance; extraction by the local LLM with a recorded model/version and a measured precision spot-check.
 - **Hermes integration:** local API/MCP or equivalent; standalone mode uses the bundled Ollama model. Record which Hermes capabilities (chat, tools, memory, skills) are used and what data is shared.
@@ -193,17 +197,17 @@ The product spans independent subsystems, so build and verify these as separatel
 ### Task 8: iPhone and Android apps
 
 **Proposed files (path depends on the Task 0 stack choice):**
-- Create: `mobile/` project (Swift/Kotlin or cross-platform), shared API client, local library cache
-- Test: `mobile/tests/` for offline cache, LAN discovery/connection, server-unavailable states, and no-cloud-fallback checks
+- Create: `mobile/` project (Swift/Kotlin or cross-platform), on-device model runtime, local search/index/KG stores, peer sync
+- Test: `mobile/tests/` for standalone inference, offline cache, peer pairing/transfer, cache integrity, and no-cloud checks
 
-- [ ] Implement the app shell for both platforms with LAN server configuration (no cloud relay or account service) and the library browser/search.
-- [ ] Cache the complete library locally for reading/search when the server is unreachable, plus the search index, embedding index, and KG snapshot; show explicit offline/server-unavailable state and never fall back to a hosted model.
-- [ ] Implement atomic incremental cache sync with a visible sync date and a completeness manifest; an interrupted sync must preserve the previous complete cache instead of exposing a partial one.
-- [ ] Measure the full-cache size for the approved library and document per-device storage requirements; a target device that cannot hold a complete cache is a recorded limitation, not a silent partial sync.
-- [ ] Verify offline retrieval from the cached indexes/KG: KG lookup and keyword search at minimum, embedding search when cached, with citations resolving to cached pages.
-- [ ] Implement chat and agent actions against the local server model, with the same confirmation gates as the web UI for destructive/external actions and RF emission.
-- [ ] Verify with WAN disconnected on real devices: full library open/search, cited chat, KG query, server-down cache behavior, interrupted-sync recovery, reconnect, and no telemetry/hosted calls.
-- [ ] Exercise the app UI at phone and tablet sizes, including empty library, loading, server-unavailable, cited answer, and no-source states; attach screenshots as evidence.
+- [ ] Implement the standalone app shell for both platforms with an on-device model, local library/search/embedding index, and KG store; no server is required to start, chat, or search.
+- [ ] Implement on-device RAG chat with document/page citations and explicit "not covered" responses; degrade clearly if the model is missing or unsupported on the device.
+- [ ] Cache the complete library, indexes, KG snapshot, and on-device model artifact; implement atomic incremental sync from the server or a paired peer with a visible sync date and completeness manifest.
+- [ ] Implement peer discovery, explicit pairing/authentication, and approved library/index/KG transfer over local transports; refuse unpaired devices and use no cloud relay.
+- [ ] Support an optional server connection on the home LAN when available, without any feature depending on it.
+- [ ] Measure on-device model/cache size, RAM, battery, and thermal behavior per supported device; record limits and never present a partial cache as complete.
+- [ ] Verify with WAN disconnected and no server: library open/search, on-device cited chat, KG query, two paired devices exchanging updates, interrupted-sync recovery, and no telemetry/hosted calls.
+- [ ] Exercise the app UI at phone and tablet sizes, including empty library, loading, model-unavailable, server-unavailable, cited answer, and no-source states; attach screenshots as evidence.
 - [ ] Document private installation/signing (Apple identity + macOS build host, Android SDK/signing) and update README.
 
 ### Task 9: Integrated UX, offline acceptance, and release package
@@ -222,4 +226,4 @@ The product spans independent subsystems, so build and verify these as separatel
 
 ## Release Gate
 
-Release is not complete until the system has passed the WAN-disconnected restart test, local LLM chat and cross-workflow agent checks, RAG citation and KG provenance/rebuild checks, Hermes-integrated and standalone mode parity checks, no-cloud/no-host-shell and confirmation-gate tests, resource-sync failure preservation, INTERCEPT lifecycle test, Pantry Helper offline/data-preservation checks, explicit-confirmation tests for Meshtastic sends and ham transmission, iPhone and Android full-cache/offline/no-cloud checks on real devices, and desktop/mobile visual QA. Physical hardware compatibility and model-fit claims must name the exact tested devices/host; unsupported combinations must be disclosed rather than guessed.
+Release is not complete until the system has passed the WAN-disconnected restart test, local LLM chat and cross-workflow agent checks, RAG citation and KG provenance/rebuild checks, Hermes-integrated and standalone mode parity checks, no-cloud/no-host-shell and confirmation-gate tests, resource-sync failure preservation, INTERCEPT lifecycle test, Pantry Helper offline/data-preservation checks, explicit-confirmation tests for Meshtastic sends and ham transmission, standalone mobile on-device inference and peer-to-peer sync checks on real devices, and desktop/mobile visual QA. Physical hardware compatibility and model-fit claims must name the exact tested devices/host; unsupported combinations must be disclosed rather than guessed.

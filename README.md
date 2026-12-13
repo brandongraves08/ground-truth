@@ -1,6 +1,6 @@
 # Offline Prepper
 
-Offline Prepper is a proposed home-use preparedness reference: an offline-first local library with local RAG and a knowledge graph, locally powered AI that runs both integrated with Hermes and standalone without it, planned integrations for INTERCEPT, Pantry Helper, Meshtastic, and ham radio, plus iPhone and Android apps that fully cache the library, indexes, and KG for offline use.
+Offline Prepper is a proposed private home-use preparedness reference: an offline-first local library with local RAG and a knowledge graph, locally powered AI that runs both integrated with Hermes and standalone without it, planned integrations for INTERCEPT, Pantry Helper, Meshtastic, and ham radio, plus standalone iPhone and Android apps with on-device inference that cache the full library, indexes, and KG and can sync directly with each other.
 
 ## Project documents
 
