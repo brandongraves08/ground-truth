@@ -10,6 +10,17 @@
 
 **Spec:** [`docs/design/offline-prepper-design.md`](../design/offline-prepper-design.md)
 
+## Scope summary (confirmed)
+
+- Offline-first local library, search, and local-LLM chat grounded in the library.
+- Local RAG (embeddings plus hybrid retrieval) and a provenance-linked knowledge graph over the books.
+- iPhone and Android apps: household-only LAN clients with a full offline cache of library, indexes, and KG.
+- Dual-mode AI: integrated with a local Hermes instance, or standalone without Hermes; no cloud in either mode.
+- Bundled/isolated integrations: INTERCEPT, Pantry Helper, Meshtastic, ham radio.
+- Automatic sync of rights-cleared resources when online; never a runtime dependency.
+
+**Planning status:** the project is planning-only. No implementation, purchases, deployment, or resource acquisition is authorized until the Task 0 decisions are resolved and the design is approved.
+
 ## Global Constraints
 
 - Full intended operation after setup with WAN disconnected, assuming the home server, LAN, and power are available.
@@ -54,7 +65,7 @@ The product spans independent subsystems, so build and verify these as separatel
 
 ### Task 0: Resolve deployment and integration prerequisites
 
-**Gate status (2026-11-19):** Read-only assessment is recorded in [`docs/superpowers/specs/2026-11-19-offline-prepper-task-0-decisions.md`](../superpowers/specs/2026-11-19-offline-prepper-task-0-decisions.md). Recommendations are not approvals; Task 0 and design approval remain open. Do not begin application implementation, install/pull a model, alter services/network/hardware, transmit RF, download copyrighted resources, migrate Pantry Helper data, or deploy until the owner resolves the listed choices.
+**Gate status (2026-11-19, scope revised 2026-12-13):** Read-only assessment is recorded in [`docs/superpowers/specs/2026-11-19-offline-prepper-task-0-decisions.md`](../superpowers/specs/2026-11-19-offline-prepper-task-0-decisions.md). Recommendations are not approvals; Task 0 and design approval remain open. The 2026-12-13 scope additions (mobile apps, RAG/KG, full offline caching, Hermes dual-mode) add decisions below that are not yet assessed. Do not begin application implementation, install/pull a model, alter services/network/hardware, transmit RF, download copyrighted resources, migrate Pantry Helper data, or deploy until the owner resolves the listed choices.
 
 **Files:**
 - Read: `docs/design/offline-prepper-design.md`
@@ -75,6 +86,15 @@ The product spans independent subsystems, so build and verify these as separatel
 - [ ] Choose the local embedding model, vector index, KG schema/store, extraction pipeline, and mobile full-cache budget/encryption; verify host capacity for all of it alongside the chat model.
 - [ ] Define the Hermes integration surface, mode detection, and the Hermes-vs-standalone capability matrix; verify the standalone model fits the host.
 - [ ] Resolve the owner choices listed in that decision record and obtain design approval before any implementation.
+
+**Owner decision queue (proposed defaults, not approvals):**
+
+- **Mobile stack:** cross-platform framework proposed for one codebase; confirm on-device performance and signing path before approving. Native remains an option if a platform capability requires it.
+- **Mobile cache:** full library plus search/embedding indexes and KG snapshot, no model weights; measure the real size on the approved library before accepting device storage requirements.
+- **RAG:** local embedding model sized to the host, vector index in SQLite (or equivalent embedded store), hybrid keyword+vector retrieval, reranker only if it measurably improves the evaluation set.
+- **KG:** SQLite-backed property graph with document/page provenance; extraction by the local LLM with a recorded model/version and a measured precision spot-check.
+- **Hermes integration:** local API/MCP or equivalent; standalone mode uses the bundled Ollama model. Record which Hermes capabilities (chat, tools, memory, skills) are used and what data is shared.
+- **Host:** separate from `pantry-helper`; capacity verified for chat model, embedding model, indexing, and KG build together.
 
 ### Task 1: Self-contained local app shell and lifecycle
 
@@ -101,6 +121,9 @@ The product spans independent subsystems, so build and verify these as separatel
 - [ ] Build the provenance-linked KG from the library: extract entities/relationships with the local model, store each with source document and page, and make the build reproducible with a recorded extraction model/version.
 - [ ] Implement background sync for configured rights-cleared sources; use a validated manifest and preserve last-good files/index on failed, partial, or invalid updates. Rebuild affected RAG/KG entries from the same source version so content, index, and graph never disagree.
 - [ ] Add tests for WAN-unavailable use, interrupted sync, malformed items, duplicate items, license/source metadata, RAG citation accuracy, KG provenance, and deterministic KG rebuild.
+- [ ] Build a retrieval evaluation set (questions with expected document/page) and record retrieval and citation accuracy; tune chunking and retrieval against it before calling RAG done.
+- [ ] Measure KG extraction precision on a spot-check sample; every sampled fact must trace to its source, and the measured result is recorded.
+- [ ] Add backup/restore for the library, RAG index, and KG; verify a restore reproduces search results and citations.
 - [ ] Surface last-success, sync-in-progress/failure, and offline-cache status in the main UI.
 
 ### Task 3: Local LLM chat and full-scope app-agent runtime
@@ -114,6 +137,7 @@ The product spans independent subsystems, so build and verify these as separatel
 - [ ] Implement source-grounded chat with RAG retrieval and KG lookups, document/page citations, and explicit “not covered” responses; stop or degrade cleanly if the model is unavailable.
 - [ ] Implement dual-mode operation: detect a local Hermes instance, integrate over the approved local API with typed tools, and fall back to the standalone bundled runtime when it is absent; show the active mode and capability differences in the UI.
 - [ ] Verify the capability-parity matrix: core workflows (library, RAG chat, KG query, mobile sync) pass with Hermes present and absent, with identical confirmation/RF gates and no cloud inference in either mode.
+- [ ] Evaluate answer quality against the retrieval set: citation correctness, explicit “not covered” behavior, and no unsupported claims; record the results.
 - [ ] Implement app-scoped tools covering the enabled library/resource-sync, readiness/service lifecycle, Pantry Helper, INTERCEPT, Meshtastic, and ham-radio workflows; deny tools outside the allowlist and do not expose general host shell/admin access.
 - [ ] Allow requested reversible in-app tasks; require explicit confirmation for destructive/irreversible data changes, external writes/publication, and communications to other people. Configured rights-cleared resource sync keeps its automatic-sync policy. Require explicit operator confirmation for every RF emission, including mesh sends; agents and background jobs cannot transmit.
 - [ ] Test representative end-to-end tasks across enabled workflows with WAN disconnected; prove no prompt/completion/tool call reaches a hosted model, no unallowlisted tool runs, and all confirmation/RF gates fail closed.
@@ -175,6 +199,8 @@ The product spans independent subsystems, so build and verify these as separatel
 - [ ] Implement the app shell for both platforms with LAN server configuration (no cloud relay or account service) and the library browser/search.
 - [ ] Cache the complete library locally for reading/search when the server is unreachable, plus the search index, embedding index, and KG snapshot; show explicit offline/server-unavailable state and never fall back to a hosted model.
 - [ ] Implement atomic incremental cache sync with a visible sync date and a completeness manifest; an interrupted sync must preserve the previous complete cache instead of exposing a partial one.
+- [ ] Measure the full-cache size for the approved library and document per-device storage requirements; a target device that cannot hold a complete cache is a recorded limitation, not a silent partial sync.
+- [ ] Verify offline retrieval from the cached indexes/KG: KG lookup and keyword search at minimum, embedding search when cached, with citations resolving to cached pages.
 - [ ] Implement chat and agent actions against the local server model, with the same confirmation gates as the web UI for destructive/external actions and RF emission.
 - [ ] Verify with WAN disconnected on real devices: full library open/search, cited chat, KG query, server-down cache behavior, interrupted-sync recovery, reconnect, and no telemetry/hosted calls.
 - [ ] Exercise the app UI at phone and tablet sizes, including empty library, loading, server-unavailable, cited answer, and no-source states; attach screenshots as evidence.

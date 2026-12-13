@@ -1,6 +1,6 @@
 # Offline Prepper — design
 
-**Status:** design draft for Brandon's approval. No application code, purchases, book downloads, or deployment are authorized by this document alone.
+**Status:** design draft for Brandon's approval (scope revised 2026-12-13: iPhone/Android apps, local RAG and KG, full mobile offline caching, Hermes dual-mode). No application code, purchases, book downloads, or deployment are authorized by this document alone.
 
 ## Intent
 
@@ -112,6 +112,7 @@ Choose the smallest maintained stack compatible with the lab's existing services
 20. After one complete online sync, a mobile device with the server unreachable can open, search, and read the full permitted library and query the cached KG snapshot; an interrupted sync preserves the previous complete cache and is labeled with its sync date rather than appearing current.
 21. With a local Hermes instance available, Offline Prepper integrates for chat/agent work over a local API, and all actions still pass the same confirmation/RF gates with no cloud inference.
 22. With Hermes absent, Offline Prepper starts and completes the core workflows (library, RAG chat with citations, KG query, mobile sync) on its own local model; the UI names the active mode, and no core feature or startup path depends on Hermes.
+23. A documented retrieval evaluation set (questions with expected document/page answers) meets the agreed accuracy threshold, and KG extraction precision is measured on a recorded spot-check sample with every sampled fact traceable to its source.
 
 ## Builder check
 
@@ -122,6 +123,8 @@ An independent builder review identified three decisions that materially affect 
 3. **Source formats:** Will the starter library include scans or other documents needing OCR, or only text-extractable files? OCR changes ingestion scope and can affect page/section citation reliability.
 
 The builder skipped title selection and routine stack/UI choices as appropriate to leave for planning or the implementer. Risk noted: unknown source formats may add OCR and citation work. INTERCEPT integration adds a substantial native-tool and hardware matrix; verify compatibility before promising every radio mode on the selected host.
+
+Scope added later (2026-12-13) does not change the outage boundary but adds material decisions: the mobile stack and signing path, the embedding model/vector index/KG store and extraction pipeline, the mobile full-cache size and encryption, and the Hermes integration surface plus standalone parity. These are tracked in the confirmed requirements and open items below; none is approved by this document.
 
 ## Confirmed requirement and remaining planning defaults
 
