@@ -1,4 +1,4 @@
-# Offline Prepper Task 0 — readiness decision record
+# Ground Truth Task 0 — readiness decision record
 
 **Observed:** 2026-11-19 (America/Chicago)
 **Disposition:** Read-only assessment complete; recommendations below are not design approval. **Task 0 and design approval remain gates. Do not begin implementation or deployment.** No models, resources, services, hardware, networks, or Pantry Helper data were changed.
@@ -7,7 +7,7 @@
 
 | Area | Recommended default | Evidence / confidence | Still unresolved |
 |---|---|---|---|
-| App placement | Do not add Offline Prepper to either existing constrained guest. Reserve a separate, owner-approved local target and size corpus/index/sidecars before packaging. | Live NetBox + Proxmox guest state; high for current limits, low for future free capacity. | Which host and storage; deployment target approval; corpus size/retention. |
+| App placement | Do not add Ground Truth to either existing constrained guest. Reserve a separate, owner-approved local target and size corpus/index/sidecars before packaging. | Live NetBox + Proxmox guest state; high for current limits, low for future free capacity. | Which host and storage; deployment target approval; corpus size/retention. |
 | Local inference | Treat `ollama-gpu` on `proxmox-03` as an optional inference endpoint only. Use the already-present `llama3.2:3b` as a *candidate for evaluation*, not a selected production model; retain a conservative 3K context until full-loop tests. No pull. | Live Ollama API and PVE host GPU/guest state; high for the snapshot, not a performance or suitability test. | License review, actual tool-call behavior, cited-answer quality, latency, concurrency, long-context and offline-restart tests; final model/host. |
 | Documents | Initial import allowlist: user-supplied or explicitly rights-cleared text PDFs, EPUB, HTML, and TXT. Require extractable text for PDFs; defer OCR/scans. Keep original bytes and source/license metadata. | Recommendation; app has no ingestion implementation yet. | Final parser/format support, OCR decision, citation accuracy per format. |
 | Remote sources/sync | Default to no automatic external source until an individual item/source has documented rights for storage, extraction/indexing, and updates. Start with manual import of material the household owns or has permission to process. | FEMA Ready.gov terms reviewed; no general open license or machine-readable sync contract verified. | Named source allowlist, permissions for local extraction/indexing, schedule, deletion/update/withdrawal semantics, and retention. |
@@ -20,7 +20,7 @@
 
 - NetBox and Proxmox identify `ollama-gpu` as a running LXC on `proxmox-03`: 6 vCPU, 10 GiB configured RAM, 2 GiB swap, 48 GiB root disk. PVE reported 31.9 GB disk used of 50.4 GB; 2.37 GB RAM and essentially the full 2.0 GiB swap in use at observation. Reported memory pressure was ~33.6% (cumulative pressure counter), so it is not evidence of spare production headroom.
 - The host GPU is an NVIDIA GeForce RTX 3050 Ti Laptop GPU with 4,096 MiB VRAM. At observation 2,768 MiB was used and 1,128 MiB free. Ollama `0.32.1` answered at `ollama-gpu.thelab.lan:11435`; `llama3.2:3b` (Q4_K_M, 2.02 GB model file) was resident at context 3,072 and occupied 2,788,541,070 bytes of VRAM. The same endpoint lists `qwen2.5:7b` (Q4_K_M, 4.68 GB model file) and two embedding models. Listing or residency does **not** prove tool-call behavior, throughput, answer quality, offline restart, license compatibility, or capacity alongside this app. In particular the 7B weights exceed physical VRAM, and swap pressure makes a CPU-spill assumption unsafe.
-- NetBox/PVE identify `pantry-helper` as a running LXC on `proxmox-02`: 2 vCPU, 4 GiB RAM, 2 GiB swap, 20 GiB root disk; PVE reported 13.1 GB used of 21.0 GB, about 250 MiB RAM and 495 MiB swap used. This is the existing app guest, not an approved Offline Prepper host; use only the already-authorized Pantry Helper service boundary if a same-origin proxy is chosen.
+- NetBox/PVE identify `pantry-helper` as a running LXC on `proxmox-02`: 2 vCPU, 4 GiB RAM, 2 GiB swap, 20 GiB root disk; PVE reported 13.1 GB used of 21.0 GB, about 250 MiB RAM and 495 MiB swap used. This is the existing app guest, not an approved Ground Truth host; use only the already-authorized Pantry Helper service boundary if a same-origin proxy is chosen.
 - These are point-in-time guest metrics, not sustained headroom or a storage quota. No separate app host, persistent volume allocation, model/index concurrency, or corpus sizing was verified. Do not infer that the existing guests can absorb the full stack.
 
 ## Content and rights

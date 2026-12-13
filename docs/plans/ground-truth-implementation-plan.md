@@ -1,4 +1,4 @@
-# Offline Prepper Implementation Plan
+# Ground Truth Implementation Plan
 
 > **For agentic workers:** Use `superpowers:executing-plans` to implement this plan task-by-task. Native execution was selected. Each task must be verified before moving on.
 
@@ -8,7 +8,7 @@
 
 **Tech Stack:** Proposed for review: Python/Flask for the main web app, SQLite FTS5 for local text search, a locally running embedding model plus a local vector index (e.g. sqlite-vec or an embedded vector store) for RAG, a local graph store for the KG (SQLite-backed property graph or equivalent), Ollama for local inference, and Docker Compose for the self-contained service stack. Keep INTERCEPT and the existing FastAPI/React Pantry Helper app isolated from the main app. Select Meshtastic and ham-radio adapters only after inspecting the actual node, transceiver, host, and connection interfaces; no remote LLM fallback. Mobile stack is undecided: native Swift/Kotlin or a cross-platform framework, chosen in Task 0; the iOS build needs macOS/Xcode plus an Apple signing identity, and Android needs the Android SDK. The apps are standalone with on-device inference and peer-to-peer sync, so the stack must support an on-device model runtime, local vector/keyword search, and local peer discovery/transfer without cloud services.
 
-**Spec:** [`docs/design/offline-prepper-design.md`](../design/offline-prepper-design.md)
+**Spec:** [`docs/design/ground-truth-design.md`](../design/ground-truth-design.md)
 
 ## Scope summary (confirmed)
 
@@ -26,14 +26,14 @@
 - Full intended operation after setup with WAN disconnected, assuming the home server, LAN, and power are available.
 - Automatic sync only while internet is available; it must never be required for offline operation or replace the last good local copy on failure.
 - Use only locally available LLM inference and agent execution; disable cloud fallback.
-- Bundle INTERCEPT as an isolated module managed by Offline Prepper; do not restore the deleted standalone service or old auth database.
+- Bundle INTERCEPT as an isolated module managed by Ground Truth; do not restore the deleted standalone service or old auth database.
 - Support Pantry Helper as an isolated local service/module; preserve its database-backed inventory and browser-local Emergency Plan/pet data; no silent data merge or migration.
 - Pantry Helper core inventory and emergency-plan functions must work offline; cloud vision and external catalog lookups require local/cached alternatives or clear unavailable states.
 - Meshtastic must communicate through a local node without a cloud relay.
 - Ham-radio transmit is user initiated from the UI; no AI or background process may key a transmitter.
 - Use only rights-cleared resources; do not acquire or redistribute copyrighted books without permission.
 - No public exposure or remote-access feature in the initial release.
-- iPhone and Android apps are standalone: each runs an on-device model plus local RAG/KG, and they sync with each other over local peer-to-peer transports (explicit pairing) and optionally with the Offline Prepper server. Private household project: LAN-only/local-only, no cloud relay, telemetry, analytics, hosted services, or public app-store release.
+- iPhone and Android apps are standalone: each runs an on-device model plus local RAG/KG, and they sync with each other over local peer-to-peer transports (explicit pairing) and optionally with the Ground Truth server. Private household project: LAN-only/local-only, no cloud relay, telemetry, analytics, hosted services, or public app-store release.
 - Mobile offline depth follows the approved design: apps are standalone with on-device inference, so chat/search/reading work with no server; the server is an optional enhancement. On-device model size, memory, battery, and thermal limits must be verified per platform.
 - Peer-to-peer mobile sync is local-only and explicitly paired/authenticated; unpaired devices cannot connect, and no cloud relay or account service is used.
 - RAG and KG run locally only: no hosted embeddings, vector databases, graph services, or rerankers. Index and graph artifacts are reproducible from the library sources and backed up with them.
@@ -42,7 +42,7 @@
 - Hermes integration is local-only (no hosted Hermes, cloud relay, or external account). Standalone mode must start and complete core workflows without Hermes; integration-only features are listed and degrade explicitly.
 - Both modes use the same typed local tools and confirmation gates; no autonomous RF emission or host-shell access in either.
 - Compatible radio/SDR devices and any required system tools remain physical prerequisites; report missing hardware plainly.
-- Agents should handle all supported Offline Prepper workflows through explicitly allowlisted local application APIs, without arbitrary shell, general host administration, cloud inference, or unconfigured external services. Ordinary reversible in-app tasks may run when authorized by the user's request; destructive/irreversible data changes, external writes/publication, and communications to other people require confirmation. Configured rights-cleared resource sync follows its automatic-sync policy; agents cannot add destinations. Every RF emission, including Meshtastic sends and ham transmission, requires explicit operator confirmation; agents/background jobs never transmit autonomously.
+- Agents should handle all supported Ground Truth workflows through explicitly allowlisted local application APIs, without arbitrary shell, general host administration, cloud inference, or unconfigured external services. Ordinary reversible in-app tasks may run when authorized by the user's request; destructive/irreversible data changes, external writes/publication, and communications to other people require confirmation. Configured rights-cleared resource sync follows its automatic-sync policy; agents cannot add destinations. Every RF emission, including Meshtastic sends and ham transmission, requires explicit operator confirmation; agents/background jobs never transmit autonomously.
 - UI completion requires real desktop/mobile inspection, primary-flow and error-state exercise, and screenshots; code/tests alone do not pass visual acceptance.
 
 ## Review Focus
@@ -67,13 +67,13 @@ The product spans independent subsystems, so build and verify these as separatel
 
 ### Task 0: Resolve deployment and integration prerequisites
 
-**Gate status (2026-11-19, scope revised 2026-12-13):** Read-only assessment is recorded in [`docs/superpowers/specs/2026-11-19-offline-prepper-task-0-decisions.md`](../superpowers/specs/2026-11-19-offline-prepper-task-0-decisions.md). Recommendations are not approvals; Task 0 and design approval remain open. The 2026-12-13 scope additions (mobile apps, RAG/KG, full offline caching, Hermes dual-mode) add decisions below that are not yet assessed. Do not begin application implementation, install/pull a model, alter services/network/hardware, transmit RF, download copyrighted resources, migrate Pantry Helper data, or deploy until the owner resolves the listed choices.
+**Gate status (2026-11-19, scope revised 2026-12-13):** Read-only assessment is recorded in [`docs/superpowers/specs/2026-11-19-ground-truth-task-0-decisions.md`](../superpowers/specs/2026-11-19-ground-truth-task-0-decisions.md). Recommendations are not approvals; Task 0 and design approval remain open. The 2026-12-13 scope additions (mobile apps, RAG/KG, full offline caching, Hermes dual-mode) add decisions below that are not yet assessed. Do not begin application implementation, install/pull a model, alter services/network/hardware, transmit RF, download copyrighted resources, migrate Pantry Helper data, or deploy until the owner resolves the listed choices.
 
 **Files:**
-- Read: `docs/design/offline-prepper-design.md`
+- Read: `docs/design/ground-truth-design.md`
 - Read: `/root/pantry-helper/README.md` and its Emergency Plan plans/specs
 - Read: `/root/archive-retired/intercept/intercept-host-20261101T142054-0600.tar.gz` (source only; do not restore the old service)
-- Create: `docs/superpowers/specs/2026-11-19-offline-prepper-task-0-decisions.md`
+- Create: `docs/superpowers/specs/2026-11-19-ground-truth-task-0-decisions.md`
 
 **Deliverable:** A concise recommendation/decision record for app/runtime, local LLM, resource sync, INTERCEPT, Pantry Helper, Meshtastic, ham radio, and the agent tool/approval boundary. Record live evidence, unknowns and owner choices separately; do not label any recommendation approved. The INTERCEPT archive checksum is verified in the retirement record; its deployment config, environment, virtualenv, and auth database are not in the source archive.
 
@@ -102,9 +102,9 @@ The product spans independent subsystems, so build and verify these as separatel
 
 ### Task 1: Self-contained local app shell and lifecycle
 
-**Proposed files in the new `offline-prepper` project:**
+**Proposed files in the new `ground-truth` project:**
 - Create: `compose.yaml`, `Dockerfile`, `pyproject.toml`
-- Create: `src/offline_prepper/app.py`, `src/offline_prepper/readiness.py`
+- Create: `src/ground_truth/app.py`, `src/ground_truth/readiness.py`
 - Create: `templates/base.html`, `templates/dashboard.html`, `static/app.css`
 - Test: `tests/test_startup_offline.py`, `tests/test_readiness.py`
 
@@ -116,7 +116,7 @@ The product spans independent subsystems, so build and verify these as separatel
 ### Task 2: Local resource library and automatic sync
 
 **Proposed files:**
-- Create: `src/offline_prepper/library/manifest.py`, `ingest.py`, `search.py`, `sync.py`
+- Create: `src/ground_truth/library/manifest.py`, `ingest.py`, `search.py`, `sync.py`
 - Create: `resources/README.md`
 - Test: `tests/library/test_ingest.py`, `test_search.py`, `test_sync.py`
 
@@ -133,7 +133,7 @@ The product spans independent subsystems, so build and verify these as separatel
 ### Task 3: Local LLM chat and full-scope app-agent runtime
 
 **Proposed files:**
-- Create: `src/offline_prepper/llm/client.py`, `chat.py`, `agent.py`, `tools.py`
+- Create: `src/ground_truth/llm/client.py`, `chat.py`, `agent.py`, `tools.py`
 - Create: `templates/chat.html`
 - Test: `tests/llm/test_chat_local.py`, `test_agent_tools.py`, `test_agent_confirmations.py`, `test_agent_no_host_shell.py`, `test_agent_rf_gate.py`, `test_no_cloud_fallback.py`
 
@@ -150,21 +150,21 @@ The product spans independent subsystems, so build and verify these as separatel
 
 **Proposed files:**
 - Create: `services/intercept/` packaging files (chosen after Task 0 dependency review)
-- Create: `src/offline_prepper/integrations/intercept.py`
+- Create: `src/ground_truth/integrations/intercept.py`
 - Create: `deploy/intercept-proxy.conf`
 - Test: `tests/integrations/test_intercept_lifecycle.py`, `test_intercept_offline.py`, `test_intercept_proxy.py`
 
 - [ ] Rebuild the INTERCEPT runtime from the verified source archive in isolation; create fresh configuration/authentication rather than recovering the deleted auth database.
-- [ ] Manage its lifecycle from Offline Prepper and expose it through the same local app origin via a private reverse-proxy route; preserve its access control and do not re-create the retired standalone hostname/service.
-- [ ] Test that the proxy is reachable through Offline Prepper, the sidecar is not directly exposed, and access control is not bypassed.
+- [ ] Manage its lifecycle from Ground Truth and expose it through the same local app origin via a private reverse-proxy route; preserve its access control and do not re-create the retired standalone hostname/service.
+- [ ] Test that the proxy is reachable through Ground Truth, the sidecar is not directly exposed, and access control is not bypassed.
 - [ ] Detect missing system tools and receiver hardware, and show clear status without taking down library/chat.
 - [ ] Validate offline startup and representative supported modes; label internet-dependent modes as cached/stale or unavailable when offline.
 
 ### Task 5: Pantry Helper integration
 
 **Proposed files:**
-- Add the existing Pantry Helper service to the local deployment without merging its database into Offline Prepper.
-- Create: `src/offline_prepper/integrations/pantry_helper.py`, `deploy/pantry-helper-proxy.conf`
+- Add the existing Pantry Helper service to the local deployment without merging its database into Ground Truth.
+- Create: `src/ground_truth/integrations/pantry_helper.py`, `deploy/pantry-helper-proxy.conf`
 - Test: `tests/integrations/test_pantry_helper_proxy.py`, `test_pantry_helper_offline.py`, `test_pantry_helper_data_preservation.py`
 
 - [ ] Confirm the integration mode in Task 0; recommended is the existing FastAPI/React app as an isolated local service, exposed under the same local app origin.
@@ -176,7 +176,7 @@ The product spans independent subsystems, so build and verify these as separatel
 ### Task 6: Meshtastic integration
 
 **Proposed files:**
-- Create: `src/offline_prepper/integrations/meshtastic.py`, `templates/meshtastic.html`
+- Create: `src/ground_truth/integrations/meshtastic.py`, `templates/meshtastic.html`
 - Test: `tests/integrations/test_meshtastic.py`
 
 - [ ] Implement local-node connection using the approved model/interface from Task 0; no cloud relay.
@@ -187,7 +187,7 @@ The product spans independent subsystems, so build and verify these as separatel
 ### Task 7: Ham-radio integration
 
 **Proposed files:**
-- Create: `src/offline_prepper/integrations/ham_radio.py`, `templates/ham_radio.html`
+- Create: `src/ground_truth/integrations/ham_radio.py`, `templates/ham_radio.html`
 - Test: `tests/integrations/test_ham_radio.py`, `test_transmit_guard.py`
 
 - [ ] Implement the approved transceiver control interface for monitoring/logging and offline reference access.
