@@ -176,7 +176,7 @@ Task 0 remains **open** until Brandon chooses the app host/storage, confirms sou
 - Confirm Pantry Helper's same-origin proxy path and local/cached vision/catalog behavior while preserving its existing database and browser-local data.
 - Approve the decisions in [`docs/superpowers/specs/2026-11-19-ground-truth-task-0-decisions.md`](../superpowers/specs/2026-11-19-ground-truth-task-0-decisions.md) before implementation begins.
 - Define extraction/indexing coverage per supported format and preserve page/section references where possible.
-- Define the mesh node protocol: what a node advertises (capabilities), discovery, pairing/authentication, which data replicates between nodes (library, indexes, KG snapshot, settings), conflict handling, and the trust model. The Pi 4 is the first non-server node.
+- Define the mesh node protocol: what a node advertises (capabilities), discovery, pairing/authentication, which data replicates between nodes (library, indexes, KG snapshot, settings), conflict handling, and the trust model. The Pi 4 is the first non-server node. Draft: [`docs/planning/2026-12-19-mesh-node-protocol.md`](../planning/2026-12-19-mesh-node-protocol.md).
 - Choose the mobile approach: native Swift/Kotlin versus a cross-platform framework; select the on-device model per platform (size, quantization, RAM, battery, thermal limits) and verify it can run RAG chat with citations.
 - Define the peer-to-peer app protocol and transports (Wi-Fi Direct/hotspot, Bluetooth, or platform equivalents), pairing/authentication, and exactly what library/index/KG data is exchanged.
 - Confirm the Apple developer identity, macOS build host, and Android SDK/signing setup for private device installation; no public app-store release is planned.
