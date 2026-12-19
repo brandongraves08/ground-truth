@@ -6,5 +6,6 @@ Ground Truth is a proposed private home-use preparedness reference: an offline-f
 
 - [Design](docs/design/ground-truth-design.md) — approved requirements, constraints, and open decisions.
 - [Implementation plan](docs/plans/ground-truth-implementation-plan.md) — proposed workstreams and verification gates.
+- [Planning briefs](docs/planning/) — 2026-12-19 decision briefs and the Task 0 consolidation.
 
 The project is in the design/planning stage. This repository contains documentation only; it does not authorize application implementation, purchases, deployment, or acquisition of books. **Pantry Helper's integration and data-sharing boundary remains open** pending an explicit decision; its existing data stores must not be merged or migrated by assumption.

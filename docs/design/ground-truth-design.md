@@ -175,3 +175,7 @@ Task 0 remains **open** until Brandon chooses the app host/storage, confirms sou
 - Choose the local embedding model, vector index, KG schema/store, and extraction pipeline; verify they fit the approved host's compute/memory alongside the chat model.
 - Define the mobile full-cache budget, at-rest encryption, delta-sync and verification method, and how the app proves a cache is complete rather than partial.
 - Define the Hermes integration surface (local API/MCP/A2A), mode detection, the Hermes-vs-standalone capability matrix, and per-mode model choices; verify the standalone model fits the host without Hermes.
+
+## Planning update (2026-12-19)
+
+The dev team produced five decision briefs under [`docs/planning/`](../../planning/) covering the INTERCEPT module audit, starter-collection rights, mobile stack, Hermes integration surface, and the RAG/KG spike protocol, plus a [Task 0 consolidation](../../planning/2026-12-19-task-0-consolidation.md) that lists what is approved, what is recommended pending owner acceptance, and the hardware/signing items only the owner can resolve. These are recommendations, not approvals; this design remains a draft until Brandon approves it.
