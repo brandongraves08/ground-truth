@@ -1,14 +1,21 @@
 # Ground Truth — design
 
-**Status:** design draft for Brandon's approval (scope revised 2026-12-13: iPhone/Android apps, local RAG and KG, full mobile offline caching, Hermes dual-mode, standalone mobile apps with peer-to-peer connection). No application code, purchases, book downloads, or deployment are authorized by this document alone.
+**Status:** design draft for Brandon's approval (scope revised 2026-12-13: iPhone/Android apps, local RAG and KG, full mobile offline caching, Hermes dual-mode, standalone mobile apps with peer-to-peer connection; 2026-12-19 owner directive: every device is a node in one mesh and runs what it is capable of). No application code, purchases, book downloads, or deployment are authorized by this document alone.
 
 ## Intent
 
 Create a home-use preparedness reference that remains useful when internet access is unavailable: a curated collection of survival/prepping books and guides, plus AI-powered chat that answers from that local collection and cites its sources. The project is for practical household readiness, not tactical or offensive use.
 
+## Mesh of nodes
+
+Every device that runs Ground Truth is a node in one mesh, and no device has a fixed role. The Pi 4, the household server, each iPhone and Android app, and any desktop install join the same mesh as peers. Each node runs what its hardware can run - storage, inference, the web interface, sync, radio bridges - and advertises those capabilities to the others. A node holding the full library and indexes can serve a phone that keeps only a cache; that phone still answers from its own on-device model when no larger node is reachable. Work goes to a node that can do it, and losing one node degrades the mesh instead of stopping it.
+
+Nothing in the design assumes a particular device is permanently the server, the client, or the model host. The web interface, the model runtime, the library, the KG and the sync endpoint are capabilities, not device identities. Pairing between nodes stays explicit and authenticated, and the local-only boundary applies to every node.
+
 ## Goals
 
 - Make selected books and guides available offline, searchable by title and full text where permitted.
+- Run as a mesh: every device is a node that runs the part of Ground Truth it can, and no feature depends on one device being permanently the server.
 - Let a user ask natural-language questions and receive answers grounded in the locally available sources, with page/section citations when the source format permits.
 - Ground chat and agent answers with retrieval-augmented generation (RAG) over the local book library, and maintain a local knowledge graph (KG) of entities and relationships extracted from those books, both queryable offline.
 - Cache the complete library, indexes, and KG snapshot on mobile devices when online, so offline use covers the full collection rather than a partial subset.
@@ -169,6 +176,7 @@ Task 0 remains **open** until Brandon chooses the app host/storage, confirms sou
 - Confirm Pantry Helper's same-origin proxy path and local/cached vision/catalog behavior while preserving its existing database and browser-local data.
 - Approve the decisions in [`docs/superpowers/specs/2026-11-19-ground-truth-task-0-decisions.md`](../superpowers/specs/2026-11-19-ground-truth-task-0-decisions.md) before implementation begins.
 - Define extraction/indexing coverage per supported format and preserve page/section references where possible.
+- Define the mesh node protocol: what a node advertises (capabilities), discovery, pairing/authentication, which data replicates between nodes (library, indexes, KG snapshot, settings), conflict handling, and the trust model. The Pi 4 is the first non-server node.
 - Choose the mobile approach: native Swift/Kotlin versus a cross-platform framework; select the on-device model per platform (size, quantization, RAM, battery, thermal limits) and verify it can run RAG chat with citations.
 - Define the peer-to-peer app protocol and transports (Wi-Fi Direct/hotspot, Bluetooth, or platform equivalents), pairing/authentication, and exactly what library/index/KG data is exchanged.
 - Confirm the Apple developer identity, macOS build host, and Android SDK/signing setup for private device installation; no public app-store release is planned.
