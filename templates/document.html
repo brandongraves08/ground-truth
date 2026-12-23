@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Ground Truth - {{ document.title or 'Document' }}{% endblock %}
+
+{% block content %}
+<section class="panel">
+  <div class="panel-header">
+    <p class="eyebrow">Document</p>
+    <h2>{{ document.title or '(untitled)' }}</h2>
+    <p class="panel-lead mono">{{ document.path }}</p>
+  </div>
+
+  <dl class="meta-list">
+    <div class="meta-row">
+      <dt>Document ID</dt>
+      <dd>{{ document.id }}</dd>
+    </div>
+    <div class="meta-row">
+      <dt>SHA-256</dt>
+      <dd class="mono">{{ document.sha256 }}</dd>
+    </div>
+    <div class="meta-row">
+      <dt>Source URL</dt>
+      <dd>{{ document.source_url or '—' }}</dd>
+    </div>
+    <div class="meta-row">
+      <dt>License</dt>
+      <dd>{{ document.license or '—' }}</dd>
+    </div>
+    <div class="meta-row">
+      <dt>Added</dt>
+      <dd>{{ document.added_at }}</dd>
+    </div>
+  </dl>
+</section>
+
+<section class="panel panel-muted">
+  <div class="panel-header compact">
+    <p class="eyebrow">Chunks</p>
+    <h2>Extracted content</h2>
+    <p class="panel-lead muted-small">{{ chunks|length }} chunk{% if chunks|length != 1 %}s{% endif %} stored for this document.</p>
+  </div>
+
+  {% if chunks %}
+  <div class="chunk-list">
+    {% for chunk in chunks %}
+    <article class="chunk-card">
+      <div class="chunk-meta">
+        <span class="chunk-badge">Chunk {{ chunk.ordinal }}</span>
+        {% if chunk.page is not none %}<span class="chunk-badge">Page {{ chunk.page }}</span>{% endif %}
+        {% if chunk.section %}<span class="chunk-badge">§ {{ chunk.section }}</span>{% endif %}
+        <span class="chunk-id muted-cell">id {{ chunk.id }}</span>
+      </div>
+      <pre class="chunk-text">{{ chunk.text }}</pre>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="empty-state">No chunks stored for this document.</p>
+  {% endif %}
+</section>
+{% endblock %}

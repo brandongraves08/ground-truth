@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Ground Truth - Readiness{% endblock %}
+
+{% block content %}
+<section class="panel">
+  <div class="panel-header">
+    <p class="eyebrow">System readiness</p>
+    <h2>Ready when you need it</h2>
+    <p class="panel-lead">
+      Ground Truth is built to work without internet. This page shows the status of optional
+      services and local hardware. Unavailable items are reported plainly and never block startup.
+    </p>
+  </div>
+
+  <div class="status-grid" aria-label="Readiness checks">
+    {% for check in checks %}
+    <article class="status-card status-{{ check.state }}">
+      <div class="status-card-top">
+        <h3 class="status-name">{{ check.name }}</h3>
+        <span class="status-badge status-badge-{{ check.state }}">
+          {% if check.state == 'available' %}Available{% elif check.state == 'unavailable' %}Unavailable{% else %}Unknown{% endif %}
+        </span>
+      </div>
+      <p class="status-detail">{{ check.detail }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="panel panel-muted">
+  <div class="panel-header compact">
+    <p class="eyebrow">Library status</p>
+    <h2>Local collection</h2>
+  </div>
+  <div class="stats-grid" aria-label="Library counts">
+    <div class="stat-card">
+      <p class="stat-label">Documents</p>
+      <p class="stat-value">{{ stats.documents }}</p>
+    </div>
+    <div class="stat-card">
+      <p class="stat-label">Chunks</p>
+      <p class="stat-value">{{ stats.chunks }}</p>
+    </div>
+  </div>
+  <p class="panel-lead muted-small">Counts come from the local database on this device. Search and library browsing work even when the model is unavailable.</p>
+</section>
+
+<section class="panel panel-muted">
+  <div class="panel-header compact">
+    <p class="eyebrow">What works now</p>
+    <h2>Core local features</h2>
+  </div>
+  <ul class="capability-list">
+    <li><span class="capability-dot"></span><span><strong>App shell:</strong> this local interface starts without internet or external services.</span></li>
+    <li><span class="capability-dot"></span><span><strong>Library/search:</strong> browse imported documents and run local keyword search with citations.</span></li>
+    <li><span class="capability-dot"></span><span><strong>Local AI:</strong> chat becomes available when a local model runtime is running. No cloud fallback.</span></li>
+  </ul>
+</section>
+{% endblock %}

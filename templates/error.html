@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Ground Truth - Not found{% endblock %}
+
+{% block content %}
+<section class="panel">
+  <div class="panel-header">
+    <p class="eyebrow">Error</p>
+    <h2>Not found</h2>
+    <p class="panel-lead">{{ message }}</p>
+  </div>
+  <p><a class="text-link" href="{{ url_for('dashboard') }}">Return to dashboard</a></p>
+</section>
+{% endblock %}

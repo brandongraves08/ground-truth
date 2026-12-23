@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Ground Truth{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-header">
+        <div class="brand">
+          <p class="eyebrow">Offline-first preparedness reference</p>
+          <h1 class="brand-title"><a class="brand-link" href="{{ url_for('dashboard') }}">Ground Truth</a></h1>
+          <p class="brand-subtitle">Local library, search, and AI readiness.</p>
+        </div>
+        <div class="header-note">
+          <span class="mode-pill">Local only</span>
+          <p class="header-note-text">No cloud services required.</p>
+        </div>
+      </header>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a class="nav-link{% if request.path == '/' %} is-active{% endif %}" href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a class="nav-link{% if request.path.startswith('/library') or request.path.startswith('/document') %} is-active{% endif %}" href="{{ url_for('library') }}">Library</a>
+        <a class="nav-link{% if request.path.startswith('/search') %} is-active{% endif %}" href="{{ url_for('search_page') }}">Search</a>
+        <a class="nav-link{% if request.path.startswith('/chat') %} is-active{% endif %}" href="{{ url_for('chat_get') }}">Chat</a>
+      </nav>
+
+      <main class="content">
+        {% block content %}{% endblock %}
+      </main>
+
+      <footer class="site-footer">
+        <p>Ground Truth runs on this device. Missing services do not block library use.</p>
+      </footer>
+    </div>
+  </body>
+</html>
