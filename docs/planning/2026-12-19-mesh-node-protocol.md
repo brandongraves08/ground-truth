@@ -75,9 +75,9 @@ Nodes differ sharply: a Pi 4 has 4-8 GB and no accelerator, phones have an NPU b
 - A phone joins as a cache node (receives snapshots, serves nothing) in v0.
 - KG replication, shared settings and radio scopes wait until v0 proves pairing and transfer.
 
-## Open questions for Brandon
+## Decisions (Brandon, 2026-12-22)
 
-- Trust default: pair each device individually (recommended) or one household mesh key?
-- May a phone serve inference to the mesh while charging, or is it receive-only?
-- Should the Pi 4 hold the full library or a storage cap you set?
-- Radio confirmation per node or per household?
+- **Trust default:** pair each device individually. No shared household mesh key - revocation must be per node.
+- **Phones and inference:** a phone may serve inference to the mesh while charging, off by default per phone. Capability records carry power state, so an unplugged or thermal-limited phone stops advertising.
+- **Pi 4 storage:** a storage cap set per node, tunable to whatever card or SSD is installed - not the full library by default.
+- **Radio confirmation:** per node. The operator on the node with the radio confirms each transmission; no other paired node can key it.
