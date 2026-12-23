@@ -11,7 +11,7 @@
       <header class="site-header">
         <div class="brand">
           <p class="eyebrow">Offline-first preparedness reference</p>
-          <h1 class="brand-title">Ground Truth</h1>
+          <h1 class="brand-title"><a class="brand-link" href="{{ url_for('dashboard') }}">Ground Truth</a></h1>
           <p class="brand-subtitle">Local library, search, and AI readiness.</p>
         </div>
         <div class="header-note">
@@ -19,6 +19,13 @@
           <p class="header-note-text">No cloud services required.</p>
         </div>
       </header>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a class="nav-link{% if request.path == '/' %} is-active{% endif %}" href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a class="nav-link{% if request.path.startswith('/library') or request.path.startswith('/document') %} is-active{% endif %}" href="{{ url_for('library') }}">Library</a>
+        <a class="nav-link{% if request.path.startswith('/search') %} is-active{% endif %}" href="{{ url_for('search_page') }}">Search</a>
+        <a class="nav-link{% if request.path.startswith('/chat') %} is-active{% endif %}" href="{{ url_for('chat_get') }}">Chat</a>
+      </nav>
 
       <main class="content">
         {% block content %}{% endblock %}

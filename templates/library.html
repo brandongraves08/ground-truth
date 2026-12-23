@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Ground Truth - Library{% endblock %}
+
+{% block content %}
+<section class="panel">
+  <div class="panel-header">
+    <p class="eyebrow">Library</p>
+    <h2>Documents</h2>
+    <p class="panel-lead">Imported documents stored in the local database. Select a document to view its chunks and citations.</p>
+  </div>
+
+  {% if documents %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Path</th>
+          <th>Added</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for doc in documents %}
+        <tr>
+          <td><a class="text-link" href="{{ url_for('document_detail', document_id=doc.id) }}">{{ doc.title or '(untitled)' }}</a></td>
+          <td class="mono muted-cell">{{ doc.path }}</td>
+          <td class="muted-cell">{{ doc.added_at }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="empty-state">No documents in the library yet. Import documents to make them searchable.</p>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Ground Truth - Chat{% endblock %}
+
+{% block content %}
+<section class="panel">
+  <div class="panel-header">
+    <p class="eyebrow">Chat</p>
+    <h2>Ask the local library</h2>
+    <p class="panel-lead">Answers are grounded in retrieved local sources. When the model is unavailable or the library does not cover the question, that is reported plainly. No cloud fallback.</p>
+  </div>
+
+  <form class="chat-form" method="post" action="{{ url_for('chat_post') }}">
+    <label class="field-label" for="question">Question</label>
+    <textarea class="text-input text-area" id="question" name="question" rows="4" placeholder="Ask a question about your imported documents...">{{ question }}</textarea>
+    <div class="form-actions">
+      <button class="button" type="submit">Ask</button>
+      <span class="meta-note">Model: <span class="mono">{{ model_name }}</span></span>
+    </div>
+  </form>
+</section>
+
+{% if status %}
+<section class="panel panel-muted">
+  <div class="panel-header compact">
+    <p class="eyebrow">Answer</p>
+    <h2>Response</h2>
+    <div class="search-meta">
+      <span class="meta-pill status-pill-{{ status }}">Status: {{ status }}</span>
+      {% if mode %}<span class="meta-pill">Retrieval: {{ mode }}</span>{% endif %}
+    </div>
+  </div>
+
+  {% if status == 'not_covered' %}
+  <div class="notice notice-warn">
+    <strong>Not covered by the library.</strong> The retrieved local sources do not contain enough information to answer this question.
+  </div>
+  {% elif status == 'model_unavailable' %}
+  <div class="notice notice-warn">
+    <strong>Model unavailable - no cloud fallback.</strong> Local sources may exist, but Ground Truth cannot generate an answer without a local model.
+  </div>
+  {% elif status == 'no_sources' %}
+  <div class="notice notice-warn">
+    <strong>No relevant sources found.</strong> Import relevant documents or try a different query.
+  </div>
+  {% endif %}
+
+  <div class="answer-block">
+    <p class="answer-text">{{ answer }}</p>
+  </div>
+
+  <div class="citations-block">
+    <h3 class="subheading">Citations</h3>
+    {% if citations %}
+    <ul class="citation-list">
+      {% for c in citations %}
+      <li class="citation-item">
+        <a class="text-link" href="{{ url_for('document_detail', document_id=c.document_id) }}">{{ c.title or c.path }}</a>
+        {% if c.page is not none %}<span class="citation-part">p. {{ c.page }}</span>{% endif %}
+        {% if c.section %}<span class="citation-part">§ {{ c.section }}</span>{% endif %}
+        <span class="citation-part">chunk {{ c.chunk_id }}</span>
+        <span class="citation-path mono muted-cell">{{ c.path }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="empty-state">No citations.</p>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

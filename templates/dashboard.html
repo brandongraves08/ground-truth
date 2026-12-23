@@ -30,13 +30,31 @@
 
 <section class="panel panel-muted">
   <div class="panel-header compact">
+    <p class="eyebrow">Library status</p>
+    <h2>Local collection</h2>
+  </div>
+  <div class="stats-grid" aria-label="Library counts">
+    <div class="stat-card">
+      <p class="stat-label">Documents</p>
+      <p class="stat-value">{{ stats.documents }}</p>
+    </div>
+    <div class="stat-card">
+      <p class="stat-label">Chunks</p>
+      <p class="stat-value">{{ stats.chunks }}</p>
+    </div>
+  </div>
+  <p class="panel-lead muted-small">Counts come from the local database on this device. Search and library browsing work even when the model is unavailable.</p>
+</section>
+
+<section class="panel panel-muted">
+  <div class="panel-header compact">
     <p class="eyebrow">What works now</p>
     <h2>Core local features</h2>
   </div>
   <ul class="capability-list">
     <li><span class="capability-dot"></span><span><strong>App shell:</strong> this local interface starts without internet or external services.</span></li>
-    <li><span class="capability-dot"></span><span><strong>Library/search:</strong> planned to remain available even when the model or sync is unavailable.</span></li>
-    <li><span class="capability-dot"></span><span><strong>Local AI:</strong> chat becomes available when a local model runtime is running.</span></li>
+    <li><span class="capability-dot"></span><span><strong>Library/search:</strong> browse imported documents and run local keyword search with citations.</span></li>
+    <li><span class="capability-dot"></span><span><strong>Local AI:</strong> chat becomes available when a local model runtime is running. No cloud fallback.</span></li>
   </ul>
 </section>
 {% endblock %}
