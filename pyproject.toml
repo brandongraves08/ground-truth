@@ -9,6 +9,7 @@ description = "Offline-first local preparedness library with RAG, KG, and a web 
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
+  "cryptography>=42",
   "flask>=3.0,<4",
 ]
 
