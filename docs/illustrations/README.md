@@ -37,4 +37,14 @@ Roles are not devices and not assignments. A node takes a role by having the cap
 - **Gateway** - reaches the internet for rights-cleared sync.
 - **Bridge** - has radio hardware, and still needs an operator on that node for every transmission.
 
-The drawing conventions are in [STYLE.md](STYLE.md). Source files are the SVGs in `nodes/`, `roles/` and `mesh-overview.svg`; edit those, not exports.
+The drawing conventions are in [STYLE.md](STYLE.md). Source files are the SVGs in `nodes/`, `roles/`, `flows/` and `mesh-overview.svg`; edit those, not exports.
+
+## Protocol flows
+
+| Flow | Card |
+|---|---|
+| Pairing | ![Pairing](flows/pairing.svg) |
+| Snapshot apply | ![Snapshot apply](flows/snapshot-apply.svg) |
+
+- **Pairing** - explicit on both nodes: one shows a QR with the address, node id and one-time token, the other confirms the SPKI fingerprint. TLS 1.3 with no central CA; scopes are granted per peer and default deny; revocation is local and immediate, and it all lands in the local audit log.
+- **Snapshot apply** - the manifest (paths, hashes, sizes) then the content-addressed blobs. The target stages a new generation, verifies every hash, and only then flips the last-good pointer. A bad hash or an interrupted transfer leaves the previous snapshot in place.

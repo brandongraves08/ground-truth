@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" role="img" aria-labelledby="t d">
+  <title id="t">Pairing</title>
+  <desc id="d">Flow diagram showing two mesh nodes pairing explicitly: Node A displays a QR code with address, node id, and one-time token; Node B confirms a SPKI fingerprint. The connection uses TLS 1.3 with no central CA. Scopes are granted per peer at pairing and default deny, with a local audit log.</desc>
+
+  <!-- Card frame -->
+  <rect x="0.5" y="0.5" width="959" height="479" rx="16" fill="#12161B" stroke="#2A3138" stroke-width="1"/>
+
+  <!-- Title strip -->
+  <text x="40" y="34" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" letter-spacing="2" fill="#E0A458">PROTOCOL</text>
+  <text x="40" y="56" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#F2EFE8">Pairing</text>
+
+  <!-- Left node: NODE A -->
+  <g id="node-a">
+    <rect x="90" y="110" width="230" height="180" rx="12" fill="#E9E5DC" stroke="#0B0E11" stroke-width="3"/>
+    <rect x="108" y="140" width="194" height="132" rx="6" fill="#1B2229"/>
+    <text x="205" y="132" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="1.5" fill="#5A636B">NODE A</text>
+    <text x="205" y="100" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" letter-spacing="1.5" fill="#E0A458">SHOWS</text>
+
+    <!-- QR code (stylized) -->
+    <g transform="translate(157,158)">
+      <rect x="0" y="0" width="96" height="96" rx="2" fill="#E9E5DC"/>
+      <!-- finder patterns -->
+      <rect x="6" y="6" width="24" height="24" fill="#1B2229"/>
+      <rect x="9" y="9" width="18" height="18" fill="#E9E5DC"/>
+      <rect x="12" y="12" width="12" height="12" fill="#1B2229"/>
+      <rect x="66" y="6" width="24" height="24" fill="#1B2229"/>
+      <rect x="69" y="9" width="18" height="18" fill="#E9E5DC"/>
+      <rect x="72" y="12" width="12" height="12" fill="#1B2229"/>
+      <rect x="6" y="66" width="24" height="24" fill="#1B2229"/>
+      <rect x="9" y="69" width="18" height="18" fill="#E9E5DC"/>
+      <rect x="12" y="72" width="12" height="12" fill="#1B2229"/>
+      <!-- data modules -->
+      <rect x="36" y="8" width="6" height="6" fill="#1B2229"/>
+      <rect x="48" y="8" width="6" height="6" fill="#1B2229"/>
+      <rect x="36" y="20" width="6" height="6" fill="#1B2229"/>
+      <rect x="54" y="20" width="6" height="6" fill="#1B2229"/>
+      <rect x="36" y="36" width="6" height="6" fill="#1B2229"/>
+      <rect x="48" y="36" width="6" height="6" fill="#1B2229"/>
+      <rect x="60" y="36" width="6" height="6" fill="#1B2229"/>
+      <rect x="72" y="36" width="6" height="6" fill="#1B2229"/>
+      <rect x="84" y="36" width="6" height="6" fill="#1B2229"/>
+      <rect x="8" y="36" width="6" height="6" fill="#1B2229"/>
+      <rect x="20" y="36" width="6" height="6" fill="#1B2229"/>
+      <rect x="8" y="48" width="6" height="6" fill="#1B2229"/>
+      <rect x="20" y="48" width="6" height="6" fill="#1B2229"/>
+      <rect x="36" y="48" width="6" height="6" fill="#1B2229"/>
+      <rect x="54" y="48" width="6" height="6" fill="#1B2229"/>
+      <rect x="66" y="48" width="6" height="6" fill="#1B2229"/>
+      <rect x="84" y="48" width="6" height="6" fill="#1B2229"/>
+      <rect x="36" y="60" width="6" height="6" fill="#1B2229"/>
+      <rect x="48" y="60" width="6" height="6" fill="#1B2229"/>
+      <rect x="66" y="66" width="6" height="6" fill="#1B2229"/>
+      <rect x="78" y="66" width="6" height="6" fill="#1B2229"/>
+      <rect x="84" y="78" width="6" height="6" fill="#1B2229"/>
+      <rect x="66" y="84" width="6" height="6" fill="#1B2229"/>
+      <rect x="48" y="72" width="6" height="6" fill="#1B2229"/>
+      <rect x="36" y="84" width="6" height="6" fill="#1B2229"/>
+      <rect x="54" y="84" width="6" height="6" fill="#1B2229"/>
+      <rect x="78" y="84" width="6" height="6" fill="#1B2229"/>
+    </g>
+    <text x="205" y="268" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#9AA3AB">address + node id + one-time token</text>
+  </g>
+
+  <!-- Right node: NODE B -->
+  <g id="node-b">
+    <rect x="640" y="110" width="230" height="180" rx="12" fill="#E9E5DC" stroke="#0B0E11" stroke-width="3"/>
+    <rect x="658" y="140" width="194" height="132" rx="6" fill="#1B2229"/>
+    <text x="755" y="132" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="1.5" fill="#5A636B">NODE B</text>
+    <text x="755" y="100" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" letter-spacing="1.5" fill="#E0A458">CONFIRMS</text>
+
+    <!-- Fingerprint -->
+    <text x="755" y="190" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#8FA3B8" letter-spacing="0.5">FINGERPRINT</text>
+    <text x="755" y="214" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#F2EFE8" letter-spacing="1">SPKI 9F:2C:…</text>
+
+    <!-- Operator confirms with sage check -->
+    <g transform="translate(700,236)">
+      <circle cx="12" cy="12" r="12" fill="none" stroke="#7FB3A6" stroke-width="2"/>
+      <polyline points="6,12 10,16 18,8" fill="none" stroke="#7FB3A6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text x="732" y="253" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#7FB3A6">operator confirms</text>
+  </g>
+
+  <!-- Middle arrow: TLS 1.3, no central CA -->
+  <g id="tls-arrow">
+    <line x1="332" y1="200" x2="628" y2="200" stroke="#8FA3B8" stroke-width="2"/>
+    <polyline points="620,194 630,200 620,206" fill="none" stroke="#8FA3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="340,194 330,200 340,206" fill="none" stroke="#8FA3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="480" y="186" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#8FA3B8">TLS 1.3, no central CA</text>
+    <!-- small lock hint on the line -->
+    <g transform="translate(470,206)">
+      <rect x="0" y="4" width="20" height="14" rx="2" fill="none" stroke="#8FA3B8" stroke-width="1.5"/>
+      <path d="M5,4 L5,0 A5,5 0 0,1 15,0 L15,4" fill="none" stroke="#8FA3B8" stroke-width="1.5"/>
+      <circle cx="10" cy="11" r="1.5" fill="#8FA3B8"/>
+    </g>
+  </g>
+
+  <!-- Scope chips row -->
+  <g id="scopes">
+    <text x="40" y="338" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" letter-spacing="1.5" fill="#5A636B">SCOPES GRANTED PER PEER</text>
+
+    <g transform="translate(40,350)">
+      <rect x="0" y="0" width="92" height="26" rx="13" fill="#1B2229" stroke="#2A3138" stroke-width="1"/>
+      <text x="46" y="17" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#9AA3AB">read-library</text>
+    </g>
+    <g transform="translate(140,350)">
+      <rect x="0" y="0" width="118" height="26" rx="13" fill="#1B2229" stroke="#2A3138" stroke-width="1"/>
+      <text x="59" y="17" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#9AA3AB">receive-snapshot</text>
+    </g>
+    <g transform="translate(266,350)">
+      <rect x="0" y="0" width="126" height="26" rx="13" fill="#1B2229" stroke="#2A3138" stroke-width="1"/>
+      <text x="63" y="17" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#9AA3AB">request-inference</text>
+    </g>
+    <g transform="translate(400,350)">
+      <rect x="0" y="0" width="90" height="26" rx="13" fill="#1B2229" stroke="#2A3138" stroke-width="1"/>
+      <text x="45" y="17" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#9AA3AB">radio-status</text>
+    </g>
+    <g transform="translate(506,350)">
+      <rect x="0" y="0" width="90" height="26" rx="13" fill="#1B2229" stroke="#E0A458" stroke-width="1"/>
+      <text x="45" y="17" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#E0A458">default deny</text>
+    </g>
+  </g>
+
+  <!-- Audit log (bottom-right area) -->
+  <g id="audit" transform="translate(760,392)">
+    <rect x="0" y="4" width="16" height="12" rx="2" fill="none" stroke="#9AA3AB" stroke-width="1.5"/>
+    <path d="M4,4 L4,1 A4,4 0 0,1 12,1 L12,4" fill="none" stroke="#9AA3AB" stroke-width="1.5"/>
+    <circle cx="8" cy="10" r="1.2" fill="#9AA3AB"/>
+    <text x="24" y="14" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#9AA3AB">audit log</text>
+  </g>
+
+  <!-- Bottom caption -->
+  <text x="40" y="444" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#9AA3AB">Explicit on both nodes: one shows, the other confirms. Local revocation is immediate.</text>
+
+  <!-- Mesh mark (standard, bottom-right) -->
+  <g id="mesh-mark" transform="translate(900,432)">
+    <line x1="0" y1="0" x2="24" y2="0" stroke="#8FA3B8" stroke-width="1" opacity="0.55"/>
+    <line x1="0" y1="0" x2="12" y2="-20" stroke="#8FA3B8" stroke-width="1" opacity="0.55"/>
+    <line x1="24" y1="0" x2="12" y2="-20" stroke="#8FA3B8" stroke-width="1" opacity="0.55"/>
+    <circle cx="0" cy="0" r="3.5" fill="#8FA3B8" opacity="0.55"/>
+    <circle cx="24" cy="0" r="3.5" fill="#8FA3B8" opacity="0.55"/>
+    <circle cx="12" cy="-20" r="3.5" fill="#8FA3B8" opacity="0.55"/>
+  </g>
+</svg>
