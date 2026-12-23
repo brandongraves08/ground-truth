@@ -3,6 +3,8 @@
 **Observed:** 2026-11-19 (America/Chicago)
 **Disposition:** Read-only assessment complete; recommendations below are not design approval. **Task 0 and design approval remain gates. Do not begin implementation or deployment.** No models, resources, services, hardware, networks, or Pantry Helper data were changed.
 
+> **Update 2026-12-23:** Brandon approved the design ("approved" in chat). See [Owner decisions update](#owner-decisions-update-2026-12-23) at the end of this record. Deployment, purchases, model pulls, RF transmission and hardware use remain gated by the owner-only items listed there.
+
 ## Decision summary
 
 | Area | Recommended default | Evidence / confidence | Still unresolved |
@@ -61,6 +63,23 @@ Log actor/task, tool and typed arguments (redacting message/content secrets as n
 4. Decide which INTERCEPT features, if any, are wanted in the first release. Resolve all component licenses, reproducible pinned builds, receiver hardware, legal authorization and configuration/authentication before any restoration or packaging.
 5. Approve the Pantry Helper same-origin proxy path and current-origin preservation; select local/cached vision and catalog behavior. Keep both existing data stores separate.
 6. Approve the exact typed agent tools, per-action confirmation/undo/audit design, and which workflows are enabled. These recommendations do not approve any agent or RF activity.
+
+## Owner decisions update (2026-12-23)
+
+**Design approved by Brandon on 2026-12-23** ("approved" in chat), after the mesh-of-nodes directive was written into the design. The design is no longer a draft and implementation proceeds on `main`. Deployment, purchases, model pulls, RF transmission and hardware use remain gated by the owner-only items at the end of this section.
+
+Decisions recorded since the 2026-11-19 observation:
+
+- **2026-12-18 ("Do your rec"):** text-extractable PDF/EPUB/HTML/TXT only, no OCR until citation fidelity is tested; a dedicated new LXC on `proxmox-01` sized 8 vCPU / 16 GiB RAM / 200 GiB disk with root on `synology-lvm-lxc`, never shared with `pantry-helper` or `ollama-gpu` (`ollama-gpu` stays an optional inference endpoint only); INTERCEPT bundled and isolated, reference/cached data first with radio modes only after hardware is identified; Pantry Helper bundled same-origin with separate persistence and no data merge; typed local app APIs only, with explicit confirmation for destructive/external actions and every RF transmission; native Swift + Kotlin mobile apps with private signing only; MiniLM-class embeddings + `sqlite-vec` + SQLite-backed KG for the spike.
+- **2026-12-22 (mesh protocol):** individual per-device pairing with no shared mesh key; phones may serve inference only while charging and off by default; a per-node storage cap on the Pi 4; per-node radio confirmation.
+- **Mesh of nodes (2026-12-19):** the Ground Truth deployment is a mesh of nodes with no fixed server/client role; the Pi 4 is the first non-server node, portable with display, battery and carry case. The remaining mesh protocol items are drafted in `docs/planning/2026-12-19-mesh-node-protocol.md`.
+- The 2026-12-19 planning briefs' recommendations (INTERCEPT reference-only first release; mobile llama.cpp/GGUF stack; Hermes local `api_server` adapter with standalone parity; RAG/KG spike thresholds; starter-collection picks) are consolidated in `docs/planning/2026-12-19-task-0-consolidation.md` as accepted planning inputs. They are not deployment approvals.
+
+Still owner-only before deployment:
+
+1. **Radio hardware:** identify the Meshtastic node and ham transceiver (model, interface, location/host, permission to connect) and grant transmit authorization. None has been identified; no RF transmission is approved.
+2. **Mobile signing:** Apple developer identity, macOS build host, and Android signing keystore.
+3. **App host:** confirm provisioning of the approved LXC (and the Pi 4 node's role), supply the Pi 4's IP address for the blocked node card (`t_2c398eb4`), and approve any change to the 8c / 16G / 200G budget.
 
 ## Source record
 
