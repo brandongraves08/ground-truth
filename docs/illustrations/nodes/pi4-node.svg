@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-labelledby="t d">
+  <title id="t">Raspberry Pi 4 node</title>
+  <desc id="d">Illustration of a Raspberry Pi 4 portable carry-case node with an attached display and battery pack.</desc>
+  <rect x="0.5" y="0.5" width="639" height="359" rx="16" fill="#12161B" stroke="#2A3138"/>
+
+  <!-- device illustration -->
+  <ellipse cx="196" cy="272" rx="112" ry="13" fill="#000" opacity="0.18"/>
+
+  <!-- carry handle -->
+  <path d="M150 78 L150 66 Q150 58 158 58 L234 58 Q242 58 242 66 L242 78" fill="none" stroke="#0B0E11" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- carry case body -->
+  <rect x="86" y="78" width="180" height="174" rx="12" fill="#E9E5DC" stroke="#0B0E11" stroke-width="3"/>
+
+  <!-- attached display -->
+  <rect x="108" y="96" width="136" height="86" rx="6" fill="#1B2229" stroke="#0B0E11" stroke-width="2"/>
+  <rect x="116" y="104" width="120" height="64" rx="3" fill="#1B2229" stroke="#2A3138" stroke-width="1.5"/>
+  <!-- display status glyph -->
+  <circle cx="176" cy="176" r="2.5" fill="#7FB3A6"/>
+
+  <!-- Pi board / port strip -->
+  <rect x="108" y="194" width="136" height="44" rx="5" fill="#E9E5DC" stroke="#0B0E11" stroke-width="2"/>
+  <rect x="118" y="206" width="22" height="12" rx="2" fill="#1B2229"/>
+  <rect x="146" y="206" width="22" height="12" rx="2" fill="#1B2229"/>
+  <rect x="176" y="202" width="30" height="20" rx="2" fill="#1B2229"/>
+  <!-- network port detail -->
+  <rect x="180" y="206" width="8" height="5" rx="1" fill="#8FA3B8" opacity="0.8"/>
+  <rect x="194" y="206" width="8" height="5" rx="1" fill="#8FA3B8" opacity="0.8"/>
+  <!-- power/signal LEDs -->
+  <circle cx="218" cy="208" r="2.5" fill="#E0A458"/>
+  <circle cx="226" cy="208" r="2.5" fill="#7FB3A6"/>
+  <!-- SD/storage indicator -->
+  <rect x="216" y="220" width="16" height="6" rx="1.5" fill="#7FB3A6"/>
+
+  <!-- battery pack -->
+  <rect x="266" y="132" width="52" height="96" rx="8" fill="#E9E5DC" stroke="#0B0E11" stroke-width="3"/>
+  <rect x="284" y="124" width="16" height="10" rx="2" fill="#E9E5DC" stroke="#0B0E11" stroke-width="2"/>
+  <!-- battery power glyph -->
+  <polygon points="294,150 286,174 295,174 288,200 304,168 294,168" fill="#E0A458"/>
+  <!-- battery level marks -->
+  <line x1="276" y1="212" x2="308" y2="212" stroke="#0B0E11" stroke-width="1.5"/>
+  <line x1="276" y1="206" x2="308" y2="206" stroke="#0B0E11" stroke-width="1.5"/>
+  <line x1="276" y1="218" x2="308" y2="218" stroke="#0B0E11" stroke-width="1.5"/>
+
+  <!-- case latch detail -->
+  <rect x="166" y="78" width="24" height="6" rx="2" fill="#8FA3B8" stroke="#0B0E11" stroke-width="1.5"/>
+
+  <!-- text column -->
+  <text x="392" y="96" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" letter-spacing="2" fill="#E0A458">PORTABLE NODE</text>
+  <text x="392" y="124" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#F2EFE8">Raspberry Pi 4 node</text>
+  <text font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9AA3AB">
+    <tspan x="392" y="152">Carry-case node with its own</tspan>
+    <tspan x="392" y="171">display and battery. Runs off</tspan>
+    <tspan x="392" y="190">mains for a while; first</tspan>
+    <tspan x="392" y="209">non-server node in the mesh.</tspan>
+  </text>
+
+  <!-- mesh mark -->
+  <g fill="#8FA3B8" opacity="0.55" stroke="#8FA3B8" stroke-width="1">
+    <line x1="586" y1="328" x2="610" y2="328"/>
+    <line x1="586" y1="328" x2="598" y2="308"/>
+    <line x1="610" y1="328" x2="598" y2="308"/>
+    <circle cx="586" cy="328" r="3.5" stroke="none"/>
+    <circle cx="610" cy="328" r="3.5" stroke="none"/>
+    <circle cx="598" cy="308" r="3.5" stroke="none"/>
+  </g>
+</svg>

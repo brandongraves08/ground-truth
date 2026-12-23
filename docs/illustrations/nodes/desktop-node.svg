@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-labelledby="t d">
+  <title id="t">Desktop node</title>
+  <desc id="d">Illustration of a desktop monitor on a stand with a keyboard, representing a desktop node on the home network.</desc>
+
+  <!-- Card -->
+  <rect x="0.5" y="0.5" width="639" height="359" rx="16" fill="#12161B" stroke="#2A3138" stroke-width="1"/>
+
+  <!-- Device illustration -->
+  <g font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <!-- Ground shadow -->
+    <ellipse cx="196" cy="286" rx="112" ry="10" fill="#000" opacity="0.18"/>
+
+    <!-- Monitor stand base -->
+    <rect x="136" y="232" width="120" height="10" rx="4" fill="#E9E5DC" stroke="#0B0E11" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Monitor stand neck -->
+    <rect x="176" y="210" width="40" height="24" rx="3" fill="#E9E5DC" stroke="#0B0E11" stroke-width="3" stroke-linejoin="round"/>
+
+    <!-- Monitor body -->
+    <rect x="86" y="70" width="220" height="142" rx="10" fill="#E9E5DC" stroke="#0B0E11" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Screen panel -->
+    <rect x="98" y="82" width="196" height="112" rx="5" fill="#1B2229"/>
+
+    <!-- Screen content: Ground Truth layout hint -->
+    <!-- Header bar -->
+    <rect x="110" y="96" width="72" height="5" rx="2" fill="#F2EFE8" opacity="0.35"/>
+    <!-- Text lines -->
+    <rect x="110" y="110" width="96" height="4" rx="2" fill="#F2EFE8" opacity="0.18"/>
+    <rect x="110" y="120" width="84" height="4" rx="2" fill="#F2EFE8" opacity="0.18"/>
+    <rect x="110" y="130" width="90" height="4" rx="2" fill="#F2EFE8" opacity="0.18"/>
+    <rect x="110" y="140" width="64" height="4" rx="2" fill="#F2EFE8" opacity="0.18"/>
+    <!-- Sidebar block -->
+    <rect x="230" y="96" width="52" height="48" rx="4" fill="#F2EFE8" opacity="0.06" stroke="#F2EFE8" stroke-opacity="0.12" stroke-width="1.5"/>
+    <rect x="236" y="104" width="28" height="3" rx="1.5" fill="#F2EFE8" opacity="0.2"/>
+    <rect x="236" y="112" width="40" height="3" rx="1.5" fill="#F2EFE8" opacity="0.12"/>
+    <rect x="236" y="120" width="34" height="3" rx="1.5" fill="#F2EFE8" opacity="0.12"/>
+
+    <!-- Network glyph on screen (blue-grey) -->
+    <g stroke="#8FA3B8" stroke-width="1.5" fill="#8FA3B8">
+      <line x1="256" y1="162" x2="244" y2="178"/>
+      <line x1="256" y1="162" x2="268" y2="178"/>
+      <line x1="244" y1="178" x2="268" y2="178"/>
+      <circle cx="256" cy="162" r="3.5"/>
+      <circle cx="244" cy="178" r="3.5"/>
+      <circle cx="268" cy="178" r="3.5"/>
+    </g>
+
+    <!-- Amber power glyph on monitor bezel -->
+    <g stroke="#E0A458" stroke-width="2" stroke-linecap="round" fill="none">
+      <circle cx="196" cy="201" r="6"/>
+      <line x1="196" y1="195" x2="196" y2="201"/>
+    </g>
+
+    <!-- Keyboard -->
+    <rect x="116" y="252" width="160" height="20" rx="5" fill="#E9E5DC" stroke="#0B0E11" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Keyboard key rows hint -->
+    <g fill="#1B2229" opacity="0.18">
+      <rect x="126" y="257" width="140" height="3" rx="1"/>
+      <rect x="130" y="263" width="132" height="3" rx="1"/>
+    </g>
+  </g>
+
+  <!-- Text column -->
+  <g font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="392" y="96" font-size="11" font-weight="600" letter-spacing="2" fill="#E0A458">DESKTOP NODE</text>
+    <text x="392" y="124" font-size="20" font-weight="600" fill="#F2EFE8">Desktop node</text>
+    <text font-size="13" font-weight="400" fill="#9AA3AB">
+      <tspan x="392" y="152">Any desktop install or browser on</tspan>
+      <tspan x="392" y="171">the home network. Contributes</tspan>
+      <tspan x="392" y="190">whatever the machine can do.</tspan>
+    </text>
+  </g>
+
+  <!-- Mesh mark -->
+  <g stroke="#8FA3B8" stroke-width="1" fill="#8FA3B8" opacity="0.55">
+    <line x1="590" y1="308" x2="606" y2="308"/>
+    <line x1="590" y1="308" x2="598" y2="322"/>
+    <line x1="606" y1="308" x2="598" y2="322"/>
+    <circle cx="590" cy="308" r="3.5"/>
+    <circle cx="606" cy="308" r="3.5"/>
+    <circle cx="598" cy="322" r="3.5"/>
+  </g>
+</svg>

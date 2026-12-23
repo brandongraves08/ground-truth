@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-labelledby="t d">
+  <title id="t">Household server node</title>
+  <desc id="d">Illustration of a small home server tower with drive bays, a power button, and a network indicator, labeled as a household server node.</desc>
+
+  <!-- Card -->
+  <rect x="0.5" y="0.5" width="639" height="359" rx="16" fill="#12161B" stroke="#2A3138" stroke-width="1"/>
+
+  <!-- Illustration zone: device centered near (196,168) -->
+  <!-- Ground shadow -->
+  <ellipse cx="196" cy="282" rx="72" ry="12" fill="#000" opacity="0.18"/>
+
+  <!-- Server tower body -->
+  <rect x="136" y="68" width="120" height="204" rx="10" fill="#E9E5DC" stroke="#0B0E11" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- Front panel inset -->
+  <rect x="146" y="82" width="100" height="150" rx="6" fill="#1B2229"/>
+
+  <!-- Drive bay 1 -->
+  <rect x="154" y="94" width="84" height="28" rx="4" fill="#232B33" stroke="#0B0E11" stroke-width="1.5"/>
+  <rect x="160" y="103" width="36" height="3" rx="1.5" fill="#7FB3A6"/>
+  <rect x="160" y="110" width="22" height="3" rx="1.5" fill="#7FB3A6" opacity="0.7"/>
+  <circle cx="228" cy="108" r="2.5" fill="#7FB3A6"/>
+
+  <!-- Drive bay 2 -->
+  <rect x="154" y="130" width="84" height="28" rx="4" fill="#232B33" stroke="#0B0E11" stroke-width="1.5"/>
+  <rect x="160" y="139" width="36" height="3" rx="1.5" fill="#7FB3A6"/>
+  <rect x="160" y="146" width="22" height="3" rx="1.5" fill="#7FB3A6" opacity="0.7"/>
+  <circle cx="228" cy="144" r="2.5" fill="#7FB3A6"/>
+
+  <!-- Drive bay 3 -->
+  <rect x="154" y="166" width="84" height="28" rx="4" fill="#232B33" stroke="#0B0E11" stroke-width="1.5"/>
+  <rect x="160" y="175" width="36" height="3" rx="1.5" fill="#7FB3A6"/>
+  <rect x="160" y="182" width="22" height="3" rx="1.5" fill="#7FB3A6" opacity="0.7"/>
+  <circle cx="228" cy="180" r="2.5" fill="#7FB3A6"/>
+
+  <!-- Vent/speaker grille detail -->
+  <line x1="160" y1="206" x2="232" y2="206" stroke="#3A424A" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="160" y1="212" x2="232" y2="212" stroke="#3A424A" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="160" y1="218" x2="232" y2="218" stroke="#3A424A" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Power button (amber) -->
+  <circle cx="176" cy="248" r="9" fill="#1B2229" stroke="#0B0E11" stroke-width="1.5"/>
+  <circle cx="176" cy="248" r="4" fill="none" stroke="#E0A458" stroke-width="1.5"/>
+  <line x1="176" y1="242.5" x2="176" y2="246.5" stroke="#E0A458" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Power LED -->
+  <circle cx="194" cy="248" r="2.5" fill="#E0A458"/>
+
+  <!-- Network glyph (blue-grey) -->
+  <rect x="214" y="240" width="26" height="16" rx="2" fill="none" stroke="#8FA3B8" stroke-width="1.5"/>
+  <line x1="220" y1="244" x2="220" y2="252" stroke="#8FA3B8" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="227" y1="244" x2="227" y2="252" stroke="#8FA3B8" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="234" y1="244" x2="234" y2="252" stroke="#8FA3B8" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="218" y1="252" x2="236" y2="252" stroke="#8FA3B8" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Tower feet -->
+  <rect x="150" y="270" width="24" height="6" rx="2" fill="#B8B4AA" stroke="#0B0E11" stroke-width="1.5"/>
+  <rect x="218" y="270" width="24" height="6" rx="2" fill="#B8B4AA" stroke="#0B0E11" stroke-width="1.5"/>
+
+  <!-- Text column -->
+  <text x="392" y="96" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" letter-spacing="2" fill="#E0A458">HOME NODE</text>
+  <text x="392" y="124" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#F2EFE8">Household server node</text>
+  <text font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9AA3AB">
+    <tspan x="392" y="152">Mains-powered home service. Holds</tspan>
+    <tspan x="392" y="171">the full library and indexes and</tspan>
+    <tspan x="392" y="190">serves the web UI to every peer.</tspan>
+  </text>
+
+  <!-- Mesh mark (bottom-right) -->
+  <g stroke="#8FA3B8" stroke-width="1" opacity="0.55" fill="#8FA3B8">
+    <line x1="588" y1="328" x2="608" y2="328"/>
+    <line x1="588" y1="328" x2="598" y2="312"/>
+    <line x1="608" y1="328" x2="598" y2="312"/>
+    <circle cx="588" cy="328" r="3.5" stroke="none"/>
+    <circle cx="608" cy="328" r="3.5" stroke="none"/>
+    <circle cx="598" cy="312" r="3.5" stroke="none"/>
+  </g>
+</svg>
