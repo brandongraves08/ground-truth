@@ -4,7 +4,7 @@
 
 A private, offline-first preparedness reference for the household: a local library with local RAG and a knowledge graph, run by local AI that works with Hermes or standalone without it. Planned integrations cover INTERCEPT, Pantry Helper, Meshtastic and ham radio. Standalone iPhone and Android apps cache the full library, indexes and KG, and sync directly with each other. Every device that runs it is a node in one mesh, running the part of Ground Truth its hardware can do.
 
-**Status: design and planning.** This repository is documentation only. It does not authorize application implementation, purchases, deployment, or acquisition of books.
+**Status: early implementation.** The app shell and the library core (schema, ingest, FTS search, citations) are in the repo with tests. Deployment choices - host, mobile stack, radio hardware - are still open; nothing is deployed and no models are pulled.
 
 ## The shape of it
 
