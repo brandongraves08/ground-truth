@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-labelledby="t d">
+  <title id="t">Oracle</title>
+  <desc id="d">Abstract emblem of a processor chip with circuit traces radiating outward, representing an inference-capable role that can run a model and answer queries.</desc>
+
+  <!-- Card -->
+  <rect x="0.5" y="0.5" width="639" height="359" rx="16" fill="#12161B" stroke="#2A3138" stroke-width="1"/>
+
+  <!-- Illustration zone: emblem centered near (196,168) -->
+  <!-- Ground shadow -->
+  <ellipse cx="196" cy="274" rx="88" ry="12" fill="#000" opacity="0.18"/>
+
+  <!-- Radiating circuit traces (amber) -->
+  <g stroke="#E0A458" stroke-width="2" stroke-linecap="round" fill="none">
+    <!-- Top traces -->
+    <line x1="176" y1="108" x2="176" y2="78"/>
+    <line x1="196" y1="108" x2="196" y2="68"/>
+    <line x1="216" y1="108" x2="216" y2="78"/>
+    <line x1="176" y1="78" x2="164" y2="78"/>
+    <line x1="216" y1="78" x2="228" y2="78"/>
+    <!-- Bottom traces -->
+    <line x1="176" y1="228" x2="176" y2="258"/>
+    <line x1="196" y1="228" x2="196" y2="268"/>
+    <line x1="216" y1="228" x2="216" y2="258"/>
+    <line x1="176" y1="258" x2="164" y2="258"/>
+    <line x1="216" y1="258" x2="228" y2="258"/>
+    <!-- Right traces -->
+    <line x1="256" y1="148" x2="286" y2="148"/>
+    <line x1="256" y1="168" x2="296" y2="168"/>
+    <line x1="256" y1="188" x2="286" y2="188"/>
+    <line x1="286" y1="148" x2="286" y2="136"/>
+    <line x1="286" y1="188" x2="286" y2="200"/>
+  </g>
+  <!-- Amber trace nodes -->
+  <g fill="#E0A458">
+    <circle cx="164" cy="78" r="3.5"/>
+    <circle cx="196" cy="68" r="3.5"/>
+    <circle cx="228" cy="78" r="3.5"/>
+    <circle cx="164" cy="258" r="3.5"/>
+    <circle cx="196" cy="268" r="3.5"/>
+    <circle cx="228" cy="258" r="3.5"/>
+    <circle cx="286" cy="136" r="3.5"/>
+    <circle cx="296" cy="168" r="3.5"/>
+    <circle cx="286" cy="200" r="3.5"/>
+  </g>
+
+  <!-- Sage storage traces (left side) -->
+  <g stroke="#7FB3A6" stroke-width="2" stroke-linecap="round" fill="none">
+    <line x1="136" y1="148" x2="106" y2="148"/>
+    <line x1="136" y1="168" x2="96" y2="168"/>
+    <line x1="136" y1="188" x2="106" y2="188"/>
+    <line x1="106" y1="148" x2="106" y2="136"/>
+    <line x1="106" y1="188" x2="106" y2="200"/>
+  </g>
+  <!-- Sage storage nodes -->
+  <g fill="#7FB3A6">
+    <circle cx="106" cy="136" r="3.5"/>
+    <rect x="90" y="164" width="8" height="8" rx="1.5"/>
+    <circle cx="106" cy="200" r="3.5"/>
+  </g>
+
+  <!-- Chip body -->
+  <rect x="136" y="108" width="120" height="120" rx="10" fill="#E9E5DC" stroke="#0B0E11" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- Inner panel -->
+  <rect x="154" y="126" width="84" height="84" rx="6" fill="#1B2229"/>
+
+  <!-- Inner panel details: inference core motif -->
+  <g stroke="#E0A458" stroke-width="1.5" stroke-linecap="round" fill="none">
+    <!-- Central node hub -->
+    <circle cx="196" cy="168" r="10"/>
+    <circle cx="196" cy="168" r="3" fill="#E0A458" stroke="none"/>
+    <!-- Spokes -->
+    <line x1="196" y1="158" x2="196" y2="144"/>
+    <line x1="196" y1="178" x2="196" y2="192"/>
+    <line x1="186" y1="168" x2="172" y2="168"/>
+    <line x1="206" y1="168" x2="220" y2="168"/>
+    <!-- Diagonal spokes -->
+    <line x1="189" y1="161" x2="178" y2="150"/>
+    <line x1="203" y1="161" x2="214" y2="150"/>
+    <line x1="189" y1="175" x2="178" y2="186"/>
+    <line x1="203" y1="175" x2="214" y2="186"/>
+  </g>
+  <!-- Outer nodes on inner panel -->
+  <g fill="#E0A458">
+    <circle cx="196" cy="144" r="2.5"/>
+    <circle cx="196" cy="192" r="2.5"/>
+    <circle cx="172" cy="168" r="2.5"/>
+    <circle cx="220" cy="168" r="2.5"/>
+    <circle cx="178" cy="150" r="2"/>
+    <circle cx="214" cy="150" r="2"/>
+    <circle cx="178" cy="186" r="2"/>
+    <circle cx="214" cy="186" r="2"/>
+  </g>
+  <!-- Subtle inner corner ticks -->
+  <g stroke="#3A424A" stroke-width="1.5" stroke-linecap="round">
+    <line x1="160" y1="134" x2="166" y2="134"/>
+    <line x1="160" y1="134" x2="160" y2="140"/>
+    <line x1="232" y1="134" x2="226" y2="134"/>
+    <line x1="232" y1="134" x2="232" y2="140"/>
+    <line x1="160" y1="202" x2="166" y2="202"/>
+    <line x1="160" y1="202" x2="160" y2="196"/>
+    <line x1="232" y1="202" x2="226" y2="202"/>
+    <line x1="232" y1="202" x2="232" y2="196"/>
+  </g>
+
+  <!-- Chip pin notches (subtle) -->
+  <g fill="#B8B4AA" stroke="#0B0E11" stroke-width="1">
+    <rect x="168" y="104" width="8" height="6" rx="1"/>
+    <rect x="192" y="104" width="8" height="6" rx="1"/>
+    <rect x="216" y="104" width="8" height="6" rx="1"/>
+    <rect x="168" y="226" width="8" height="6" rx="1"/>
+    <rect x="192" y="226" width="8" height="6" rx="1"/>
+    <rect x="216" y="226" width="8" height="6" rx="1"/>
+  </g>
+
+  <!-- Text column -->
+  <text x="392" y="96" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" letter-spacing="2" fill="#E0A458">DERIVED ROLE</text>
+  <text x="392" y="124" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#F2EFE8">Oracle</text>
+  <text font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9AA3AB">
+    <tspan x="392" y="152">Runs inference. Any node that</tspan>
+    <tspan x="392" y="171">can load the model can answer.</tspan>
+  </text>
+
+  <!-- Mesh mark (bottom-right) -->
+  <g stroke="#8FA3B8" stroke-width="1" opacity="0.55" fill="#8FA3B8">
+    <line x1="588" y1="328" x2="608" y2="328"/>
+    <line x1="588" y1="328" x2="598" y2="312"/>
+    <line x1="608" y1="328" x2="598" y2="312"/>
+    <circle cx="588" cy="328" r="3.5" stroke="none"/>
+    <circle cx="608" cy="328" r="3.5" stroke="none"/>
+    <circle cx="598" cy="312" r="3.5" stroke="none"/>
+  </g>
+</svg>

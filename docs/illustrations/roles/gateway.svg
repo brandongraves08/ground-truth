@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-labelledby="t d">
+  <title id="t">Gateway</title>
+  <desc id="d">Abstract emblem of a gateway node: a small router with an active link reaching toward a cloud, indicating rights-cleared internet sync when a link is available.</desc>
+  <defs/>
+  <rect x="0.5" y="0.5" width="639" height="359" rx="16" fill="#12161B" stroke="#2A3138" stroke-width="1"/>
+
+  <!-- Illustration: gateway link emblem -->
+  <g font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <!-- ground shadow -->
+    <ellipse cx="186" cy="262" rx="112" ry="14" fill="#000000" opacity="0.18"/>
+
+    <!-- network path to cloud -->
+    <path d="M214 196 L258 168 L292 148" fill="none" stroke="#8FA3B8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- arrow head -->
+    <path d="M282 146 L294 146 L290 158" fill="none" stroke="#8FA3B8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- cloud outline -->
+    <path d="M286 138 C286 126 296 118 308 120 C312 108 326 106 336 114 C348 110 360 118 360 130 C370 130 376 140 372 150 C376 160 368 168 356 166 L300 166 C288 168 278 160 282 150 C276 146 278 140 286 138 Z"
+          fill="none" stroke="#8FA3B8" stroke-width="2.5" stroke-linejoin="round"/>
+
+    <!-- antenna -->
+    <rect x="126" y="126" width="12" height="52" rx="4" fill="#E9E5DC" stroke="#0B0E11" stroke-width="3"/>
+    <circle cx="132" cy="118" r="9" fill="#E9E5DC" stroke="#0B0E11" stroke-width="3"/>
+    <!-- antenna signal ticks -->
+    <path d="M148 112 L156 106 M148 124 L156 130" fill="none" stroke="#E0A458" stroke-width="2" stroke-linecap="round"/>
+    <path d="M158 106 L166 98 M158 130 L166 138" fill="none" stroke="#E0A458" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+
+    <!-- router body -->
+    <rect x="88" y="176" width="128" height="74" rx="12" fill="#E9E5DC" stroke="#0B0E11" stroke-width="3" stroke-linejoin="round"/>
+    <!-- front panel -->
+    <rect x="100" y="188" width="104" height="32" rx="5" fill="#1B2229"/>
+    <!-- panel port marks -->
+    <rect x="110" y="198" width="14" height="6" rx="1.5" fill="#8FA3B8" opacity="0.7"/>
+    <rect x="128" y="198" width="14" height="6" rx="1.5" fill="#8FA3B8" opacity="0.7"/>
+    <rect x="146" y="198" width="14" height="6" rx="1.5" fill="#8FA3B8" opacity="0.7"/>
+    <rect x="164" y="198" width="10" height="6" rx="1.5" fill="#8FA3B8" opacity="0.35"/>
+    <!-- active link indicator -->
+    <circle cx="190" cy="232" r="5.5" fill="#E0A458"/>
+    <circle cx="190" cy="232" r="2.5" fill="#F2EFE8" opacity="0.35"/>
+    <!-- status leds -->
+    <circle cx="112" cy="232" r="3.5" fill="#7FB3A6"/>
+    <circle cx="124" cy="232" r="3.5" fill="#7FB3A6" opacity="0.45"/>
+
+    <!-- router base feet -->
+    <rect x="108" y="250" width="20" height="6" rx="2" fill="#1B2229"/>
+    <rect x="176" y="250" width="20" height="6" rx="2" fill="#1B2229"/>
+  </g>
+
+  <!-- Text column -->
+  <g font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="392" y="96" font-size="11" font-weight="600" letter-spacing="2" fill="#E0A458">DERIVED ROLE</text>
+    <text x="392" y="124" font-size="20" font-weight="600" fill="#F2EFE8">Gateway</text>
+    <text font-size="13" font-weight="400" fill="#9AA3AB">
+      <tspan x="392" y="152">Reaches the internet for</tspan>
+      <tspan x="392" y="171">rights-cleared sync. Only when</tspan>
+      <tspan x="392" y="190">a node has the link.</tspan>
+    </text>
+  </g>
+
+  <!-- Mesh mark -->
+  <g stroke="#8FA3B8" stroke-width="1" opacity="0.55" stroke-linecap="round">
+    <line x1="586" y1="332" x2="610" y2="332"/>
+    <line x1="586" y1="332" x2="598" y2="312"/>
+    <line x1="610" y1="332" x2="598" y2="312"/>
+  </g>
+  <g fill="#8FA3B8" opacity="0.55">
+    <circle cx="586" cy="332" r="3.5"/>
+    <circle cx="610" cy="332" r="3.5"/>
+    <circle cx="598" cy="312" r="3.5"/>
+  </g>
+</svg>

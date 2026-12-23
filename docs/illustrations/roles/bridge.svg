@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-labelledby="t d">
+  <title id="t">Bridge</title>
+  <desc id="d">Abstract emblem of a bridge role: a radio mast with signal arcs and a link to a node, indicating radio hardware that never transmits without an operator on that node.</desc>
+
+  <!-- Card -->
+  <rect x="0.5" y="0.5" width="639" height="359" rx="16" fill="#12161B" stroke="#2A3138" stroke-width="1"/>
+
+  <!-- Text column -->
+  <g font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="392" y="96" font-size="11" font-weight="600" letter-spacing="2" fill="#E0A458">DERIVED ROLE</text>
+    <text x="392" y="124" font-size="20" font-weight="600" fill="#F2EFE8">Bridge</text>
+    <g font-size="13" font-weight="400" fill="#9AA3AB">
+      <text x="392" y="152">Has radio hardware. Never</text>
+      <text x="392" y="171">transmits without an operator</text>
+      <text x="392" y="190">on that node.</text>
+    </g>
+  </g>
+
+  <!-- Illustration: radio emblem -->
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <!-- Ground shadow -->
+    <ellipse cx="196" cy="272" rx="78" ry="12" fill="#000" opacity="0.18"/>
+
+    <!-- Link line to node dot (network) -->
+    <line x1="232" y1="196" x2="292" y2="222" stroke="#8FA3B8" stroke-width="2"/>
+    <circle cx="292" cy="222" r="7" fill="#12161B" stroke="#8FA3B8" stroke-width="2"/>
+    <circle cx="292" cy="222" r="2.5" fill="#8FA3B8"/>
+
+    <!-- Tower base -->
+    <path d="M156 258 L236 258 L224 236 L168 236 Z" fill="#E9E5DC" stroke="#0B0E11" stroke-width="3"/>
+
+    <!-- Mast legs -->
+    <path d="M174 236 L186 128 L206 128 L218 236 Z" fill="#E9E5DC" stroke="#0B0E11" stroke-width="3"/>
+
+    <!-- Mast cross braces -->
+    <line x1="178" y1="214" x2="212" y2="190" stroke="#0B0E11" stroke-width="2"/>
+    <line x1="214" y1="214" x2="180" y2="190" stroke="#0B0E11" stroke-width="2"/>
+    <line x1="182" y1="176" x2="208" y2="156" stroke="#0B0E11" stroke-width="2"/>
+    <line x1="210" y1="176" x2="184" y2="156" stroke="#0B0E11" stroke-width="2"/>
+
+    <!-- Control panel -->
+    <rect x="176" y="196" width="40" height="28" rx="3" fill="#1B2229" stroke="#0B0E11" stroke-width="2"/>
+    <line x1="182" y1="204" x2="196" y2="204" stroke="#E0A458" stroke-width="1.5"/>
+    <line x1="182" y1="210" x2="192" y2="210" stroke="#7FB3A6" stroke-width="1.5"/>
+    <circle cx="207" cy="207" r="3" fill="#E0A458"/>
+
+    <!-- Mast top cap -->
+    <rect x="184" y="118" width="24" height="14" rx="3" fill="#E9E5DC" stroke="#0B0E11" stroke-width="3"/>
+
+    <!-- Antenna -->
+    <line x1="196" y1="118" x2="196" y2="78" stroke="#0B0E11" stroke-width="3"/>
+    <circle cx="196" cy="76" r="4" fill="#E0A458" stroke="#0B0E11" stroke-width="2"/>
+
+    <!-- Signal arcs (amber) -->
+    <path d="M210 92 C222 86 228 98 228 110" fill="none" stroke="#E0A458" stroke-width="2.5"/>
+    <path d="M218 82 C236 74 246 94 246 112" fill="none" stroke="#E0A458" stroke-width="2.5"/>
+    <path d="M226 72 C250 62 264 90 264 114" fill="none" stroke="#E0A458" stroke-width="2.5"/>
+
+    <path d="M182 92 C170 86 164 98 164 110" fill="none" stroke="#E0A458" stroke-width="2.5"/>
+    <path d="M174 82 C156 74 146 94 146 112" fill="none" stroke="#E0A458" stroke-width="2.5"/>
+    <path d="M166 72 C142 62 128 90 128 114" fill="none" stroke="#E0A458" stroke-width="2.5"/>
+  </g>
+
+  <!-- Mesh mark -->
+  <g stroke="#8FA3B8" stroke-width="1" fill="#8FA3B8" opacity="0.55">
+    <line x1="598" y1="308" x2="586" y2="328"/>
+    <line x1="586" y1="328" x2="610" y2="328"/>
+    <line x1="610" y1="328" x2="598" y2="308"/>
+    <circle cx="598" cy="308" r="3.5" stroke="none"/>
+    <circle cx="586" cy="328" r="3.5" stroke="none"/>
+    <circle cx="610" cy="328" r="3.5" stroke="none"/>
+  </g>
+</svg>

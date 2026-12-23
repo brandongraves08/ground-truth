@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="t">Ground Truth mesh</title>
+  <desc id="d">Overview illustration showing five Ground Truth node kinds connected as one local mesh: a household server, a desktop, an Android phone, an iPhone, and a Raspberry Pi 4 carry-case node. Pairing is explicit with no relay or account service.</desc>
+
+  <!-- Card -->
+  <rect x="0.5" y="0.5" width="959" height="479" rx="16" fill="#12161B" stroke="#2A3138" stroke-width="1"/>
+
+  <!-- Title strip -->
+  <text x="40" y="34" font-size="11" font-weight="600" letter-spacing="2" fill="#E0A458">ONE MESH</text>
+  <text x="40" y="56" font-size="20" font-weight="600" fill="#F2EFE8">Ground Truth mesh</text>
+
+  <!-- Connection lines: complete graph (any node can serve any other) -->
+  <g stroke="#8FA3B8" stroke-width="1" opacity="0.22" stroke-linecap="round">
+    <line x1="480" y1="155" x2="730" y2="245"/>
+    <line x1="480" y1="155" x2="620" y2="355"/>
+    <line x1="480" y1="155" x2="340" y2="355"/>
+    <line x1="480" y1="155" x2="230" y2="245"/>
+    <line x1="730" y1="245" x2="620" y2="355"/>
+    <line x1="730" y1="245" x2="340" y2="355"/>
+    <line x1="730" y1="245" x2="230" y2="245"/>
+    <line x1="620" y1="355" x2="340" y2="355"/>
+    <line x1="620" y1="355" x2="230" y2="245"/>
+    <line x1="340" y1="355" x2="230" y2="245"/>
+  </g>
+
+  <!-- Center label plate -->
+  <g>
+    <rect x="417" y="232" width="126" height="30" rx="8" fill="#1B2229" stroke="#2A3138" stroke-width="1"/>
+    <!-- small lock glyph -->
+    <g transform="translate(430,239)" stroke="#8FA3B8" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="0" y="6" width="12" height="9" rx="2" fill="#1B2229"/>
+      <path d="M3 6 L3 4 A3 3 0 0 1 9 4 L9 6"/>
+      <circle cx="6" cy="10.5" r="1" fill="#8FA3B8" stroke="none"/>
+    </g>
+    <text x="448" y="252" font-size="11" font-weight="400" fill="#9AA3AB">pairing is explicit</text>
+  </g>
+
+  <!-- Server node (top) -->
+  <g transform="translate(480,155) scale(0.42) translate(-196,-172)">
+    <ellipse cx="196" cy="282" rx="72" ry="12" fill="#000" opacity="0.18"/>
+    <rect x="136" y="68" width="120" height="204" rx="10" fill="#E9E5DC" stroke="#0B0E11" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="146" y="82" width="100" height="150" rx="6" fill="#1B2229"/>
+    <rect x="154" y="94" width="84" height="28" rx="4" fill="#232B33" stroke="#0B0E11" stroke-width="1.5"/>
+    <rect x="160" y="103" width="36" height="3" rx="1.5" fill="#7FB3A6"/>
+    <rect x="160" y="110" width="22" height="3" rx="1.5" fill="#7FB3A6" opacity="0.7"/>
+    <circle cx="228" cy="108" r="2.5" fill="#7FB3A6"/>
+    <rect x="154" y="130" width="84" height="28" rx="4" fill="#232B33" stroke="#0B0E11" stroke-width="1.5"/>
+    <rect x="160" y="139" width="36" height="3" rx="1.5" fill="#7FB3A6"/>
+    <rect x="160" y="146" width="22" height="3" rx="1.5" fill="#7FB3A6" opacity="0.7"/>
+    <circle cx="228" cy="144" r="2.5" fill="#7FB3A6"/>
+    <rect x="154" y="166" width="84" height="28" rx="4" fill="#232B33" stroke="#0B0E11" stroke-width="1.5"/>
+    <rect x="160" y="175" width="36" height="3" rx="1.5" fill="#7FB3A6"/>
+    <rect x="160" y="182" width="22" height="3" rx="1.5" fill="#7FB3A6" opacity="0.7"/>
+    <circle cx="228" cy="180" r="2.5" fill="#7FB3A6"/>
+    <line x1="160" y1="206" x2="232" y2="206" stroke="#3A424A" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="160" y1="212" x2="232" y2="212" stroke="#3A424A" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="160" y1="218" x2="232" y2="218" stroke="#3A424A" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="176" cy="248" r="9" fill="#1B2229" stroke="#0B0E11" stroke-width="1.5"/>
+    <circle cx="176" cy="248" r="4" fill="none" stroke="#E0A458" stroke-width="1.5"/>
+    <line x1="176" y1="242.5" x2="176" y2="246.5" stroke="#E0A458" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="194" cy="248" r="2.5" fill="#E0A458"/>
+    <rect x="214" y="240" width="26" height="16" rx="2" fill="none" stroke="#8FA3B8" stroke-width="1.5"/>
+    <line x1="220" y1="244" x2="220" y2="252" stroke="#8FA3B8" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="227" y1="244" x2="227" y2="252" stroke="#8FA3B8" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="234" y1="244" x2="234" y2="252" stroke="#8FA3B8" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="218" y1="252" x2="236" y2="252" stroke="#8FA3B8" stroke-width="1.5" stroke-linecap="round"/>
+    <rect x="150" y="270" width="24" height="6" rx="2" fill="#B8B4AA" stroke="#0B0E11" stroke-width="1.5"/>
+    <rect x="218" y="270" width="24" height="6" rx="2" fill="#B8B4AA" stroke="#0B0E11" stroke-width="1.5"/>
+  </g>
+  <text x="480" y="218" text-anchor="middle" font-size="11" font-weight="600" fill="#9AA3AB">Server</text>
+
+  <!-- Desktop node (right) -->
+  <g transform="translate(730,245) scale(0.42) translate(-196,-175)">
+    <ellipse cx="196" cy="286" rx="112" ry="10" fill="#000" opacity="0.18"/>
+    <rect x="136" y="232" width="120" height="10" rx="4" fill="#E9E5DC" stroke="#0B0E11" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="176" y="210" width="40" height="24" rx="3" fill="#E9E5DC" stroke="#0B0E11" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="86" y="70" width="220" height="142" rx="10" fill="#E9E5DC" stroke="#0B0E11" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="98" y="82" width="196" height="112" rx="5" fill="#1B2229"/>
+    <rect x="110" y="96" width="72" height="5" rx="2" fill="#F2EFE8" opacity="0.35"/>
+    <rect x="110" y="110" width="96" height="4" rx="2" fill="#F2EFE8" opacity="0.18"/>
+    <rect x="110" y="120" width="84" height="4" rx="2" fill="#F2EFE8" opacity="0.18"/>
+    <rect x="110" y="130" width="90" height="4" rx="2" fill="#F2EFE8" opacity="0.18"/>
+    <rect x="110" y="140" width="64" height="4" rx="2" fill="#F2EFE8" opacity="0.18"/>
+    <rect x="230" y="96" width="52" height="48" rx="4" fill="#F2EFE8" opacity="0.06" stroke="#F2EFE8" stroke-opacity="0.12" stroke-width="1.5"/>
+    <rect x="236" y="104" width="28" height="3" rx="1.5" fill="#F2EFE8" opacity="0.2"/>
+    <rect x="236" y="112" width="40" height="3" rx="1.5" fill="#F2EFE8" opacity="0.12"/>
+    <rect x="236" y="120" width="34" height="3" rx="1.5" fill="#F2EFE8" opacity="0.12"/>
+    <g stroke="#8FA3B8" stroke-width="1.5" fill="#8FA3B8">
+      <line x1="256" y1="162" x2="244" y2="178"/>
+      <line x1="256" y1="162" x2="268" y2="178"/>
+      <line x1="244" y1="178" x2="268" y2="178"/>
+      <circle cx="256" cy="162" r="3.5"/>
+      <circle cx="244" cy="178" r="3.5"/>
+      <circle cx="268" cy="178" r="3.5"/>
+    </g>
+    <g stroke="#E0A458" stroke-width="2" stroke-linecap="round" fill="none">
+      <circle cx="196" cy="201" r="6"/>
+      <line x1="196" y1="195" x2="196" y2="201"/>
+    </g>
+    <rect x="116" y="252" width="160" height="20" rx="5" fill="#E9E5DC" stroke="#0B0E11" stroke-width="3" stroke-linejoin="round"/>
+    <g fill="#1B2229" opacity="0.18">
+      <rect x="126" y="257" width="140" height="3" rx="1"/>
+      <rect x="130" y="263" width="132" height="3" rx="1"/>
+    </g>
+  </g>
+  <text x="730" y="308" text-anchor="middle" font-size="11" font-weight="600" fill="#9AA3AB">Desktop</text>
+
+  <!-- Android node (bottom right) -->
+  <g transform="translate(620,355) scale(0.42) translate(-196,-168)">
+    <ellipse cx="196" cy="292" rx="78" ry="12" fill="#000" opacity="0.18"/>
+    <g stroke="#0B0E11" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="136" y="58" width="120" height="220" rx="18" fill="#E9E5DC"/>
+      <rect x="146" y="82" width="100" height="166" rx="6" fill="#1B2229" stroke-width="2"/>
+    </g>
+    <circle cx="196" cy="70" r="4" fill="#1B2229" stroke="#0B0E11" stroke-width="1.5"/>
+    <rect x="256" y="110" width="3" height="28" rx="1.5" fill="#0B0E11" opacity="0.35"/>
+    <g transform="translate(168 124)" fill="none" stroke="#E0A458" stroke-width="2" stroke-linecap="round">
+      <path d="M12 22 L12 10"/>
+      <path d="M6 18 L6 14"/>
+      <path d="M18 18 L18 14"/>
+      <path d="M2 12 C6 8 18 8 22 12"/>
+      <path d="M6 16 C9 13 15 13 18 16"/>
+      <circle cx="12" cy="23" r="1.5" fill="#E0A458" stroke="none"/>
+    </g>
+    <g transform="translate(176 180)" fill="none" stroke="#7FB3A6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="20" cy="4" rx="18" ry="5"/>
+      <path d="M2 4 L2 16 C2 19 10 22 20 22 C30 22 38 19 38 16 L38 4"/>
+      <path d="M2 10 C2 13 10 16 20 16 C30 16 38 13 38 10"/>
+    </g>
+    <rect x="176" y="236" width="40" height="4" rx="2" fill="#8FA3B8" opacity="0.6"/>
+  </g>
+  <text x="620" y="418" text-anchor="middle" font-size="11" font-weight="600" fill="#9AA3AB">Android</text>
+
+  <!-- iPhone node (bottom left) -->
+  <g transform="translate(340,355) scale(0.42) translate(-196,-168)">
+    <ellipse cx="196" cy="286" rx="72" ry="12" fill="#000" opacity="0.18"/>
+    <rect x="136" y="58" width="120" height="220" rx="22" fill="#E9E5DC" stroke="#0B0E11" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="146" y="84" width="100" height="162" rx="10" fill="#1B2229"/>
+    <rect x="178" y="84" width="36" height="12" rx="6" fill="#0B0E11"/>
+    <rect x="178" y="232" width="36" height="4" rx="2" fill="#8FA3B8" opacity="0.55"/>
+    <g fill="#E0A458">
+      <rect x="206" y="124" width="6" height="10" rx="1.5"/>
+      <rect x="215" y="118" width="6" height="16" rx="1.5"/>
+      <rect x="224" y="112" width="6" height="22" rx="1.5"/>
+      <rect x="233" y="106" width="6" height="28" rx="1.5"/>
+    </g>
+    <path d="M210 150 C218 142 232 142 240 150" fill="none" stroke="#E0A458" stroke-width="2" stroke-linecap="round"/>
+    <path d="M204 156 C216 144 234 144 246 156" fill="none" stroke="#E0A458" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+    <g fill="#7FB3A6">
+      <rect x="158" y="174" width="34" height="8" rx="2"/>
+      <rect x="158" y="185" width="34" height="8" rx="2"/>
+      <rect x="158" y="196" width="34" height="8" rx="2"/>
+      <rect x="162" y="176" width="10" height="4" rx="1" fill="#1B2229" opacity="0.5"/>
+      <rect x="162" y="187" width="10" height="4" rx="1" fill="#1B2229" opacity="0.5"/>
+      <rect x="162" y="198" width="10" height="4" rx="1" fill="#1B2229" opacity="0.5"/>
+    </g>
+    <rect x="256" y="110" width="3" height="22" rx="1.5" fill="#0B0E11" opacity="0.35"/>
+    <rect x="133" y="102" width="3" height="14" rx="1.5" fill="#0B0E11" opacity="0.35"/>
+    <rect x="133" y="122" width="3" height="20" rx="1.5" fill="#0B0E11" opacity="0.35"/>
+  </g>
+  <text x="340" y="418" text-anchor="middle" font-size="11" font-weight="600" fill="#9AA3AB">iPhone</text>
+
+  <!-- Raspberry Pi 4 node (left) -->
+  <g transform="translate(230,245) scale(0.42) translate(-200,-165)">
+    <ellipse cx="196" cy="272" rx="112" ry="13" fill="#000" opacity="0.18"/>
+    <path d="M150 78 L150 66 Q150 58 158 58 L234 58 Q242 58 242 66 L242 78" fill="none" stroke="#0B0E11" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="86" y="78" width="180" height="174" rx="12" fill="#E9E5DC" stroke="#0B0E11" stroke-width="3"/>
+    <rect x="108" y="96" width="136" height="86" rx="6" fill="#1B2229" stroke="#0B0E11" stroke-width="2"/>
+    <rect x="116" y="104" width="120" height="64" rx="3" fill="#1B2229" stroke="#2A3138" stroke-width="1.5"/>
+    <circle cx="176" cy="176" r="2.5" fill="#7FB3A6"/>
+    <rect x="108" y="194" width="136" height="44" rx="5" fill="#E9E5DC" stroke="#0B0E11" stroke-width="2"/>
+    <rect x="118" y="206" width="22" height="12" rx="2" fill="#1B2229"/>
+    <rect x="146" y="206" width="22" height="12" rx="2" fill="#1B2229"/>
+    <rect x="176" y="202" width="30" height="20" rx="2" fill="#1B2229"/>
+    <rect x="180" y="206" width="8" height="5" rx="1" fill="#8FA3B8" opacity="0.8"/>
+    <rect x="194" y="206" width="8" height="5" rx="1" fill="#8FA3B8" opacity="0.8"/>
+    <circle cx="218" cy="208" r="2.5" fill="#E0A458"/>
+    <circle cx="226" cy="208" r="2.5" fill="#7FB3A6"/>
+    <rect x="216" y="220" width="16" height="6" rx="1.5" fill="#7FB3A6"/>
+    <rect x="266" y="132" width="52" height="96" rx="8" fill="#E9E5DC" stroke="#0B0E11" stroke-width="3"/>
+    <rect x="284" y="124" width="16" height="10" rx="2" fill="#E9E5DC" stroke="#0B0E11" stroke-width="2"/>
+    <polygon points="294,150 286,174 295,174 288,200 304,168 294,168" fill="#E0A458"/>
+    <line x1="276" y1="212" x2="308" y2="212" stroke="#0B0E11" stroke-width="1.5"/>
+    <line x1="276" y1="206" x2="308" y2="206" stroke="#0B0E11" stroke-width="1.5"/>
+    <line x1="276" y1="218" x2="308" y2="218" stroke="#0B0E11" stroke-width="1.5"/>
+    <rect x="166" y="78" width="24" height="6" rx="2" fill="#8FA3B8" stroke="#0B0E11" stroke-width="1.5"/>
+  </g>
+  <text x="230" y="308" text-anchor="middle" font-size="11" font-weight="600" fill="#9AA3AB">Raspberry Pi 4</text>
+
+  <!-- Bottom caption -->
+  <text x="40" y="444" font-size="13" font-weight="400" fill="#9AA3AB">Five node kinds, one LAN. Explicit pairing &#8212; no relay, no account service.</text>
+
+  <!-- Mesh mark (bottom-right, same geometry) -->
+  <g stroke="#8FA3B8" stroke-width="1" opacity="0.55" fill="#8FA3B8">
+    <line x1="888" y1="452" x2="912" y2="452"/>
+    <line x1="888" y1="452" x2="900" y2="432"/>
+    <line x1="912" y1="452" x2="900" y2="432"/>
+    <circle cx="888" cy="452" r="3.5" stroke="none"/>
+    <circle cx="912" cy="452" r="3.5" stroke="none"/>
+    <circle cx="900" cy="432" r="3.5" stroke="none"/>
+  </g>
+</svg>

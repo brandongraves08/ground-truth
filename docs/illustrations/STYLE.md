@@ -9,6 +9,7 @@ House style for every node-kind illustration in this repo. Follow it exactly so 
 - No external references, no raster images, no embedded fonts, no filters, no gradients.
 
 ## Layout
+- Standard cards use a 640x360 canvas. The single exception is `mesh-overview.svg` at 960x480: same card frame and palette, a title strip top-left, and a caption at the bottom instead of the text column.
 - Illustration zone: x 32..368. Device drawing centered near (196, 168), max 300 wide, max 210 tall.
 - Text column: left edge x=392, right edge 608.
   - Kind tag: uppercase, 11px, weight 600, letter-spacing 2, fill `#E0A458`, baseline y=96.
