@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Ground Truth{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-header">
+        <div class="brand">
+          <p class="eyebrow">Offline-first preparedness reference</p>
+          <h1 class="brand-title">Ground Truth</h1>
+          <p class="brand-subtitle">Local library, search, and AI readiness.</p>
+        </div>
+        <div class="header-note">
+          <span class="mode-pill">Local only</span>
+          <p class="header-note-text">No cloud services required.</p>
+        </div>
+      </header>
+
+      <main class="content">
+        {% block content %}{% endblock %}
+      </main>
+
+      <footer class="site-footer">
+        <p>Ground Truth runs on this device. Missing services do not block library use.</p>
+      </footer>
+    </div>
+  </body>
+</html>
