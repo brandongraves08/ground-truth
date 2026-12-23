@@ -55,12 +55,26 @@ class RetrievalResult:
         }
 
 
+_STOPWORDS = frozenset(
+    "a an and are as at be but by can could did do does for from had has have i if in "
+    "into is it its me my no not of on or our should so than that the their them then "
+    "there these they this to was we were what when where which who why will with would "
+    "you your".split()
+)
+
+
 def _sanitize_fts_query(query: str) -> str | None:
-    """Convert arbitrary user text into a safe FTS5 MATCH query."""
+    """Convert arbitrary user text into a safe FTS5 MATCH query.
+
+    Terms are OR-joined (after dropping stopwords) so a natural-language
+    question still finds chunks that match any of its content words; bm25
+    ranks chunks matching more of them higher.
+    """
     tokens = re.findall(r"[A-Za-z0-9_]+", query, flags=re.UNICODE)
     if not tokens:
         return None
-    return " ".join(f'"{t}"' for t in tokens)
+    content = [t for t in tokens if t.lower() not in _STOPWORDS] or tokens
+    return " OR ".join(f'"{t}"' for t in content)
 
 
 def _keyword_candidates(

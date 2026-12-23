@@ -199,3 +199,14 @@ def test_retrieve_citation_fields_populated_for_pdf_page(tmp_path: Path) -> None
     assert hit.document_id > 0
     assert hit.chunk_id > 0
     conn.close()
+
+
+def test_natural_language_question_matches_content_words(tmp_path: Path) -> None:
+    """Regression: a question full of stopwords must still find a matching chunk."""
+    conn = _db(tmp_path)
+    _seed_doc(conn, tmp_path, "power.md", "# Generator safety\n\nNever run a generator indoors or in a garage.\n")
+    result = retrieve(conn, "Can I run a generator in the garage?", k=5)
+    assert result.mode == "keyword"
+    assert result.items, "expected a hit for a natural-language question"
+    assert any("generator" in it.text.lower() for it in result.items[:2])
+    conn.close()

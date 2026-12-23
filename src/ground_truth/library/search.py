@@ -9,20 +9,31 @@ from typing import Any
 from .manifest import Citation
 
 
+_STOPWORDS = frozenset(
+    "a an and are as at be but by can could did do does for from had has have i if in "
+    "into is it its me my no not of on or our should so than that the their them then "
+    "there these they this to was we were what when where which who why will with would "
+    "you your".split()
+)
+
+
 def _sanitize_fts_query(query: str) -> str | None:
     """Convert arbitrary user text into a safe FTS5 MATCH query.
 
-    We tokenize to alphanumeric/underscore tokens and join them as implicit
-    AND terms. This avoids FTS syntax errors from characters like quotes,
-    colons, parentheses, or bare operators while keeping search useful.
+    We tokenize to alphanumeric/underscore tokens, drop stopwords and OR the
+    rest, so a natural-language question still matches chunks on any of its
+    content words (bm25 ranks chunks matching more of them higher). This
+    avoids FTS syntax errors from characters like quotes, colons,
+    parentheses, or bare operators.
 
     Returns None when the query contains no searchable tokens.
     """
     tokens = re.findall(r"[A-Za-z0-9_]+", query, flags=re.UNICODE)
     if not tokens:
         return None
-    # Quote each token as a literal term. Joining by spaces means AND in FTS5.
-    return " ".join(f'"{t}"' for t in tokens)
+    content = [t for t in tokens if t.lower() not in _STOPWORDS] or tokens
+    # Quote each token as a literal term and join with OR.
+    return " OR ".join(f'"{t}"' for t in content)
 
 
 def search(conn: sqlite3.Connection, query: str, limit: int = 10) -> list[dict[str, Any]]:
